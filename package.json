@@ -14,11 +14,11 @@
     "astro": "astro",
     "format": "prettier --plugin=prettier-plugin-astro --write .",
     "test:store": "node tests/store-smoke.mjs",
-    "test:store:mock": "node tests/mock-store.mjs"
+    "test:store:mock": "node tests/mock-store.mjs",
+    "start": "node dist/server/entry.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",
-    "@astrojs/cloudflare": "^14.3.4",
     "@astrojs/node": "^11.1.6",
     "@astrojs/sitemap": "^3.7.3",
     "astro": "^7.3.7",
@@ -28,8 +28,7 @@
   },
   "devDependencies": {
     "prettier": "^3.9.6",
-    "prettier-plugin-astro": "^0.14.1",
-    "wrangler": "^4.15.2"
+    "prettier-plugin-astro": "^0.14.1"
   },
   "lumos": {
     "version": "0.0.4",

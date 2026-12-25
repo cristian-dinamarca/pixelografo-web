@@ -20,7 +20,7 @@ desactivarla es otra alternativa.
 El frontend añade un identificador único a cada GET de carrito/checkout
 como protección frente al caché del origen. Además envía `private, no-store`
 en sus páginas de tienda y endpoints de carrito/checkout. Cualquier regla
-de Cloudflare que fuerce el caché debe respetar estas rutas privadas.
+del proxy o CDN que fuerce el caché debe respetar estas rutas privadas.
 
 El carrito utiliza `wc_cart_token` (cookie HttpOnly), no el binding KV
 `SESSION` de Astro. Cambiar ese binding no corrige respuestas de WordPress

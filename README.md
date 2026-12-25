@@ -2,7 +2,7 @@
 
 Sitio web y tienda de materiales de arte construido con Astro y WooCommerce.
 
-La portada usa una composición editorial inspirada en Desenio: navegación por colecciones, fotografía de gran formato y productos del catálogo existente. Los estilos compartidos están en `src/styles/store-editorial.css`.
+La portada usa una composición editorial inspirada en Desenio: navegación por colecciones, fotografía de gran formato y productos del catálogo existente. Los estilos compartidos están en `src/styles/store-theme.css`.
 
 ## Desarrollo
 
@@ -31,3 +31,9 @@ Para el entorno Local, usa `PUBLIC_WOOCOMMERCE_URL=http://tienda.local` en `.env
 ## Contenido editable
 
 La portada se administra desde **WordPress → Ajustes → Pixelógrafo**. Consulta `integrations/wordpress/pixelografo-site/README.md` para los campos, instalación y actualización en Astro.
+
+## Ejecución en producción
+
+El proyecto utiliza el adaptador Node en modo standalone. No necesita servicios, bindings ni credenciales de Cloudflare.
+
+Configura `PUBLIC_SITE_URL` con el dominio final y `PUBLIC_WOOCOMMERCE_URL` antes de compilar. Ejecuta `npm run build` y después `npm start`. Puedes definir `HOST` y `PORT` para el servidor. Sirve el proceso Node detrás de HTTPS en tu alojamiento.

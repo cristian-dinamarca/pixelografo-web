@@ -33,7 +33,7 @@ Los favoritos se guardan por acción del usuario en `pixelografo_favorites_v1` (
 | Guardar dirección opcional | Dirección elegida por el cliente | Facilitar próxima compra | localStorage en invitados; perfil de WordPress en cuenta | Dirección local caduca a los 90 días, se elimina al detectar expiración o por control manual; no equivale a eliminación del servidor |
 | Opiniones | Nombre del autor, texto, valoración, imágenes/video voluntarios | Publicar opinión | API reviews, WordPress y biblioteca de medios | Revisar moderación, retiro, metadatos EXIF y conservación de contenido/archivos/consentimientos en backend |
 | Recursos externos | IP y metadatos técnicos del navegador | Cargar imágenes | Medios de WooCommerce y Unsplash | Identificar entidad, país, subencargados y transferencias; revisar cabeceras/cache del proveedor |
-| Infraestructura | Logs y direcciones IP según configuración | Operación/seguridad | Adaptador Cloudflare en build; proveedor real de hosting por confirmar | Verificar despliegue, acceso a logs, región, backups y eliminación |
+| Infraestructura | Logs y direcciones IP según configuración | Operación/seguridad | Servidor Node; proveedor real de hosting por confirmar | Verificar despliegue, acceso a logs, región, backups y eliminación |
 
 ## Obligaciones de la empresa antes de declarar cumplimiento completo
 

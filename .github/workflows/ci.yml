@@ -21,7 +21,6 @@ jobs:
       PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
       PUBLIC_WOOCOMMERCE_URL: ${{ vars.PUBLIC_WOOCOMMERCE_URL || 'https://ivory-seahorse-466103.hostingersite.com' }}
       ASTRO_TELEMETRY_DISABLED: '1'
-      WRANGLER_SEND_METRICS: 'false'
     steps:
       - name: Checkout
         uses: actions/checkout@v7
