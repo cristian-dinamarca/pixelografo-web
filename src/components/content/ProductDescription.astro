@@ -1,0 +1,19 @@
+---
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import RichText from "@/components/typography/RichText.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Product description. Supports rich text. */
+  description?: string;
+}
+const { render = true, description = "" } = Astro.props;
+---
+
+<ContentWrapper render={render && !!description}>
+  <Eyebrow>Detalles</Eyebrow>
+  <Heading tag="h2" variant="h4">Descripción</Heading>
+  <RichText><Fragment set:html={description} /></RichText>
+</ContentWrapper>

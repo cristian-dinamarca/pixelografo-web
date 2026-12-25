@@ -1,0 +1,64 @@
+---
+import Section from "@/components/wrapper/Section.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  orderId: any;
+}
+const { render = true, orderId } = Astro.props;
+
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+
+import Button from "@/components/Button.astro";
+---
+
+{
+  render && (
+    <Section class="store-payment-success_wrap" paddingTop="7">
+      <section class="payment-result">
+        <div class="payment-result-icon" aria-hidden="true">
+          ✓
+        </div>
+        <p class="payment-result-eyebrow">Compra confirmada</p>
+        <Heading tag="h1" variant="h2">
+          Gracias por tu compra
+        </Heading>
+        <Paragraph>Tu pago fue confirmado por Webpay.</Paragraph>
+        {orderId && (
+          <Paragraph>
+            Número de pedido: <strong>{orderId}</strong>
+          </Paragraph>
+        )}
+        <div class="payment-result-details">
+          <>
+            <h2>Tu pedido está confirmado</h2>
+            <p>
+              Puedes consultar los detalles y el estado de tu compra en tu
+              cuenta.
+            </p>
+            <a href="/mi-cuenta/pedidos">Consultar mis pedidos</a>
+          </>
+        </div>
+        <div class="payment-result-actions">
+          <a href="/ayuda">¿Necesitas ayuda?</a>
+          <Button element="link" emphasis="dark" href="/tienda">
+            Volver a la tienda
+          </Button>
+        </div>
+      </section>
+    </Section>
+  )
+}
+<script>
+  // El borrador se conserva durante todo el flujo del gateway para poder
+  // recuperar el checkout si el pago se cancela o falla. Solo una compra
+  // confirmada lo elimina.
+  try {
+    sessionStorage.removeItem("astro_checkout_session_token_v1");
+    localStorage.removeItem("astro_checkout_session_token_v1");
+    sessionStorage.removeItem("astro_checkout_draft_v2");
+    sessionStorage.removeItem("astro_checkout_draft_v1");
+    sessionStorage.removeItem("astro_checkout_pending_order_v1");
+  } catch {}
+</script>

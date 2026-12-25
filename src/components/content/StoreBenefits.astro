@@ -1,0 +1,78 @@
+---
+import Grid from "@/components/wrapper/Grid.astro";
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Icon from "@/components/media/Icon.astro";
+import check from "@/assets/icons/check.svg";
+import cart from "@/assets/icons/cart.svg";
+import account from "@/assets/icons/account.svg";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Business highlights, each with an icon, title and short description. */
+  items?: { icon: typeof check; title: string; text: string }[];
+}
+const {
+  render = true,
+  items = [
+    {
+      icon: check,
+      title: "Materiales para crear",
+      text: "Encuentra lo que necesitas para tu próxima idea.",
+    },
+    {
+      icon: cart,
+      title: "Compra a tu ritmo",
+      text: "Explora, compara y elige tus favoritos.",
+    },
+    {
+      icon: account,
+      title: "Todo en tu cuenta",
+      text: "Consulta tus pedidos y guarda tus datos.",
+    },
+  ],
+} = Astro.props;
+---
+
+{
+  render && items.length > 0 && (
+    <section class="store-benefits_section" aria-label="Beneficios de compra">
+      <Grid medium={3} class="store-benefits_wrap padding-top-small padding-bottom-small">
+        {items.map((item) => (
+          <ContentWrapper centered>
+            <Icon src={item.icon} />
+            <Heading
+              class="margin-top-3 margin-bottom-2 text-transform-uppercase"
+              tag="h2"
+              variant="h5"
+            >
+              {item.title}
+            </Heading>
+            <Paragraph>{item.text}</Paragraph>
+          </ContentWrapper>
+        ))}
+      </Grid>
+    </section>
+  )
+}
+<style is:global>
+  @layer components {
+    .store-benefits_section {
+      width: 100%;
+    }
+    .store-benefits_wrap {
+      > .layout {
+        gap: var(--space-4);
+      }
+      .icon {
+        width: 2rem;
+        height: 2rem;
+      }
+      .heading,
+      .text {
+        margin: 0;
+      }
+    }
+  }
+</style>

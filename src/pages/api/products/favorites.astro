@@ -1,0 +1,40 @@
+---
+export const prerender = false;
+import Card from "@/components/item/Card.astro";
+import { getProducts } from "@/lib/woocommerce/products";
+
+const ids = [
+  ...new Set(
+    (Astro.url.searchParams.get("ids") || "")
+      .split(",")
+      .filter((id) => /^[1-9]\d{0,9}$/.test(id)),
+  ),
+].slice(0, 200);
+let products: any[] = [];
+try {
+  const batches = [];
+  for (let index = 0; index < ids.length; index += 100) {
+    batches.push(
+      getProducts(
+        Astro,
+        new URLSearchParams({
+          include: ids.slice(index, index + 100).join(","),
+          per_page: "100",
+        }).toString(),
+      ),
+    );
+  }
+  products = (await Promise.all(batches)).flat();
+} catch {
+  Astro.response.status = 503;
+}
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.set("X-Favorites-Cards", "1");
+---
+
+{
+  ids.map((id) => {
+    const product = products.find((product) => String(product.id) === id);
+    return product && <Card variant="product" product={product} />;
+  })
+}

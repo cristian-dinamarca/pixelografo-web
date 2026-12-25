@@ -1,0 +1,449 @@
+---
+import Img from "@/components/media/Img.astro";
+import Icon from "@/components/media/Icon.astro";
+import zoomIcon from "@/assets/icons/zoom-in.svg";
+import Button from "@/components/Button.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Product gallery images. */
+  images: { src: string; thumbnail?: string; alt?: string }[];
+  /** Product name used for accessible image labels. */
+  name: string;
+}
+const { render = true, images, name } = Astro.props;
+---
+
+{
+  render && images.length > 0 && (
+    <div class="store-gallery_wrap" data-store-gallery>
+      <div class="store-gallery_stage">
+        <Img
+          unoptimized
+          loading="eager"
+          fetchPriority="high"
+          width={900}
+          height={900}
+          src={images[0].src}
+          alt={images[0].alt || name}
+          data-main-product-image="true"
+        />
+        <button
+          type="button"
+          class="store-gallery_zoom-trigger"
+          data-gallery-expand
+          aria-label={`Ampliar imagen de ${name}`}
+        >
+          <span aria-hidden="true">
+            <Icon src={zoomIcon} />
+          </span>
+        </button>
+        {images.length > 1 && (
+          <div class="store-gallery_controls">
+            <Button
+              type="button"
+              emphasis="secondary"
+              data-gallery-prev
+              aria-label="Imagen anterior"
+            >
+              ←
+            </Button>
+            <span
+              class="store-gallery_counter"
+              aria-live="polite"
+              data-gallery-counter
+            >
+              1 / {images.length}
+            </span>
+            <Button
+              type="button"
+              emphasis="secondary"
+              data-gallery-next
+              aria-label="Imagen siguiente"
+            >
+              →
+            </Button>
+          </div>
+        )}
+      </div>
+      {images.length > 1 && (
+        <>
+          <div
+            class="store-gallery_thumbnails"
+            aria-label="Imágenes del producto"
+          >
+            {images.map((image, index) => (
+              <Button
+                type="button"
+                emphasis="secondary"
+                class="store-gallery_thumbnail"
+                data-gallery-src={image.src}
+                data-gallery-alt={image.alt || name}
+                aria-label={`Ver imagen ${index + 1} de ${name}`}
+                aria-pressed={index === 0 ? "true" : "false"}
+              >
+                <Img
+                  unoptimized
+                  src={image.thumbnail || image.src}
+                  alt=""
+                  width={120}
+                  height={120}
+                />
+              </Button>
+            ))}
+          </div>
+        </>
+      )}
+      <dialog
+        class="store-gallery_lightbox"
+        data-gallery-lightbox
+        data-lenis-prevent
+        aria-labelledby="product-photo-title"
+      >
+        <header class="store-gallery_lightbox-header">
+          <p id="product-photo-title">{name}</p>
+          <div>
+            <button type="button" data-gallery-zoom-in aria-pressed="false">
+              Acercar
+            </button>
+            <button
+              type="button"
+              data-gallery-close
+              aria-label="Cerrar imagen ampliada"
+            >
+              Cerrar ×
+            </button>
+          </div>
+        </header>
+        <div
+          class="store-gallery_lightbox-image"
+          data-gallery-enlarged-container
+        />
+      </dialog>
+    </div>
+  )
+}
+<script>
+  document
+    .querySelectorAll<HTMLElement>("[data-store-gallery]")
+    .forEach((gallery) => {
+      const main = gallery.querySelector<HTMLImageElement>(
+        "[data-main-product-image]",
+      );
+      const thumbs = [
+        ...gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-src]"),
+      ];
+      const counter = gallery.querySelector("[data-gallery-counter]");
+      const dialog = gallery.querySelector<HTMLDialogElement>(
+        "[data-gallery-lightbox]",
+      );
+      const enlarged = gallery.querySelector<HTMLElement>(
+        "[data-gallery-enlarged-container]",
+      );
+      const zoom = gallery.querySelector<HTMLButtonElement>(
+        "[data-gallery-zoom-in]",
+      );
+      gallery
+        .querySelector("[data-gallery-expand]")
+        ?.addEventListener("click", () => {
+          if (!main || !dialog || !enlarged) return;
+          const image = main.cloneNode(true) as HTMLImageElement;
+          image.removeAttribute("data-main-product-image");
+          image.removeAttribute("fetchpriority");
+          image.loading = "eager";
+          enlarged.replaceChildren(image);
+          enlarged.classList.remove("is-zoomed");
+          if (zoom) {
+            zoom.textContent = "Acercar";
+            zoom.setAttribute("aria-pressed", "false");
+          }
+          dialog.showModal();
+        });
+      gallery
+        .querySelector("[data-gallery-close]")
+        ?.addEventListener("click", () => dialog?.close());
+      zoom?.addEventListener("click", () => {
+        const zoomed = enlarged?.classList.toggle("is-zoomed") || false;
+        const image = enlarged?.querySelector<HTMLImageElement>("img");
+        if (image) image.style.transform = zoomed ? "scale(1.8)" : "none";
+        zoom.setAttribute("aria-pressed", String(zoomed));
+        zoom.textContent = zoomed ? "Alejar" : "Acercar";
+      });
+      dialog?.addEventListener("click", (event) => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        if (
+          event.clientX < rect.left ||
+          event.clientX > rect.right ||
+          event.clientY < rect.top ||
+          event.clientY > rect.bottom
+        )
+          dialog.close();
+      });
+      dialog?.addEventListener("close", () => enlarged?.replaceChildren());
+      // Keep the top-layer viewer outside gallery layout and reveal effects.
+      if (dialog) document.body.append(dialog);
+      let current = 0;
+      let request = 0;
+      let transition: Animation | undefined;
+      main?.addEventListener("load", () => {
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        transition?.cancel();
+        transition = main.animate(
+          [
+            { opacity: 0.25, transform: "translateX(0.5rem) scale(0.99)" },
+            { opacity: 1, transform: "translateX(0) scale(1)" },
+          ],
+          { duration: 360, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+        );
+      });
+      const show = async (index: number) => {
+        if (!main || !thumbs.length) return;
+        current = (index + thumbs.length) % thumbs.length;
+        const target = current;
+        const version = ++request;
+        const preload = new Image();
+        preload.src = thumbs[target].dataset.gallerySrc!;
+        try {
+          await preload.decode();
+        } catch {
+          return;
+        }
+        if (version !== request) return;
+        main.src = preload.src;
+        main.alt = thumbs[target].dataset.galleryAlt || "";
+        thumbs.forEach((thumb, i) =>
+          thumb.setAttribute("aria-pressed", String(i === current)),
+        );
+        if (counter) counter.textContent = `${current + 1} / ${thumbs.length}`;
+      };
+      thumbs.forEach((thumb, i) => {
+        thumb.addEventListener("click", () => show(i));
+        thumb.addEventListener("keydown", (event) => {
+          if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+          event.preventDefault();
+          show(current + (event.key === "ArrowRight" ? 1 : -1));
+          thumbs[current].focus();
+        });
+      });
+      gallery
+        .querySelector("[data-gallery-prev]")
+        ?.addEventListener("click", () => show(current - 1));
+      gallery
+        .querySelector("[data-gallery-next]")
+        ?.addEventListener("click", () => show(current + 1));
+    });
+</script>
+<style is:global>
+  @layer components {
+    .store-product_gallery .store-gallery_wrap {
+      min-width: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+      align-items: start;
+      &:not(:has(.store-gallery_thumbnails)) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .store-gallery_stage {
+        position: relative;
+        min-width: 0;
+        overflow: hidden;
+        border-radius: var(--radius-small);
+      }
+      .store-gallery_stage .image,
+      .store-gallery_thumbnail .image {
+        object-fit: contain;
+        background: transparent;
+      }
+      .store-gallery_controls {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--space-2);
+        pointer-events: none;
+      }
+      .store-gallery_controls .button_wrap {
+        pointer-events: auto;
+        width: 2.75rem;
+        height: 2.75rem;
+        min-height: 2.75rem;
+        padding: 0;
+        background: var(--background);
+        color: var(--text);
+        border-color: var(--border);
+        border-radius: 50%;
+      }
+      .store-gallery_counter {
+        position: absolute;
+        bottom: var(--space-2);
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--background);
+        color: var(--text);
+        padding: 0.2rem 0.65rem;
+        border-radius: var(--radius-small);
+        font-size: var(--text-small);
+      }
+      .store-gallery_thumbnails {
+        display: flex;
+        flex-direction: row;
+        overflow-x: auto;
+        max-width: 100%;
+        gap: var(--space-2);
+        padding: 0.25rem;
+      }
+      .button_wrap.store-gallery_thumbnail {
+        flex: none;
+        width: 4rem;
+        height: 4rem;
+        min-height: 4rem;
+        padding: 0;
+        overflow: hidden;
+        background: transparent;
+        border: var(--border-width) solid var(--border);
+      }
+      .store-gallery_thumbnail[aria-pressed="true"] {
+        outline: 0.125rem solid var(--store-action-background);
+        outline-offset: 0.125rem;
+      }
+      .store-gallery_thumbnail .button_text {
+        display: block;
+        width: 100%;
+      }
+      .store-gallery_thumbnail img {
+        border-radius: 0;
+      }
+      @media (width < 48rem) {
+        grid-template-columns: minmax(0, 1fr);
+        .store-gallery_thumbnails {
+          flex-direction: row;
+          overflow-x: auto;
+          max-width: 100%;
+        }
+      }
+    }
+  }
+</style>
+
+<style is:global>
+  .store-gallery_zoom-trigger {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    cursor: zoom-in;
+  }
+  .store-gallery_zoom-trigger > span {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    font-size: 0.75rem;
+  }
+  .store-product_gallery .store-gallery_controls {
+    z-index: 2;
+  }
+  .store-gallery_lightbox {
+    width: min(1100px, calc(100vw - 24px));
+    max-width: none;
+    max-height: calc(100svh - 24px);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    color: var(--text);
+    background: #fff;
+  }
+  .store-gallery_lightbox::backdrop {
+    background: #252d2ba6;
+    backdrop-filter: blur(4px);
+  }
+  .store-gallery_lightbox-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .store-gallery_lightbox-header p {
+    margin: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .store-gallery_lightbox-header > div {
+    display: flex;
+    gap: 8px;
+  }
+  .store-gallery_lightbox-header button {
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-small);
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+  }
+  .store-gallery_lightbox-image {
+    overflow: auto;
+    max-height: calc(100svh - 140px);
+  }
+  .store-gallery_lightbox-image .image {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    transform-origin: top left;
+    background: #fff;
+  }
+  body:has(.store-gallery_lightbox[open]) {
+    overflow: hidden;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .store-gallery_lightbox[open] {
+      animation: gallery-lightbox-enter 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .store-gallery_lightbox[open]::backdrop {
+      animation: gallery-backdrop-enter 300ms ease-out;
+    }
+    .store-gallery_lightbox-image .image {
+      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  @keyframes gallery-lightbox-enter {
+    from {
+      opacity: 0;
+      transform: translateY(1rem) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  @keyframes gallery-backdrop-enter {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+</style>

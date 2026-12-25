@@ -1,0 +1,283 @@
+---
+import Modal from "@/components/interactive/Modal.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Form from "@/components/form/Form.astro";
+import Input from "@/components/form/Input.astro";
+import Button from "@/components/Button.astro";
+interface Props {
+  render?: boolean;
+}
+const { render = true } = Astro.props;
+---
+
+{
+  render && (
+    <div class="email-access_wrap">
+      <Modal
+        id="email-access-modal"
+        variant="custom"
+        label="Verifica tu correo"
+        class="email-access_dialog padding-7"
+        data-lenis-prevent
+      >
+        <Button
+          variant="close"
+          label="Cerrar"
+          data-modal-close
+          class="email-access_close"
+        />
+        <Heading tag="h2" variant="h4">
+          Revisa tu correo
+        </Heading>
+        <Paragraph>
+          Introduce el código de 6 dígitos que enviamos a{" "}
+          <strong data-code-destination />.
+        </Paragraph>
+        <Form submission="custom" id="email-access-form">
+          <label for="email-access-code">Código de acceso</label>
+          <Input
+            externalLabel
+            id="email-access-code"
+            class="alignment-center"
+            name="code"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            pattern="[0-9]{6}"
+            maxlength="6"
+            required
+          />
+          <p
+            class="text text-style-small email-access_status"
+            role="status"
+            aria-live="polite"
+            data-code-status
+          />
+          <Button type="submit" emphasis="dark">
+            Verificar y continuar
+          </Button>
+          <Button type="button" emphasis="secondary" data-code-resend>
+            Reenviar código
+          </Button>
+          <Button type="button" variant="link" data-modal-close>
+            Usar otro correo
+          </Button>
+        </Form>
+      </Modal>
+    </div>
+  )
+}
+<script>
+  import { createEmailCodeRequester } from "@/lib/auth/email-code-request";
+  const modal = document.querySelector<HTMLDialogElement>(
+    "#email-access-modal",
+  );
+  const form = document.querySelector<HTMLFormElement>("#email-access-form");
+  const input = document.querySelector<HTMLInputElement>("#email-access-code");
+  const status = document.querySelector<HTMLElement>("[data-code-status]");
+  const destination = document.querySelector<HTMLElement>(
+    "[data-code-destination]",
+  );
+  const loginForm =
+    document.querySelector<HTMLFormElement>("#code-request-form");
+  const checkoutEmail = document.querySelector<HTMLInputElement>(
+    "[data-email-access]",
+  );
+  const reopen = document.querySelector<HTMLButtonElement>(
+    "[data-email-access-reopen]",
+  );
+  let confirmedEmail = "";
+  let email = "";
+  let lastCheckoutEmail = "";
+  let redirect = "/mi-cuenta";
+  let requestVersion = 0;
+  const send = createEmailCodeRequester();
+  const open = (address: string, target: string) => {
+    email = address;
+    redirect =
+      target.startsWith("/") && !target.startsWith("//")
+        ? target
+        : "/mi-cuenta";
+    form?.reset();
+    if (status) status.textContent = "";
+    if (destination) destination.textContent = address;
+    if (modal && !modal.open) modal.showModal();
+    input?.focus();
+  };
+  loginForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const emailInput = loginForm.querySelector<HTMLInputElement>(
+      'input[name="email"]',
+    );
+    const button = loginForm.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    );
+    const message = document.querySelector<HTMLElement>("#login-message");
+    if (!emailInput || !button || !loginForm.reportValidity()) return;
+    button.disabled = true;
+    if (message) message.textContent = "Enviando código…";
+    try {
+      const address = emailInput.value.trim().toLowerCase();
+      await send(address);
+      if (message) message.textContent = "";
+      confirmedEmail = address;
+      if (reopen) reopen.hidden = false;
+      open(address, loginForm.dataset.redirect || "/mi-cuenta");
+    } catch (error) {
+      if (message)
+        message.textContent =
+          error instanceof Error ? error.message : "Inténtalo nuevamente.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+  reopen?.addEventListener("click", () => {
+    if (
+      confirmedEmail &&
+      (
+        checkoutEmail ||
+        loginForm?.querySelector<HTMLInputElement>('input[name="email"]')
+      )?.value
+        .trim()
+        .toLowerCase() === confirmedEmail
+    ) {
+      if (modal && !modal.open) modal.showModal();
+      input?.focus();
+    }
+  });
+  loginForm
+    ?.querySelector<HTMLInputElement>('input[name="email"]')
+    ?.addEventListener("input", (event) => {
+      if (reopen)
+        reopen.hidden =
+          (event.target as HTMLInputElement).value.trim().toLowerCase() !==
+          confirmedEmail;
+    });
+  checkoutEmail?.addEventListener("input", () => {
+    requestVersion++;
+    if (reopen)
+      reopen.hidden =
+        checkoutEmail.value.trim().toLowerCase() !== confirmedEmail;
+  });
+  checkoutEmail?.addEventListener("blur", async () => {
+    const version = ++requestVersion;
+    const address = checkoutEmail.value.trim().toLowerCase();
+    if (
+      !address ||
+      !checkoutEmail.checkValidity() ||
+      address === lastCheckoutEmail
+    )
+      return;
+    const notice = document.querySelector<HTMLElement>(
+      "[data-email-access-status]",
+    );
+    if (notice) notice.textContent = "Comprobando tu correo…";
+    try {
+      const result = await send(address, true);
+      if (
+        version !== requestVersion ||
+        checkoutEmail.value.trim().toLowerCase() !== address
+      )
+        return;
+      lastCheckoutEmail = address;
+      if (notice) notice.textContent = "";
+      confirmedEmail = result.exists === true ? address : "";
+      if (reopen) reopen.hidden = !confirmedEmail;
+      if (result.exists === true) open(address, "/checkout");
+    } catch (error) {
+      if (version === requestVersion && notice)
+        notice.textContent =
+          error instanceof Error
+            ? error.message
+            : "No pudimos comprobar tu correo.";
+    }
+  });
+  input?.addEventListener("input", () => {
+    input.value = input.value.replace(/\D/g, "").slice(0, 6);
+  });
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = form.querySelector<HTMLButtonElement>(
+      'button[type="submit"]',
+    );
+    if (!input || !button || !email || !form.reportValidity()) return;
+    button.disabled = true;
+    if (status) status.textContent = "Verificando…";
+    try {
+      const response = await fetch("/api/auth/code/verify", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({ email, code: input.value, redirect }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok)
+        throw new Error(result.error || "El código no es válido o expiró.");
+      location.assign(redirect);
+    } catch (error) {
+      if (status)
+        status.textContent =
+          error instanceof Error ? error.message : "Inténtalo nuevamente.";
+      button.disabled = false;
+    }
+  });
+  document
+    .querySelector<HTMLButtonElement>("[data-code-resend]")
+    ?.addEventListener("click", async (event) => {
+      const button = event.currentTarget as HTMLButtonElement;
+      button.disabled = true;
+      try {
+        await send(email);
+        if (status) status.textContent = "Código reenviado. Revisa tu correo.";
+      } catch (error) {
+        if (status)
+          status.textContent =
+            error instanceof Error
+              ? error.message
+              : "No pudimos reenviar el código.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+</script>
+<style is:global>
+  @layer components {
+    .email-access_wrap {
+      [data-code-resend] {
+        --button-border: var(--text);
+      }
+      .button_wrap.link {
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        border-bottom: 0;
+      }
+
+      .email-access_dialog {
+        height: fit-content;
+        width: min(32rem, calc(100% - var(--site-margin) * 2));
+      }
+      .email-access_close {
+        position: absolute;
+        inset: var(--space-3) var(--space-3) auto auto;
+      }
+      .email-access_dialog > .heading {
+        margin: var(--space-5) 0 var(--space-4);
+      }
+      form {
+        display: grid;
+        gap: var(--space-3);
+        margin-top: var(--space-5);
+      }
+      #email-access-code {
+        letter-spacing: 0.5em;
+        font-size: var(--h5);
+      }
+      .email-access_status {
+        margin: 0;
+        color: var(--store-danger);
+      }
+    }
+  }
+</style>

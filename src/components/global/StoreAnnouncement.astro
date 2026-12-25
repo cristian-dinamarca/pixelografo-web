@@ -1,0 +1,89 @@
+---
+import Marquee from "@/components/interactive/Marquee.astro";
+interface Props {
+  render?: boolean;
+}
+const { render = true } = Astro.props;
+---
+
+{
+  render && (
+    <div class="store-announcement_wrap">
+      <Marquee
+        showControls={false}
+        label="¡Ya inauguramos!, Disfruta un 5% de descuento en toda la tienda"
+      >
+        {Array.from({ length: 6 }, (_, index) => (
+          <span
+            aria-hidden={index > 0 ? "true" : undefined}
+          >
+            ¡Ya inauguramos!, Disfruta un 5% de descuento en toda la tienda{" "}
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M7.42277 3.27527C7.65526 2.42281 7.77151 1.99658 8 1.99658C8.22849 1.99658 8.34474 2.42281 8.57723 3.27527L8.69418 3.70411C9.07065 5.08449 9.25888 5.77468 9.74039 6.25619C10.2219 6.7377 10.9121 6.92593 12.2925 7.3024L12.7213 7.41936C13.5738 7.65184 14 7.76809 14 7.99658C14 8.22507 13.5738 8.34132 12.7213 8.57381L12.2925 8.69076C10.9121 9.06723 10.2219 9.25547 9.74039 9.73697C9.25888 10.2185 9.07065 10.9087 8.69418 12.2891L8.57723 12.7179C8.34474 13.5704 8.22849 13.9966 8 13.9966C7.77151 13.9966 7.65526 13.5704 7.42277 12.7179L7.30582 12.2891C6.92935 10.9087 6.74112 10.2185 6.25961 9.73697C5.7781 9.25547 5.08791 9.06723 3.70753 8.69076L3.27869 8.57381C2.42623 8.34132 2 8.22507 2 7.99658C2 7.76809 2.42623 7.65185 3.27869 7.41936L3.70753 7.3024C5.08791 6.92593 5.7781 6.7377 6.25961 6.25619C6.74112 5.77468 6.92935 5.08449 7.30582 3.70411L7.42277 3.27527Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+        ))}
+      </Marquee>
+    </div>
+  )
+}
+<style is:global>
+  @layer components {
+    .store-announcement_wrap {
+      background: #da1723;
+      color: var(--light-100);
+      font-family: var(--primary-family);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      padding: 0.55rem 0;
+      .marquee_wrap {
+        --_speed: 9s;
+        --_gap-size: 1.5rem;
+        gap: 0.75rem;
+      }
+      .marquee_panel > span {
+        display: inline-flex;
+        align-items: center;
+        gap: 1.5rem;
+        font-size: 0.6rem;
+        white-space: nowrap;
+        letter-spacing: 0.01rem;
+        font-weight: 500;
+        line-height: 1;
+      }
+      .marquee_panel > span > svg {
+        display: inline-block;
+        flex: 0 0 auto;
+        vertical-align: middle;
+        transform: translateY(-0.02em);
+      }
+      .marquee_panel > span > span {
+        margin-inline-start: 1.5rem;
+      }
+      .marquee_toggle {
+        width: 1.75rem;
+        height: 1.75rem;
+        min-height: 1.75rem;
+        padding: 0;
+      }
+
+      @media (max-width: 48rem) {
+        .marquee_panel > span {
+          font-size: 0.55rem !important;
+          line-height: 1.2;
+          letter-spacing: 0;
+        }
+      }
+    }
+  }
+</style>

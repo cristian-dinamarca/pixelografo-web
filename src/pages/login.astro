@@ -1,0 +1,36 @@
+---
+export const prerender = false;
+import { me } from "@/lib/auth/session";
+
+Astro.response.headers.set(
+  "Cache-Control",
+  "no-store, no-cache, must-revalidate, max-age=0",
+);
+Astro.response.headers.set("Pragma", "no-cache");
+Astro.response.headers.set("Expires", "0");
+
+const requestedRedirect =
+  Astro.url.searchParams.get("redirect") || "/mi-cuenta";
+const safeRedirect =
+  requestedRedirect.startsWith("/") && !requestedRedirect.startsWith("//")
+    ? requestedRedirect
+    : "/mi-cuenta";
+const loginError = Astro.url.searchParams.get("error");
+
+/*
+ * Solo redirigimos cuando la sesión fue validada realmente contra WordPress.
+ * La mera existencia de astro_session no significa que siga siendo válida.
+ */
+const user = await me(Astro);
+if (user) {
+  return Astro.redirect(safeRedirect, 303);
+}
+
+import Layout from "@/layouts/StoreLayout.astro";
+
+import StoreLogin from "@/components/section/StoreLogin.astro";
+---
+
+<Layout title="Iniciar sesión">
+  <StoreLogin safeRedirect={safeRedirect} loginError={loginError} />
+</Layout>

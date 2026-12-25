@@ -1,0 +1,120 @@
+---
+import Img from "@/components/media/Img.astro";
+import ProductCarousel from "@/components/content/ProductCarousel.astro";
+import type { SiteContent } from "@/lib/site-content";
+interface Props {
+  products: import("@/types/woocommerce").Product[];
+  loadError?: boolean;
+  content: SiteContent;
+}
+const { products, loadError = false, content: c } = Astro.props;
+const collections = [1, 2, 3].map((i) => ({
+  title: c[`collection_${i}_title` as keyof SiteContent],
+  image: c[`collection_${i}_image` as keyof SiteContent],
+  button: c[`collection_${i}_button` as keyof SiteContent],
+  url: c[`collection_${i}_url` as keyof SiteContent],
+}));
+---
+
+<div class="reference-home">
+  <section class="reference-hero" aria-labelledby="hero-title">
+    <div class="reference-hero-copy">
+      <div class="reference-hero-content">
+        <p>{c.hero_eyebrow}</p><h1 id="hero-title">{c.hero_title}</h1><p
+          class="hero-description"
+        >
+          {c.hero_description}
+        </p><a class="reference-button" href={c.hero_url}>{c.hero_button}</a>
+      </div>
+    </div>
+    <a class="reference-hero-photo" href={c.hero_url} aria-label={c.hero_button}
+      ><Img
+        unoptimized
+        src={c.hero_image}
+        alt={c.hero_alt}
+        width={1248}
+        height={1248}
+        fetchPriority="high"
+        loading="eager"
+      /></a
+    >
+  </section>
+  <section class="reference-products" aria-label={c.products_title}>
+    {
+      products.length ? (
+        <ProductCarousel
+          products={products}
+          slidesPerView={4}
+          title={c.products_title}
+          eyebrow=""
+        />
+      ) : (
+        <div class="editorial-empty">
+          <>
+            <h2>{c.products_title}</h2>
+            <p role="status">
+              {loadError
+                ? "No pudimos cargar el catálogo. Intenta nuevamente en unos momentos."
+                : "Pronto encontrarás nuevos materiales aquí."}
+            </p>
+            <a href="/tienda">Explorar la tienda</a>
+          </>
+        </div>
+      )
+    }
+  </section>
+  <section
+    class="reference-collections"
+    id="inspiracion"
+    aria-label="Colecciones"
+  >
+    {
+      collections.map((item) => (
+        <article class="collection-story">
+          <a class="collection-story-image" href={item.url}>
+            <Img
+              unoptimized
+              src={item.image}
+              alt={item.title}
+              width={819}
+              height={1024}
+              loading="lazy"
+            />
+          </a>
+          <div class="collection-story-caption">
+            <>
+              <h2>{item.title}</h2>
+              <a class="reference-button" href={item.url}>
+                {item.button}
+              </a>
+            </>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+  <section class="reference-feature">
+    <div>
+      <Img
+        unoptimized
+        src={c.feature_image}
+        alt={c.feature_title}
+        width={1400}
+        height={1000}
+        loading="lazy"
+      />
+    </div><div class="reference-feature-copy">
+      <div class="reference-feature-content">
+        <h2>{c.feature_title}</h2><p>{c.feature_text}</p><a
+          class="reference-button"
+          href={c.feature_url}>{c.feature_button}</a
+        >
+      </div>
+    </div>
+  </section>
+  <section class="reference-about">
+    <h2>{c.about_title}</h2><p>{c.about_text}</p><a href="/tienda"
+      >Ver todo el catálogo</a
+    >
+  </section>
+</div>

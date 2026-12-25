@@ -1,0 +1,815 @@
+---
+import Img from "@/components/media/Img.astro";
+import Modal from "@/components/interactive/Modal.astro";
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+import Button from "@/components/Button.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Form from "@/components/form/Form.astro";
+import Input from "@/components/form/Input.astro";
+const { render = true, class: className, ...rest } = Astro.props;
+---
+
+{
+  render && (
+    <div class:list={["side-cart_wrap", className]} {...rest}>
+      <template id="side-cart-image-template">
+        <Img
+          unoptimized
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"
+          alt=""
+          width={120}
+          height={120}
+        />
+      </template>
+      <Modal
+        variant="custom"
+        id="side-cart"
+        class="side-cart_side-cart width-full max-width-none padding-0 radius-none"
+        aria-hidden="true"
+        aria-labelledby="side-cart-title"
+        data-initial-cart={
+          Astro.locals.cart ? JSON.stringify(Astro.locals.cart) : undefined
+        }
+        data-cart-attempted={Astro.locals.cartAttempted ? "true" : undefined}
+      >
+        <button
+          class="side-cart_side-cart-backdrop"
+          type="button"
+          data-sidecart-close
+          aria-label="Cerrar carrito"
+        />
+        <section
+          class="side-cart_side-cart-panel height-full radius-none"
+          data-lenis-prevent
+        >
+          <header class="side-cart_side-cart-header align-items-center justify-content-between">
+            <Heading
+              tag="h2"
+              variant="h4"
+              id="side-cart-title"
+              class="margin-top-0"
+            >
+              Tu carrito
+            </Heading>
+            <Button
+              class="side-cart_side-cart-close"
+              variant="close"
+              label="Cerrar carrito"
+              type="button"
+              data-sidecart-close
+              aria-label="Cerrar carrito"
+            />
+          </header>
+
+          <div
+            id="side-cart-content"
+            class="side-cart_side-cart-content padding-5"
+          >
+            <Paragraph>Cargando…</Paragraph>
+          </div>
+
+          <footer class="side-cart_side-cart-footer padding-5">
+            <section
+              class="side-cart_side-cart-coupon padding-bottom-4"
+              data-sidecart-coupon
+              hidden
+            >
+              <Form submission="custom" data-sidecart-coupon-form>
+                <Input
+                  externalLabel
+                  variant="text"
+                  name="coupon"
+                  placeholder="Cupón"
+                  autocomplete="off"
+                  aria-label="Código de cupón"
+                />
+                <Button type="submit">Aplicar</Button>
+              </Form>
+              <p
+                class="text text-style-main"
+                data-sidecart-coupon-status
+                role="status"
+                aria-live="polite"
+              />
+              <div data-sidecart-applied-coupons />
+            </section>
+
+            <div
+              class="side-cart_side-cart-subtotal"
+              data-sidecart-subtotal
+              hidden
+            >
+              <span>Subtotal</span>
+              <strong data-sidecart-subtotal-value />
+            </div>
+            <div
+              class="side-cart_side-cart-discount"
+              data-sidecart-discount
+              hidden
+            >
+              <span>Descuento</span>
+              <strong data-sidecart-discount-value />
+            </div>
+            <div class="side-cart_side-cart-buttons">
+              <Button
+                element="link"
+                href="/checkout"
+                class="side-cart_side-cart-primary"
+              >
+                Ir al checkout
+              </Button>
+            </div>
+          </footer>
+        </section>
+      </Modal>
+    </div>
+  )
+}
+<script>
+  import { getCartItemAttributes } from "@/lib/cart-item-attributes";
+  import trashIcon from "@/assets/icons/trash.svg?raw";
+  import tagIcon from "@/assets/icons/tag.svg?raw";
+  import type { Cart, CartItem } from "@/types/woocommerce";
+  type StoreCart = Cart & {
+    coupons_enabled?: boolean;
+    coupons?: { code: string }[];
+  };
+  declare global {
+    interface Window {
+      SideCart: {
+        open: (cart?: StoreCart) => void;
+        close: () => void;
+        render: (cart: StoreCart) => void;
+        load: () => Promise<void>;
+      };
+    }
+    interface DocumentEventMap {
+      "cart:open": CustomEvent<{ cart?: StoreCart }>;
+      "cart:updated": CustomEvent<{ cart: StoreCart }>;
+    }
+  }
+
+  const root = document.querySelector<HTMLElement>("#side-cart");
+  const content = document.querySelector<HTMLElement>("#side-cart-content");
+  const subtotal = document.querySelector<HTMLElement>(
+    "[data-sidecart-subtotal]",
+  );
+  const subtotalValue = document.querySelector<HTMLElement>(
+    "[data-sidecart-subtotal-value]",
+  );
+  const discount = document.querySelector<HTMLElement>(
+    "[data-sidecart-discount]",
+  );
+  const discountValue = document.querySelector<HTMLElement>(
+    "[data-sidecart-discount-value]",
+  );
+  const couponSection = document.querySelector<HTMLElement>(
+    "[data-sidecart-coupon]",
+  );
+  const couponForm = document.querySelector<HTMLFormElement>(
+    "[data-sidecart-coupon-form]",
+  );
+  const couponStatus = document.querySelector<HTMLElement>(
+    "[data-sidecart-coupon-status]",
+  );
+  const appliedCoupons = document.querySelector<HTMLElement>(
+    "[data-sidecart-applied-coupons]",
+  );
+  let lastFocus: Element | null = null;
+  let closeTimer: ReturnType<typeof setTimeout> | undefined;
+  let currentCart: StoreCart | null = null;
+
+  const escapeHtml = (value: unknown) =>
+    String(value ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+
+  function money(value: string | number | undefined, cart: StoreCart) {
+    const raw = Number(value ?? 0);
+    const minor = Number(cart?.totals?.currency_minor_unit ?? 0);
+    const amount = Number.isFinite(raw) ? raw / 10 ** minor : 0;
+    return `${cart?.totals?.currency_symbol || "$"}${new Intl.NumberFormat(
+      "es-CL",
+      {
+        minimumFractionDigits: minor,
+        maximumFractionDigits: minor,
+      },
+    ).format(amount)}`;
+  }
+
+  function setHeaderCount(cart: StoreCart) {
+    document
+      .querySelectorAll<HTMLElement>("[data-cart-count]")
+      .forEach((el) => {
+        el.textContent = String(cart?.items_count || 0);
+        el.removeAttribute("hidden");
+      });
+  }
+
+  function renderImage(src: string, alt: string) {
+    const template = document.querySelector<HTMLTemplateElement>(
+      "#side-cart-image-template",
+    );
+    const image = template?.content.querySelector("img")?.cloneNode(true);
+    if (!src || !(image instanceof HTMLImageElement))
+      return '<span class="image" aria-hidden="true"></span>';
+    image.removeAttribute("srcset");
+    image.removeAttribute("sizes");
+    image.loading = "eager";
+    image.src = src;
+    image.alt = alt;
+    return image.outerHTML;
+  }
+
+  function render(cart: StoreCart) {
+    currentCart = cart;
+    setHeaderCount(cart);
+    if (
+      !(content instanceof HTMLElement) ||
+      !(root instanceof HTMLDialogElement) ||
+      !root.open
+    )
+      return;
+
+    const items = Array.isArray(cart?.items) ? cart.items : [];
+    if (!items.length) {
+      content.innerHTML =
+        '<p class="text text-style-main">Tu carrito está vacío.</p>';
+      if (subtotal instanceof HTMLElement) subtotal.hidden = true;
+      if (discount instanceof HTMLElement) discount.hidden = true;
+      if (couponSection instanceof HTMLElement) couponSection.hidden = true;
+      if (appliedCoupons instanceof HTMLElement)
+        appliedCoupons.textContent = "";
+      return;
+    }
+
+    content.innerHTML = `
+      <ul class="side-cart_side-cart-items padding-0">
+        ${items
+          .map((item) => {
+            const img =
+              item.images?.[0]?.thumbnail || item.images?.[0]?.src || "";
+            const limits: Partial<NonNullable<CartItem["quantity_limits"]>> =
+              item.quantity_limits || {};
+            const min = Number(limits.minimum ?? 1);
+            const max = Number(limits.maximum ?? 999999);
+            const editable = limits.editable !== false;
+            return `<li class="side-cart_side-cart-item" data-sidecart-key="${escapeHtml(item.key)}">
+            <div class="side-cart_item-image">${renderImage(img, item.name)}</div>
+            <div class="side-cart_side-cart-item-main">
+              <strong>${escapeHtml(item.name)}</strong>
+              ${
+                getCartItemAttributes(item).length
+                  ? `<p class="side-cart_item-attributes">${getCartItemAttributes(
+                      item,
+                    )
+                      .map(
+                        (attribute) =>
+                          `<span><strong>${escapeHtml(attribute.label)}:</strong> ${escapeHtml(attribute.value)}</span>`,
+                      )
+                      .join(" · ")}</p>`
+                  : ""
+              }
+              <span class="side-cart_side-cart-price weight-bold">${money(item.totals?.line_total ?? Number(item.prices?.price || 0) * item.quantity, cart)}</span>
+              <div class="side-cart_side-cart-actions align-items-center">
+                <div class="side-cart_quantity-control" role="group" aria-label="Cantidad de ${escapeHtml(item.name)}">
+                  <button class="button_wrap" type="button" data-sidecart-action="decrease" ${!editable || item.quantity <= min ? "disabled" : ""} aria-label="Quitar una unidad">−</button>
+                  <span data-sidecart-quantity aria-live="polite">${item.quantity}</span>
+                  <button class="button_wrap" type="button" data-sidecart-action="increase" ${!editable || item.quantity >= max ? "disabled" : ""} aria-label="Agregar una unidad">+</button>
+                </div>
+                <button type="button" class="button_wrap side-cart_remove padding-0" data-sidecart-action="remove" aria-label="Eliminar ${escapeHtml(item.name)}"><span aria-hidden="true">${trashIcon}</span></button>
+              </div>
+            </div>
+          </li>`;
+          })
+          .join("")}
+      </ul>`;
+
+    if (subtotal instanceof HTMLElement) subtotal.hidden = false;
+    if (subtotalValue instanceof HTMLElement)
+      subtotalValue.textContent = money(cart?.totals?.total_items, cart);
+
+    const totalDiscount = Number(cart?.totals?.total_discount || 0);
+    if (discount instanceof HTMLElement) discount.hidden = totalDiscount <= 0;
+    if (discountValue instanceof HTMLElement) {
+      discountValue.textContent =
+        totalDiscount > 0 ? `−${money(totalDiscount, cart)}` : "";
+    }
+
+    const couponsEnabled = cart?.coupons_enabled === true;
+    if (couponSection instanceof HTMLElement)
+      couponSection.hidden = !couponsEnabled;
+
+    if (appliedCoupons instanceof HTMLElement) {
+      const coupons = Array.isArray(cart?.coupons) ? cart.coupons : [];
+      appliedCoupons.innerHTML = coupons.length
+        ? `<ul class="side-cart_side-cart-applied-coupons">${coupons
+            .map(
+              (coupon) => `
+            <li>
+              <span class="side-cart_coupon-label align-items-center"><span aria-hidden="true">${tagIcon}</span>${escapeHtml(coupon.code)}</span>
+              <button class="button_wrap" type="button" data-sidecart-remove-coupon="${escapeHtml(coupon.code)}" aria-label="Quitar cupón ${escapeHtml(coupon.code)}"><span aria-hidden="true">${trashIcon}</span></button>
+            </li>
+          `,
+            )
+            .join("")}</ul>`
+        : "";
+    }
+  }
+
+  async function cartRequest(payload: Record<string, unknown>) {
+    const response = await fetch("/api/cart", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok)
+      throw new Error(result.error || "No se pudo actualizar el carrito.");
+    render(result.data);
+    document.dispatchEvent(
+      new CustomEvent("cart:updated", { detail: { cart: result.data } }),
+    );
+    return result.data;
+  }
+
+  async function load() {
+    try {
+      const response = await fetch("/api/cart", {
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error("Cart unavailable");
+      render(result.data);
+    } catch {
+      if (!currentCart && content) {
+        content.textContent =
+          "No pudimos cargar tu carrito. Espera un momento y vuelve a abrirlo.";
+      }
+    }
+  }
+
+  function open(cart?: StoreCart) {
+    if (!(root instanceof HTMLElement)) return;
+    clearTimeout(closeTimer);
+    lastFocus = document.activeElement;
+    if (root instanceof HTMLDialogElement && !root.open) root.showModal();
+    root.getBoundingClientRect();
+    root.classList.add("is-open");
+    root.setAttribute("aria-hidden", "false");
+    document.body.classList.add("side-cart_sidecart-open");
+    if (cart) render(cart);
+    else {
+      if (currentCart) render(currentCart);
+      load();
+    }
+    root
+      .querySelector<HTMLElement>(".side-cart_side-cart-close")
+      ?.focus({ preventScroll: true });
+    document.dispatchEvent(new CustomEvent("sidecart:open"));
+  }
+
+  function close() {
+    if (
+      !(root instanceof HTMLDialogElement) ||
+      !root.open ||
+      !root.classList.contains("is-open")
+    )
+      return;
+    root.classList.remove("is-open");
+    const duration = matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? 0
+      : 480;
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      root.close();
+      content?.replaceChildren();
+      root.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("side-cart_sidecart-open");
+      if (lastFocus instanceof HTMLElement) lastFocus.focus();
+      document.dispatchEvent(new CustomEvent("sidecart:close"));
+    }, duration);
+  }
+
+  document
+    .querySelectorAll<HTMLElement>("[data-sidecart-close]")
+    .forEach((button) => button.addEventListener("click", close));
+  root?.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") close();
+  });
+  document.addEventListener("cart:open", (event) => open(event.detail?.cart));
+  document.addEventListener("cart:updated", (event) =>
+    render(event.detail?.cart),
+  );
+
+  content?.addEventListener("click", async (event) => {
+    const button =
+      event.target instanceof Element
+        ? event.target.closest("[data-sidecart-action]")
+        : null;
+    if (!(button instanceof HTMLButtonElement)) return;
+    const row = button.closest("[data-sidecart-key]");
+    const key = row?.getAttribute("data-sidecart-key");
+    if (!key) return;
+    const item = currentCart?.items?.find((entry) => entry.key === key);
+    if (!item) return;
+
+    const action = button.dataset.sidecartAction;
+    button.disabled = true;
+    try {
+      if (action === "remove") await cartRequest({ action: "remove", key });
+      if (action === "increase")
+        await cartRequest({
+          action: "update",
+          key,
+          quantity: item.quantity + 1,
+        });
+      if (action === "decrease")
+        await cartRequest({
+          action: "update",
+          key,
+          quantity: Math.max(
+            item.quantity_limits?.minimum || 1,
+            item.quantity - 1,
+          ),
+        });
+    } catch (error) {
+      alert(
+        error instanceof Error
+          ? error.message
+          : "No se pudo actualizar el carrito.",
+      );
+      button.disabled = false;
+    }
+  });
+
+  document.addEventListener("click", async (event) => {
+    const target =
+      event.target instanceof Element
+        ? event.target.closest("[data-add-simple]")
+        : null;
+    if (!(target instanceof HTMLButtonElement) || target.disabled) return;
+    const id = Number(target.dataset.productId);
+    if (!id) return;
+    target.disabled = true;
+    target.setAttribute("aria-busy", "true");
+    try {
+      const cart = await cartRequest({ action: "add", id, quantity: 1 });
+      open(cart);
+    } catch (error) {
+      alert(
+        error instanceof Error
+          ? error.message
+          : "No se pudo agregar el producto.",
+      );
+    } finally {
+      target.disabled = false;
+      target.removeAttribute("aria-busy");
+    }
+  });
+
+  couponForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!(couponForm instanceof HTMLFormElement)) return;
+
+    const input = couponForm.elements.namedItem("coupon");
+    if (!(input instanceof HTMLInputElement) || !input.value.trim()) return;
+
+    if (couponStatus instanceof HTMLElement) {
+      couponStatus.textContent = "Aplicando…";
+      couponStatus.classList.remove("error");
+    }
+
+    try {
+      await cartRequest({ action: "coupon-apply", code: input.value.trim() });
+      input.value = "";
+      if (couponStatus instanceof HTMLElement)
+        couponStatus.textContent = "Cupón aplicado.";
+    } catch (error) {
+      if (couponStatus instanceof HTMLElement) {
+        couponStatus.textContent =
+          error instanceof Error
+            ? error.message
+            : "No se pudo aplicar el cupón.";
+        couponStatus.classList.add("error");
+      }
+    }
+  });
+
+  appliedCoupons?.addEventListener("click", async (event) => {
+    const button =
+      event.target instanceof Element
+        ? event.target.closest("[data-sidecart-remove-coupon]")
+        : null;
+
+    if (!(button instanceof HTMLButtonElement)) return;
+    const code = button.getAttribute("data-sidecart-remove-coupon");
+    if (!code) return;
+
+    button.disabled = true;
+    try {
+      await cartRequest({ action: "coupon-remove", code });
+      if (couponStatus instanceof HTMLElement)
+        couponStatus.textContent = "Cupón eliminado.";
+    } catch (error) {
+      if (couponStatus instanceof HTMLElement) {
+        couponStatus.textContent =
+          error instanceof Error
+            ? error.message
+            : "No se pudo quitar el cupón.";
+        couponStatus.classList.add("error");
+      }
+      button.disabled = false;
+    }
+  });
+
+  const initialCart = root?.dataset.initialCart;
+  if (initialCart) {
+    try {
+      render(JSON.parse(initialCart));
+    } catch {
+      // Opening the drawer lets the customer retry without an automatic loop.
+    }
+    delete root!.dataset.initialCart;
+  } else if (root?.dataset.cartAttempted !== "true") {
+    load();
+  }
+  window.SideCart = { open, close, render, load };
+</script>
+<style is:global>
+  @layer components {
+    body:has(#side-cart[open]) {
+      overflow: hidden;
+    }
+
+    .side-cart_wrap {
+      .side-cart_side-cart {
+        height: 100dvh;
+        max-height: none;
+        margin: 0;
+        border: 0;
+        background: transparent;
+        overflow: clip;
+        color: var(--text);
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        pointer-events: none;
+        visibility: visible;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .side-cart_side-cart-panel,
+        .side-cart_side-cart-backdrop {
+          transition: none;
+        }
+      }
+      .side-cart_side-cart.is-open {
+        pointer-events: auto;
+        visibility: visible;
+      }
+      .side-cart_side-cart-backdrop {
+        position: absolute;
+        inset: 0;
+        border: 0;
+        background: var(--store-backdrop);
+        opacity: 0;
+        transition: opacity var(--open-duration) var(--open-ease);
+      }
+      .is-open .side-cart_side-cart-backdrop {
+        opacity: 1;
+      }
+      .side-cart_side-cart-panel {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: min(28.75rem, 94vw);
+        background: var(--background);
+        transform: translate3d(100%, 0, 0);
+        transition: transform var(--open-duration) var(--open-ease);
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        box-shadow: var(--store-shadow);
+      }
+      .is-open .side-cart_side-cart-panel {
+        transform: translate3d(0, 0, 0);
+      }
+      .side-cart_side-cart-header {
+        display: flex;
+        border-bottom: 0.0625rem solid var(--border);
+      }
+      .side-cart_side-cart-close {
+        font-size: var(--h5);
+        line-height: 1;
+        border: 0;
+        background: none;
+        cursor: pointer;
+      }
+      .side-cart_side-cart-content {
+        min-height: 0;
+        overflow: auto;
+      }
+      .side-cart_side-cart-items {
+        list-style: none;
+        margin: 0;
+      }
+      .side-cart_side-cart-item {
+        display: grid;
+        grid-template-columns: 5.25rem 1fr;
+        gap: var(--space-4);
+        padding: var(--space-4) 0;
+        border-bottom: 0.0625rem solid var(--background-2);
+      }
+      .side-cart_side-cart-item img {
+        width: 5.25rem;
+        height: 5.25rem;
+        object-fit: cover;
+        background: var(--background-2);
+      }
+      .side-cart_side-cart-item-main {
+        display: grid;
+        gap: 0.4rem;
+        min-width: 0;
+      }
+      .side-cart_item-attributes {
+        margin: 0;
+        font-size: var(--text-small);
+        color: var(--text-2);
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+      }
+      .side-cart_side-cart-actions {
+        display: flex;
+        gap: var(--control-gap);
+        flex-wrap: wrap;
+        margin-top: 0.25rem;
+      }
+      .side-cart_quantity-control {
+        --control-height: 2.25rem;
+        gap: var(--control-gap);
+        display: grid;
+        grid-template-columns: var(--control-height) 3rem var(--control-height);
+      }
+      .side-cart_quantity-control button,
+      .side-cart_quantity-control span {
+        height: var(--control-height);
+        min-height: var(--control-height);
+        min-width: 0;
+        padding: 0;
+        text-align: center;
+        display: grid;
+        place-items: center;
+      }
+      .side-cart_quantity-control button {
+        width: var(--control-height);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+      .side-cart_quantity-control span {
+        border-left: 0;
+        border-right: 0;
+        min-width: 0;
+        font-weight: var(--primary-regular);
+      }
+      .side-cart_quantity-control button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+      .side-cart_remove {
+        display: grid;
+        place-items: center;
+        border: 0;
+        background: none;
+        color: var(--text);
+        cursor: pointer;
+      }
+      .side-cart_remove svg {
+        width: 1rem;
+        height: 1rem;
+      }
+      .side-cart_remove:hover {
+        color: var(--text);
+      }
+      .side-cart_side-cart-footer {
+        min-width: 0;
+        padding-bottom: max(var(--space-5), env(safe-area-inset-bottom));
+        border-top: 0.0625rem solid var(--border);
+        background: var(--background);
+      }
+      .side-cart_side-cart-coupon {
+        margin-bottom: var(--space-4);
+        border-bottom: 0.0625rem solid var(--border);
+      }
+      .side-cart_side-cart-coupon form {
+        gap: var(--control-gap);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .side-cart_side-cart-coupon input {
+        min-width: 0;
+        min-height: var(--control-height);
+      }
+      .side-cart_side-cart-coupon form button {
+        min-height: var(--control-height);
+        cursor: pointer;
+      }
+      .side-cart_side-cart-coupon p {
+        min-height: 1em;
+        margin: 0.4rem 0 0;
+        font-size: var(--text-small);
+        color: var(--text-2);
+      }
+      .side-cart_side-cart-coupon p.error {
+        color: var(--store-danger);
+      }
+      .side-cart_side-cart-applied-coupons {
+        list-style: none;
+        margin: var(--space-2) 0 0;
+        padding: 0;
+        display: grid;
+        gap: 0.4rem;
+      }
+      .side-cart_side-cart-applied-coupons li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.5rem 0.6rem;
+        border: 0.0625rem solid var(--border);
+        border-radius: var(--radius-small);
+        font-size: var(--text-small);
+      }
+      .side-cart_side-cart-coupon p:empty {
+        display: none;
+      }
+      .side-cart_coupon-label {
+        display: flex;
+        gap: var(--space-2);
+      }
+      .side-cart_side-cart-applied-coupons svg {
+        width: 1rem;
+        height: 1rem;
+        display: block;
+      }
+      .side-cart_side-cart-applied-coupons button {
+        width: 1.75rem;
+        height: 1.75rem;
+        min-height: 1.75rem;
+        padding: 0;
+        background: transparent;
+        color: var(--text);
+        cursor: pointer;
+      }
+      .side-cart_side-cart-subtotal,
+      .side-cart_side-cart-discount {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-4);
+        font-size: var(--text-main);
+        margin-bottom: 0.55rem;
+      }
+      .side-cart_side-cart-discount {
+        color: var(--store-success);
+      }
+      .side-cart_side-cart-subtotal {
+        margin-bottom: 0.55rem;
+      }
+      .side-cart_side-cart-buttons {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.75rem;
+      }
+      .side-cart_side-cart-buttons a {
+        text-align: center;
+        min-width: 0;
+        padding: 0.75rem 0.5rem;
+        font-size: var(--text-small);
+        white-space: normal;
+        border-radius: var(--radius-small);
+      }
+      .side-cart_side-cart-primary {
+        background: var(--text);
+        color: var(--background);
+      }
+      body.side-cart_sidecart-open {
+        overflow: hidden;
+      }
+    }
+  }
+</style>

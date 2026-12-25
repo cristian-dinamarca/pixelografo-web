@@ -1,0 +1,1994 @@
+---
+import { Image } from "astro:assets";
+import PrivacyNotice from "@/components/content/PrivacyNotice.astro";
+import Choice from "@/components/form/Choice.astro";
+import ChileAddressFields from "@/components/content/ChileAddressFields.astro";
+
+import Section from "@/components/wrapper/Section.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  cart: any;
+  checkoutError: any;
+  user: any;
+  existingOrder: any;
+  existingOrderId: any;
+  guestOrderKey: any;
+  isExistingOrderPayment: any;
+  payments: any;
+  billing: any;
+  delivery: any;
+  fiscalFromOrder: any;
+  paymentLabel: any;
+  money: any;
+  cartItems: any;
+  hasShipping: any;
+  hasTax: any;
+  discountTotal: any;
+  hasDiscount: any;
+  selectedFiscalType: any;
+  canChooseFiscalDocument: any;
+  checkoutFiscalMode: any;
+  invoiceUsesDeliveryByDefault: any;
+  invoiceAddressValues: any;
+  showFiscalPanel: any;
+}
+const {
+  render = true,
+  cart,
+  checkoutError,
+  user,
+  existingOrder,
+  existingOrderId,
+  guestOrderKey,
+  isExistingOrderPayment,
+  payments,
+  billing,
+  delivery,
+  fiscalFromOrder,
+  paymentLabel,
+  money,
+  cartItems,
+  hasShipping,
+  hasTax,
+  discountTotal,
+  hasDiscount,
+  selectedFiscalType,
+  canChooseFiscalDocument,
+  checkoutFiscalMode,
+  invoiceUsesDeliveryByDefault,
+  invoiceAddressValues,
+  showFiscalPanel,
+} = Astro.props;
+
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Form from "@/components/form/Form.astro";
+import Input from "@/components/form/Input.astro";
+import Button from "@/components/Button.astro";
+
+import Grid from "@/components/wrapper/Grid.astro";
+---
+
+{
+  render && (
+    <Section class="store-checkout_wrap" paddingTop="7">
+      <section class="store-checkout_checkout width-full">
+        <div class="store-checkout_checkout-heading justify-content-between align-items-start margin-bottom-6">
+          <div>
+            <Heading tag="h1" variant="h2">
+              {isExistingOrderPayment
+                ? `Pagar pedido #${existingOrder?.number || existingOrderId}`
+                : "Datos y pago"}
+            </Heading>
+            {!user && !checkoutError && !isExistingOrderPayment && (
+              <p class="checkout-guest-note">
+                Puedes comprar sin crear una cuenta.
+              </p>
+            )}
+            {!checkoutError && (
+              <a class="checkout-summary-shortcut" href="#order-summary-title">
+                Ver resumen de compra
+              </a>
+            )}
+          </div>
+          {!user && (
+            <Button
+              element="link"
+              class="store-checkout_login-button padding-left-4 padding-right-4"
+              href={`/login?redirect=${encodeURIComponent(Astro.url.pathname + Astro.url.search)}`}
+            >
+              Ya tengo cuenta · Iniciar sesión
+            </Button>
+          )}
+          {user && (
+            <Paragraph class="store-checkout_signed">
+              Conectado como <strong>{user.email}</strong>
+            </Paragraph>
+          )}
+        </div>
+
+        {checkoutError ? (
+          <section class="store-checkout_error-box">
+            <Heading tag="h2" variant="h4">
+              No pudimos preparar tu compra
+            </Heading>
+            <Paragraph>
+              {isExistingOrderPayment
+                ? "No pudimos preparar este pedido para el pago. Puede que ya haya sido pagado o que su estado haya cambiado."
+                : "Ocurrió un problema al preparar el pago. Inténtalo nuevamente en unos segundos."}
+            </Paragraph>
+            <Button
+              element="link"
+              class="store-checkout_retry-checkout radius-small weight-bold margin-top-4"
+              href={
+                isExistingOrderPayment
+                  ? "/mi-cuenta"
+                  : "/checkout?payment_retry=1"
+              }
+            >
+              {isExistingOrderPayment
+                ? "Volver a Mis pedidos"
+                : "Volver a intentar"}
+            </Button>
+          </section>
+        ) : (
+          <Form
+            submission="custom"
+            id="checkout-form"
+            class="store-checkout_checkout-layout"
+          >
+            <div class="store-checkout_checkout-main">
+              <PrivacyNotice
+                compact
+                purpose="preparar tu pedido, gestionar el pago y coordinar la entrega"
+              />
+              <section
+                data-scroll-reveal
+                class="store-checkout_panel contact-panel radius-small"
+              >
+                <div class="store-checkout_panel-heading justify-content-between">
+                  <Heading tag="h2" variant="h4">
+                    Contacto
+                  </Heading>
+                  {!user && (
+                    <span>
+                      Usaremos este correo para enviarte información sobre tu
+                      compra.
+                    </span>
+                  )}
+                </div>
+                <label class="store-checkout_contact-email weight-bold">
+                  Correo electrónico
+                  <Input
+                    externalLabel
+                    name="email"
+                    variant="email"
+                    data-email-access={!user || undefined}
+                    autocomplete="email"
+                    value={billing.email || user?.email || ""}
+                    required
+                  />
+                </label>
+                <p
+                  class="text text-style-small"
+                  data-email-access-status
+                  role="status"
+                  aria-live="polite"
+                />
+                <Button
+                  type="button"
+                  emphasis="dark"
+                  data-email-access-reopen
+                  hidden
+                >
+                  Ingresar código de confirmación
+                </Button>
+                <p
+                  class="text text-style-main"
+                  class="store-checkout_checkout-save-hint"
+                  id="checkout-save-hint"
+                  aria-live="polite"
+                />
+              </section>
+
+              <section
+                data-scroll-reveal
+                class="store-checkout_panel radius-small"
+              >
+                <Heading tag="h2" variant="h4">
+                  Entrega
+                </Heading>
+                <Grid small={2} class="store-checkout_grid">
+                  <label>
+                    Nombre
+                    <Input
+                      externalLabel
+                      name="first_name"
+                      autocomplete="given-name"
+                      value={
+                        delivery.first_name ||
+                        billing.first_name ||
+                        user?.first_name ||
+                        ""
+                      }
+                      required
+                    />
+                  </label>
+                  <label>
+                    Apellido
+                    <Input
+                      externalLabel
+                      name="last_name"
+                      autocomplete="family-name"
+                      value={
+                        delivery.last_name ||
+                        billing.last_name ||
+                        user?.last_name ||
+                        ""
+                      }
+                      required
+                    />
+                  </label>
+                  <label>
+                    <span>
+                      Teléfono{" "}
+                      <small class="store-form_optional">(opcional)</small>
+                    </span>
+                    <Input
+                      externalLabel
+                      name="phone"
+                      variant="phone"
+                      autocomplete="tel"
+                      value={delivery.phone || billing.phone || ""}
+                    />
+                  </label>
+                  <ChileAddressFields values={delivery} scope="delivery" />
+                  <label>
+                    Dirección
+                    <Input
+                      externalLabel
+                      name="address_1"
+                      autocomplete="address-line1"
+                      value={delivery.address_1 || ""}
+                      required
+                    />
+                  </label>
+                  <label>
+                    <span>
+                      Depto / oficina{" "}
+                      <small class="store-form_optional">(opcional)</small>
+                    </span>
+                    <Input
+                      externalLabel
+                      name="address_2"
+                      autocomplete="address-line2"
+                      value={delivery.address_2 || ""}
+                    />
+                  </label>
+                </Grid>
+              </section>
+
+              {showFiscalPanel ? (
+                <section
+                  data-scroll-reveal
+                  class="store-checkout_panel fiscal-panel radius-small"
+                >
+                  <div class="store-checkout_panel-heading store-checkout_fiscal-heading justify-content-between margin-bottom-4">
+                    <div>
+                      <Heading tag="h2" variant="h4">
+                        Documento tributario
+                      </Heading>
+                      <span>
+                        {canChooseFiscalDocument
+                          ? "Elige el documento que necesitas para esta compra."
+                          : "Completa los datos necesarios para la factura."}
+                      </span>
+                    </div>
+                  </div>
+
+                  {canChooseFiscalDocument ? (
+                    <div
+                      class="store-checkout_document-type-selector"
+                      role="radiogroup"
+                      aria-label="Tipo de documento tributario"
+                    >
+                      <Choice
+                        class="store-checkout_document-type-option align-items-center padding-4 radius-small"
+                        type="radio"
+                        name="document_type"
+                        value="boleta"
+                        checked={selectedFiscalType === "boleta"}
+                      >
+                        <span>
+                          <strong>Boleta</strong>
+                          <small>Compra personal</small>
+                        </span>
+                      </Choice>
+
+                      <Choice
+                        class="store-checkout_document-type-option align-items-center padding-4 radius-small"
+                        type="radio"
+                        name="document_type"
+                        value="factura"
+                        checked={selectedFiscalType === "factura"}
+                      >
+                        <span>
+                          <strong>Factura</strong>
+                          <small>Compra para empresa</small>
+                        </span>
+                      </Choice>
+                    </div>
+                  ) : (
+                    <input type="hidden" name="document_type" value="factura" />
+                  )}
+
+                  <div
+                    class="store-checkout_invoice-fields margin-top-4 padding-top-4"
+                    id="invoice-fields"
+                    hidden={selectedFiscalType !== "factura"}
+                    aria-hidden={
+                      selectedFiscalType === "factura" ? "false" : "true"
+                    }
+                  >
+                    <Grid
+                      small={2}
+                      class="store-checkout_grid store-checkout_invoice-company-grid margin-bottom-4"
+                    >
+                      <label>
+                        RUT
+                        <Input
+                          externalLabel
+                          name="invoice_rut"
+                          inputmode="text"
+                          autocomplete="off"
+                          placeholder="12.345.678-9"
+                          aria-describedby="invoice-rut-error"
+                          value={fiscalFromOrder?.rut || ""}
+                          data-invoice-required
+                        />
+                        <small
+                          id="invoice-rut-error"
+                          class="store-checkout_field-error weight-regular"
+                          aria-live="polite"
+                        />
+                      </label>
+
+                      <label>
+                        Nombre o razón social
+                        <Input
+                          externalLabel
+                          name="invoice_business_name"
+                          autocomplete="organization"
+                          value={fiscalFromOrder?.business_name || ""}
+                          data-invoice-required
+                        />
+                      </label>
+
+                      <label>
+                        Giro
+                        <Input
+                          externalLabel
+                          name="invoice_business_activity"
+                          autocomplete="off"
+                          value={fiscalFromOrder?.business_activity || ""}
+                          data-invoice-required
+                        />
+                      </label>
+                    </Grid>
+
+                    <Choice
+                      class="store-checkout_invoice-address-toggle align-items-start weight-bold"
+                      type="checkbox"
+                      name="invoice_same_as_shipping"
+                      checked={invoiceUsesDeliveryByDefault}
+                    >
+                      <span>
+                        Usar la dirección de entrega como dirección de
+                        facturación
+                      </span>
+                    </Choice>
+
+                    <div
+                      class="store-checkout_invoice-address-fields padding-top-4"
+                      id="invoice-address-fields"
+                      hidden={invoiceUsesDeliveryByDefault}
+                      aria-hidden={
+                        invoiceUsesDeliveryByDefault ? "true" : "false"
+                      }
+                    >
+                      <Heading tag="h3" variant="h5">
+                        Dirección de facturación
+                      </Heading>
+                      <Grid small={2} class="store-checkout_grid">
+                        <label>
+                          Nombre
+                          <Input
+                            externalLabel
+                            name="invoice_first_name"
+                            autocomplete="billing given-name"
+                            value={invoiceAddressValues.first_name || ""}
+                            data-invoice-address-required
+                          />
+                        </label>
+                        <label>
+                          Apellido
+                          <Input
+                            externalLabel
+                            name="invoice_last_name"
+                            autocomplete="billing family-name"
+                            value={invoiceAddressValues.last_name || ""}
+                            data-invoice-address-required
+                          />
+                        </label>
+                        <label>
+                          <span>
+                            Teléfono{" "}
+                            <small class="store-form_optional">
+                              (opcional)
+                            </small>
+                          </span>
+                          <Input
+                            externalLabel
+                            name="invoice_phone"
+                            variant="phone"
+                            autocomplete="billing tel"
+                            value={invoiceAddressValues.phone || ""}
+                          />
+                        </label>
+
+                        <ChileAddressFields
+                          values={invoiceAddressValues}
+                          namePrefix="invoice_"
+                          scope="invoice"
+                          allowEmpty={true}
+                        />
+
+                        <label>
+                          Dirección
+                          <Input
+                            externalLabel
+                            name="invoice_address_1"
+                            autocomplete="billing street-address"
+                            value={invoiceAddressValues.address_1 || ""}
+                            data-invoice-address-required
+                          />
+                        </label>
+                        <label>
+                          <span>
+                            Depto / oficina{" "}
+                            <small class="store-form_optional">
+                              (opcional)
+                            </small>
+                          </span>
+                          <Input
+                            externalLabel
+                            name="invoice_address_2"
+                            autocomplete="billing address-line2"
+                            value={invoiceAddressValues.address_2 || ""}
+                          />
+                        </label>
+                      </Grid>
+                    </div>
+                  </div>
+                </section>
+              ) : (
+                <input type="hidden" name="document_type" value="boleta" />
+              )}
+
+              <section class="store-checkout_save-info-row">
+                <Choice
+                  class="store-checkout_save-info align-items-center weight-bold"
+                  type="checkbox"
+                  name="save_info"
+                  checked={false}
+                >
+                  <span>
+                    {user
+                      ? "Guardar los cambios en Mi cuenta"
+                      : "Guardar esta información para la próxima vez"}
+                  </span>
+                </Choice>
+                <p class="privacy-notice">
+                  {user
+                    ? "Tu dirección quedará guardada en tu cuenta."
+                    : "Recordaremos tu dirección por 90 días en este navegador."}{" "}
+                  <a href="/cookies#datos-locales">Ver detalles</a>.
+                </p>
+                <input
+                  type="hidden"
+                  id="checkout-auth-state"
+                  value={user ? "1" : "0"}
+                />
+                <input
+                  type="hidden"
+                  id="checkout-fiscal-mode"
+                  value={checkoutFiscalMode}
+                />
+                <input
+                  type="hidden"
+                  id="checkout-existing-order-id"
+                  value={isExistingOrderPayment ? existingOrderId : ""}
+                />
+                <input
+                  type="hidden"
+                  id="checkout-guest-order-key"
+                  value={!user ? guestOrderKey : ""}
+                />
+              </section>
+
+              <section
+                data-scroll-reveal
+                class="store-checkout_panel radius-small"
+              >
+                <Heading tag="h2" variant="h4">
+                  Medio de pago
+                </Heading>
+                {isExistingOrderPayment && payments.length > 0 && (
+                  <Paragraph class="store-checkout_payment-note">
+                    Se utilizará el medio de pago asociado a este pedido.
+                  </Paragraph>
+                )}
+                {payments.length === 0 ? (
+                  <Paragraph class="store-checkout_warning">
+                    No hay medios de pago disponibles.
+                  </Paragraph>
+                ) : (
+                  <div class="store-checkout_payments">
+                    {payments.map((method: string, index: number) => (
+                      <Choice
+                        class="store-checkout_payment radius-round align-items-center"
+                        type="radio"
+                        name="payment_method"
+                        value={method}
+                        checked={index === 0}
+                        required
+                      >
+                        <span>{paymentLabel(method)}</span>
+                      </Choice>
+                    ))}
+                  </div>
+                )}
+              </section>
+            </div>
+
+            <aside
+              data-scroll-reveal
+              data-scroll-reveal-panel
+              class="store-checkout_order-summary"
+              aria-labelledby="order-summary-title"
+            >
+              <section class="store-checkout_panel summary-panel radius-small">
+                <Heading tag="h2" variant="h4" id="order-summary-title">
+                  Tu compra
+                </Heading>
+                {cartItems.length === 0 ? (
+                  <Paragraph>
+                    {isExistingOrderPayment
+                      ? "Este pedido no tiene productos disponibles."
+                      : "Tu carrito está vacío."}
+                  </Paragraph>
+                ) : (
+                  <>
+                    <ul class="store-checkout_summary-items">
+                      {cartItems.map((item: any) => (
+                        <li>
+                          <div class="checkout-item-image">
+                            {item.images?.[0]?.src || item.image?.src ? (
+                              <Image
+                                src={
+                                  item.images?.[0]?.thumbnail ||
+                                  item.images?.[0]?.src ||
+                                  item.image?.src
+                                }
+                                alt=""
+                                width={64}
+                                height={64}
+                                loading="eager"
+                                decoding="async"
+                              />
+                            ) : (
+                              <span class="store-checkout_summary-image-placeholder" />
+                            )}
+                            <span class="checkout-item-quantity">
+                              {item.quantity}
+                            </span>
+                          </div>
+                          <div>
+                            <strong>{item.name}</strong>
+                            <span>Cantidad: {item.quantity}</span>
+                          </div>
+                          <strong>
+                            {money(
+                              isExistingOrderPayment
+                                ? item.total
+                                : item.totals?.line_total ||
+                                    Number(item.prices?.price || 0) *
+                                      Number(item.quantity || 1),
+                            )}
+                          </strong>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <dl class="store-checkout_summary-totals">
+                      <div>
+                        <dt>Subtotal</dt>
+                        <dd>
+                          {money(
+                            isExistingOrderPayment
+                              ? existingOrder?.subtotal
+                              : cart?.totals?.total_items || "0",
+                          )}
+                        </dd>
+                      </div>
+                      {hasDiscount && (
+                        <div class="store-checkout_summary-discount">
+                          <dt>Descuento por cupón</dt>
+                          <dd>−{money(discountTotal)}</dd>
+                        </div>
+                      )}
+                      {hasShipping && (
+                        <div>
+                          <dt>Envío</dt>
+                          <dd>
+                            {money(
+                              isExistingOrderPayment
+                                ? existingOrder?.shipping_total
+                                : cart?.totals?.total_shipping || "0",
+                            )}
+                          </dd>
+                        </div>
+                      )}
+                      {hasTax && (
+                        <div>
+                          <dt>Impuestos</dt>
+                          <dd>
+                            {money(
+                              isExistingOrderPayment
+                                ? existingOrder?.tax_total
+                                : cart?.totals?.total_tax || "0",
+                            )}
+                          </dd>
+                        </div>
+                      )}
+                      <div class="store-checkout_summary-total weight-bold">
+                        <dt>Total</dt>
+                        <dd>
+                          {money(
+                            isExistingOrderPayment
+                              ? existingOrder?.total
+                              : cart?.totals?.total_price || "0",
+                          )}
+                        </dd>
+                      </div>
+                    </dl>
+                  </>
+                )}
+              </section>
+            </aside>
+            <div class="store-checkout_actions">
+              <Button
+                id="submit-button"
+                class="store-checkout_pay width-full radius-small weight-bold radius-round"
+                type="submit"
+                disabled={payments.length === 0 || cartItems.length === 0}
+              >
+                Ir a pagar
+              </Button>
+              <p
+                class="text text-style-main"
+                id="status"
+                class="store-checkout_checkout-status"
+                role="status"
+                aria-live="polite"
+              />
+            </div>
+          </Form>
+        )}
+      </section>
+    </Section>
+  )
+}
+<script>
+  import {
+    isFreshCheckoutDraft,
+    isFreshSavedAddress,
+    SAVED_ADDRESS_MAX_AGE,
+  } from "@/lib/checkout-storage";
+  import {
+    checkoutResponseError,
+    friendlyCheckoutError,
+  } from "@/lib/checkout-error";
+  const form = document.querySelector<HTMLFormElement>("#checkout-form");
+  const status = document.querySelector<HTMLElement>("#status");
+  const submitButton =
+    document.querySelector<HTMLButtonElement>("#submit-button");
+  const authState = document.querySelector<HTMLElement>("#checkout-auth-state");
+  const fiscalModeState = document.querySelector<HTMLElement>(
+    "#checkout-fiscal-mode",
+  );
+  const existingOrderState = document.querySelector<HTMLElement>(
+    "#checkout-existing-order-id",
+  );
+  const guestOrderKeyState = document.querySelector<HTMLElement>(
+    "#checkout-guest-order-key",
+  );
+  let loggedIn =
+    authState instanceof HTMLInputElement && authState.value === "1";
+  const existingOrderId =
+    existingOrderState instanceof HTMLInputElement
+      ? Number(existingOrderState.value || 0)
+      : 0;
+  const isExistingOrderPayment = existingOrderId > 0;
+  const guestOrderKey =
+    guestOrderKeyState instanceof HTMLInputElement
+      ? guestOrderKeyState.value.trim()
+      : "";
+  const fiscalMode =
+    fiscalModeState instanceof HTMLInputElement
+      ? fiscalModeState.value
+      : "boleta_factura";
+  const SAVED_KEY = "astro_checkout_saved_v1";
+  const DRAFT_KEY = "astro_checkout_draft_v2";
+  const DRAFT_CONTEXT = isExistingOrderPayment
+    ? `order:${existingOrderId}`
+    : "cart";
+  const CHECKOUT_SESSION_KEY = "astro_checkout_session_token_v1";
+  const PENDING_ORDER_KEY = "astro_checkout_pending_order_v1";
+  const saveHint = document.querySelector<HTMLElement>("#checkout-save-hint");
+  const invoiceFields = document.querySelector<HTMLElement>("#invoice-fields");
+  const invoiceRequiredInputs =
+    invoiceFields?.querySelectorAll<HTMLElement>("[data-invoice-required]") ||
+    [];
+  const invoiceAddressFields = document.querySelector<HTMLElement>(
+    "#invoice-address-fields",
+  );
+  const invoiceAddressRequiredInputs =
+    invoiceAddressFields?.querySelectorAll<HTMLElement>(
+      "[data-invoice-address-required], [data-chile-region], [data-chile-commune]",
+    ) || [];
+  const invoiceSameAsShipping = form?.querySelector<HTMLInputElement>(
+    '[name="invoice_same_as_shipping"]',
+  );
+  let checkoutSessionToken = "";
+  let checkoutSaveTimer: number | undefined;
+  let checkoutSubmitting = false;
+  let checkoutRetryAt = 0;
+  let pendingRecoveryUrl = "";
+
+  try {
+    checkoutSessionToken = sessionStorage.getItem(CHECKOUT_SESSION_KEY) || "";
+    localStorage.removeItem(CHECKOUT_SESSION_KEY);
+  } catch {}
+
+  const rememberPendingOrder = (orderId: string | number, orderKey = "") => {
+    const id = Number(orderId || 0);
+    if (!id) return;
+
+    try {
+      sessionStorage.setItem(
+        PENDING_ORDER_KEY,
+        JSON.stringify({
+          order_id: id,
+          order_key: String(orderKey || ""),
+          created_at: Date.now(),
+        }),
+      );
+    } catch {}
+  };
+
+  const readPendingOrder = () => {
+    try {
+      const raw = sessionStorage.getItem(PENDING_ORDER_KEY);
+      const data = raw ? JSON.parse(raw) : null;
+      const id = Number(data?.order_id || 0);
+      const createdAt = Number(data?.created_at || 0);
+
+      // Solo usamos esta recuperación automática para un intento reciente.
+      // Evita que un pedido antiguo secuestre un checkout nuevo.
+      const MAX_AGE = 6 * 60 * 60 * 1000;
+
+      if (!id || !createdAt || Date.now() - createdAt > MAX_AGE) {
+        if (raw) sessionStorage.removeItem(PENDING_ORDER_KEY);
+        return 0;
+      }
+
+      return id;
+    } catch {
+      return 0;
+    }
+  };
+
+  const resetCheckoutAfterHistoryRestore = () => {
+    if (!(submitButton instanceof HTMLButtonElement)) return;
+
+    const hasPayment =
+      isExistingOrderPayment ||
+      Boolean(form?.querySelector('input[name="payment_method"]'));
+
+    submitButton.disabled = !hasPayment;
+
+    if (
+      status instanceof HTMLElement &&
+      /redirigiendo|procesando/i.test(status.textContent || "")
+    ) {
+      status.textContent = "";
+    }
+  };
+
+  window.addEventListener("pageshow", (event) => {
+    const navigation = performance.getEntriesByType("navigation")[0];
+    const cameFromHistory =
+      event.persisted ||
+      (navigation instanceof PerformanceNavigationTiming &&
+        navigation.type === "back_forward");
+
+    if (!cameFromHistory) return;
+
+    // Si ya estamos confirmando un pedido existente, basta con reactivar
+    // el CTA restaurado por BFCache.
+    if (isExistingOrderPayment) {
+      resetCheckoutAfterHistoryRestore();
+      return;
+    }
+
+    // En un checkout nuevo, si ya habíamos creado una orden antes de salir
+    // hacia Webpay, volver con Atrás debe retomar ESA orden y no crear otra.
+    const pendingOrderId = readPendingOrder();
+
+    if (pendingOrderId) {
+      location.replace(
+        `/checkout?pay_order=${encodeURIComponent(pendingOrderId)}`,
+      );
+      return;
+    }
+
+    resetCheckoutAfterHistoryRestore();
+  });
+
+  const applyAddressValues = (
+    address: Record<string, string>,
+    { overwrite = false, prefix = "", scope = "delivery" } = {},
+  ) => {
+    if (
+      !(form instanceof HTMLFormElement) ||
+      !address ||
+      typeof address !== "object"
+    )
+      return;
+
+    const directFields = [
+      "first_name",
+      "last_name",
+      "email",
+      "phone",
+      "address_1",
+      "address_2",
+      "country",
+    ];
+
+    directFields.forEach((key) => {
+      if (!(key in address)) return;
+
+      const field = form.elements.namedItem(`${prefix}${key}`);
+      if (
+        (field instanceof HTMLInputElement ||
+          field instanceof HTMLSelectElement) &&
+        (overwrite || !field.value)
+      ) {
+        field.value = String(address[key] || "");
+      }
+    });
+
+    const container = form.querySelector(`[data-chile-address="${scope}"]`);
+    const region = container?.querySelector<HTMLElement>("[data-chile-region]");
+    const commune = container?.querySelector<HTMLElement>(
+      "[data-chile-commune]",
+    );
+
+    if (region instanceof HTMLSelectElement && address.state) {
+      if (overwrite || !region.value) {
+        region.value = String(address.state);
+        region.dataset.selected = String(address.state);
+        region.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    }
+
+    if (commune instanceof HTMLSelectElement && address.city) {
+      const setCommune = () => {
+        if (overwrite || !commune.value) {
+          commune.value = String(address.city);
+          commune.dataset.selected = String(address.city);
+        }
+      };
+
+      // El cambio de región reconstruye las opciones de comuna.
+      // Lo repetimos en el siguiente frame para asegurar que la opción exista.
+      setCommune();
+      requestAnimationFrame(setCommune);
+    }
+  };
+
+  const restoreCheckoutData = () => {
+    if (!(form instanceof HTMLFormElement)) return null;
+
+    let draft = null;
+
+    try {
+      if (!loggedIn) {
+        const raw = localStorage.getItem(SAVED_KEY);
+        const saved = raw ? JSON.parse(raw) : null;
+
+        if (!isFreshSavedAddress(saved) || !saved?.address) {
+          if (raw) localStorage.removeItem(SAVED_KEY);
+        } else {
+          applyAddressValues(saved.address, {
+            overwrite: false,
+            scope: "delivery",
+          });
+        }
+      }
+
+      const draftRaw = sessionStorage.getItem(DRAFT_KEY);
+      const parsed = draftRaw ? JSON.parse(draftRaw) : null;
+
+      if (parsed && !isFreshCheckoutDraft(parsed))
+        sessionStorage.removeItem(DRAFT_KEY);
+      if (parsed?.context === DRAFT_CONTEXT && isFreshCheckoutDraft(parsed)) {
+        draft = parsed;
+
+        if (draft?.address) {
+          // El borrador representa lo último que escribió el cliente,
+          // por lo que debe tener prioridad sobre los datos guardados en cuenta.
+          applyAddressValues(draft.address, {
+            overwrite: true,
+            scope: "delivery",
+          });
+        }
+      }
+    } catch {}
+
+    return draft;
+  };
+
+  const restoredDraft = restoreCheckoutData();
+
+  const restoreFiscalDraft = (draft: Record<string, any>) => {
+    if (!(form instanceof HTMLFormElement) || !draft?.fiscal) return;
+
+    const fiscal = draft.fiscal;
+
+    // Solo restauramos el tipo si actualmente existe un selector.
+    // Si el admin cambió a "Solo boleta" o "Solo factura", manda la
+    // configuración actual del comercio.
+    const requestedType = String(fiscal.document_type || "");
+    const radio = form.querySelector(
+      `input[name="document_type"][type="radio"][value="${requestedType}"]`,
+    );
+
+    if (radio instanceof HTMLInputElement) {
+      radio.checked = true;
+    }
+
+    const setValue = (name: string, value: unknown) => {
+      const field = form.elements.namedItem(name);
+      if (
+        field instanceof HTMLInputElement ||
+        field instanceof HTMLSelectElement
+      ) {
+        field.value = String(value ?? "");
+      }
+    };
+
+    setValue("invoice_rut", fiscal.rut || "");
+    setValue("invoice_business_name", fiscal.business_name || "");
+    setValue("invoice_business_activity", fiscal.business_activity || "");
+
+    if (invoiceSameAsShipping instanceof HTMLInputElement) {
+      invoiceSameAsShipping.checked = fiscal.same_as_shipping !== false;
+    }
+
+    if (fiscal.invoice_address) {
+      applyAddressValues(fiscal.invoice_address, {
+        overwrite: true,
+        prefix: "invoice_",
+        scope: "invoice",
+      });
+    }
+
+    if (draft.payment_method) {
+      const payment = form.querySelector(
+        `input[name="payment_method"][value="${String(draft.payment_method)}"]`,
+      );
+      if (payment instanceof HTMLInputElement) payment.checked = true;
+    }
+
+    const saveInfo = form.elements.namedItem("save_info");
+    if (
+      saveInfo instanceof HTMLInputElement &&
+      typeof draft.save_info === "boolean"
+    ) {
+      saveInfo.checked = draft.save_info;
+    }
+  };
+
+  const syncInvoiceAddress = (isInvoice: boolean) => {
+    if (!(invoiceAddressFields instanceof HTMLElement)) return;
+
+    const usesDelivery =
+      invoiceSameAsShipping instanceof HTMLInputElement
+        ? invoiceSameAsShipping.checked
+        : true;
+
+    const showSeparateAddress = isInvoice && !usesDelivery;
+
+    invoiceAddressFields.hidden = !showSeparateAddress;
+    invoiceAddressFields.setAttribute(
+      "aria-hidden",
+      showSeparateAddress ? "false" : "true",
+    );
+
+    invoiceAddressRequiredInputs.forEach((input) => {
+      if (
+        input instanceof HTMLInputElement ||
+        input instanceof HTMLSelectElement
+      ) {
+        input.required = showSeparateAddress;
+      }
+    });
+  };
+
+  const syncDocumentType = () => {
+    if (!(form instanceof HTMLFormElement)) return;
+
+    const selected = form.querySelector('input[name="document_type"]:checked');
+    const hiddenType = form.querySelector(
+      'input[name="document_type"][type="hidden"]',
+    );
+
+    const type =
+      selected instanceof HTMLInputElement
+        ? selected.value
+        : hiddenType instanceof HTMLInputElement
+          ? hiddenType.value
+          : "boleta";
+
+    const isInvoice = type === "factura";
+
+    if (invoiceFields instanceof HTMLElement) {
+      invoiceFields.hidden = !isInvoice;
+      invoiceFields.setAttribute("aria-hidden", isInvoice ? "false" : "true");
+    }
+
+    invoiceRequiredInputs.forEach((input) => {
+      if (
+        input instanceof HTMLInputElement ||
+        input instanceof HTMLSelectElement
+      ) {
+        input.required = isInvoice;
+      }
+    });
+
+    syncInvoiceAddress(isInvoice);
+  };
+
+  restoreFiscalDraft(restoredDraft);
+  syncDocumentType();
+
+  const cleanRut = (value: unknown) =>
+    String(value || "")
+      .toUpperCase()
+      .replace(/[^0-9K]/g, "");
+
+  const isValidRut = (value: unknown) => {
+    const clean = cleanRut(value);
+    if (clean.length < 2) return false;
+
+    const body = clean.slice(0, -1);
+    const verifier = clean.slice(-1);
+
+    if (!/^\d+$/.test(body)) return false;
+
+    let sum = 0;
+    let multiplier = 2;
+
+    for (let i = body.length - 1; i >= 0; i--) {
+      sum += Number(body[i]) * multiplier;
+      multiplier = multiplier === 7 ? 2 : multiplier + 1;
+    }
+
+    const remainder = 11 - (sum % 11);
+    const expected =
+      remainder === 11 ? "0" : remainder === 10 ? "K" : String(remainder);
+
+    return verifier === expected;
+  };
+
+  const formatRut = (value: unknown) => {
+    const clean = cleanRut(value);
+    if (clean.length < 2) return clean;
+
+    const body = clean.slice(0, -1);
+    const verifier = clean.slice(-1);
+
+    const formattedBody = body.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return `${formattedBody}-${verifier}`;
+  };
+
+  const rutInput = form?.querySelector<HTMLInputElement>(
+    '[name="invoice_rut"]',
+  );
+  const rutError = document.querySelector<HTMLElement>("#invoice-rut-error");
+
+  const validateRutField = ({ showError = false } = {}) => {
+    if (!(rutInput instanceof HTMLInputElement)) return true;
+
+    const selected = form?.querySelector('input[name="document_type"]:checked');
+    const hiddenType = form?.querySelector(
+      'input[name="document_type"][type="hidden"]',
+    );
+
+    const isInvoice =
+      fiscalMode === "factura" ||
+      (fiscalMode === "boleta_factura" &&
+        selected instanceof HTMLInputElement &&
+        selected.value === "factura") ||
+      (hiddenType instanceof HTMLInputElement &&
+        hiddenType.value === "factura");
+
+    if (!isInvoice) {
+      rutInput.setCustomValidity("");
+      if (rutError instanceof HTMLElement) rutError.textContent = "";
+      return true;
+    }
+
+    const value = rutInput.value.trim();
+
+    if (!value) {
+      rutInput.setCustomValidity("Ingresa el RUT.");
+      if (rutError instanceof HTMLElement)
+        rutError.textContent = showError ? "Ingresa el RUT." : "";
+      return false;
+    }
+
+    if (!isValidRut(value)) {
+      rutInput.setCustomValidity("Ingresa un RUT válido.");
+      if (rutError instanceof HTMLElement)
+        rutError.textContent = showError ? "RUT inválido." : "";
+      return false;
+    }
+
+    rutInput.setCustomValidity("");
+    if (rutError instanceof HTMLElement) rutError.textContent = "";
+    return true;
+  };
+
+  rutInput?.addEventListener("input", () => {
+    if (!(rutInput instanceof HTMLInputElement)) return;
+
+    const raw = rutInput.value;
+    const cursorWasAtEnd = rutInput.selectionStart === raw.length;
+
+    rutInput.value = formatRut(raw);
+
+    if (cursorWasAtEnd) {
+      const end = rutInput.value.length;
+      requestAnimationFrame(() => rutInput.setSelectionRange(end, end));
+    }
+
+    // Mientras escribe: valida silenciosamente, sin mostrar error.
+    validateRutField({ showError: false });
+  });
+
+  rutInput?.addEventListener("blur", () => {
+    validateRutField({ showError: true });
+  });
+
+  form?.querySelectorAll('input[name="document_type"]').forEach((input) => {
+    input.addEventListener("change", () => {
+      syncDocumentType();
+      validateRutField();
+    });
+  });
+
+  invoiceSameAsShipping?.addEventListener("change", () => {
+    syncDocumentType();
+    saveCheckoutDraft();
+  });
+
+  const captureAddress = () => {
+    if (!(form instanceof HTMLFormElement)) return null;
+    const values = Object.fromEntries(new FormData(form).entries());
+    return {
+      first_name: String(values.first_name || ""),
+      last_name: String(values.last_name || ""),
+      company: "",
+      address_1: String(values.address_1 || ""),
+      address_2: String(values.address_2 || ""),
+      city: String(values.city || ""),
+      state: String(values.state || ""),
+      postcode: "",
+      country: String(values.country || "CL"),
+      email: String(values.email || ""),
+      phone: String(values.phone || ""),
+    };
+  };
+
+  const captureCheckoutDraft = () => {
+    if (!(form instanceof HTMLFormElement)) return null;
+
+    const values = Object.fromEntries(new FormData(form).entries());
+
+    return {
+      context: DRAFT_CONTEXT,
+      created_at: Date.now(),
+      address: captureAddress(),
+      fiscal: {
+        document_type: String(values.document_type || "boleta"),
+        rut: String(values.invoice_rut || ""),
+        business_name: String(values.invoice_business_name || ""),
+        business_activity: String(values.invoice_business_activity || ""),
+        same_as_shipping: Boolean(values.invoice_same_as_shipping),
+        invoice_address: {
+          first_name: String(values.invoice_first_name || ""),
+          last_name: String(values.invoice_last_name || ""),
+          phone: String(values.invoice_phone || ""),
+          address_1: String(values.invoice_address_1 || ""),
+          address_2: String(values.invoice_address_2 || ""),
+          city: String(values.invoice_city || ""),
+          state: String(values.invoice_state || ""),
+          country: String(values.invoice_country || "CL"),
+        },
+      },
+      payment_method: String(values.payment_method || ""),
+      save_info: Boolean(values.save_info),
+    };
+  };
+
+  const saveCheckoutDraft = () => {
+    try {
+      const draft = captureCheckoutDraft();
+      if (draft) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch {}
+  };
+
+  const isValidEmail = (value: unknown) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(value || "").trim());
+
+  const persistCheckoutSession = async ({ silent = true } = {}) => {
+    if (
+      isExistingOrderPayment ||
+      checkoutSubmitting ||
+      Date.now() < checkoutRetryAt
+    )
+      return null;
+
+    const address = captureAddress();
+    if (!address || !isValidEmail(address.email)) return null;
+
+    if (saveHint instanceof HTMLElement && !silent)
+      saveHint.textContent = "Guardando checkout…";
+
+    try {
+      const response = await fetch("/api/checkout-session", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          token: checkoutSessionToken,
+          email: address.email,
+          billing: address,
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        const error = checkoutResponseError(
+          response,
+          result,
+          "checkout-session",
+        );
+        if (error.status === 429)
+          checkoutRetryAt = Date.now() + (error.retryAfter || 60) * 1000;
+        throw error;
+      }
+
+      checkoutSessionToken = String(result.data?.token || checkoutSessionToken);
+      if (checkoutSessionToken) {
+        try {
+          sessionStorage.setItem(CHECKOUT_SESSION_KEY, checkoutSessionToken);
+        } catch {}
+      }
+
+      if (saveHint instanceof HTMLElement && !silent) {
+        saveHint.textContent = "Tu carrito quedó guardado.";
+        window.setTimeout(() => {
+          if (saveHint.textContent === "Tu carrito quedó guardado.")
+            saveHint.textContent = "";
+        }, 1800);
+      }
+
+      return checkoutSessionToken;
+    } catch {
+      if (saveHint instanceof HTMLElement && !silent) saveHint.textContent = "";
+      return null;
+    }
+  };
+
+  const scheduleCheckoutSave = () => {
+    // El borrador local incluye también documento tributario y dirección
+    // de facturación. Se guarda inmediatamente antes del debounce remoto.
+    saveCheckoutDraft();
+    if (checkoutSubmitting) return;
+
+    window.clearTimeout(checkoutSaveTimer);
+    checkoutSaveTimer = window.setTimeout(
+      () => persistCheckoutSession({ silent: true }),
+      800,
+    );
+  };
+
+  form?.querySelectorAll<HTMLInputElement>("input, select").forEach((field) => {
+    field.addEventListener("input", scheduleCheckoutSave);
+    field.addEventListener("change", scheduleCheckoutSave);
+  });
+
+  form
+    ?.querySelector<HTMLInputElement>('[name="save_info"]')
+    ?.addEventListener("change", (event) => {
+      if (!(event.target as HTMLInputElement).checked) {
+        try {
+          localStorage.removeItem(SAVED_KEY);
+        } catch {}
+      }
+    });
+
+  const emailField = form?.querySelector<HTMLInputElement>('[name="email"]');
+  emailField?.addEventListener("blur", () =>
+    persistCheckoutSession({ silent: false }),
+  );
+
+  if (
+    !isExistingOrderPayment &&
+    emailField instanceof HTMLInputElement &&
+    isValidEmail(emailField.value)
+  ) {
+    window.setTimeout(() => persistCheckoutSession({ silent: true }), 250);
+  }
+
+  document
+    .querySelector<HTMLButtonElement>(".store-checkout_login-button")
+    ?.addEventListener("click", () => {
+      saveCheckoutDraft();
+    });
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (
+      !(form instanceof HTMLFormElement) ||
+      !(submitButton instanceof HTMLButtonElement) ||
+      !status
+    )
+      return;
+    if (checkoutSubmitting) return;
+    if (Date.now() < checkoutRetryAt) {
+      status.textContent = friendlyCheckoutError({
+        status: 429,
+        retryAfter: Math.ceil((checkoutRetryAt - Date.now()) / 1000),
+      });
+      return;
+    }
+    if (pendingRecoveryUrl) {
+      location.assign(pendingRecoveryUrl);
+      return;
+    }
+    checkoutSubmitting = true;
+    window.clearTimeout(checkoutSaveTimer);
+    submitButton.disabled = true;
+    status.textContent = "Procesando…";
+    saveCheckoutDraft();
+
+    try {
+      const values = Object.fromEntries(new FormData(form).entries());
+      const personal = {
+        first_name: String(values.first_name || ""),
+        last_name: String(values.last_name || ""),
+        email: String(values.email || ""),
+        phone: String(values.phone || ""),
+      };
+
+      const sharedAddress = {
+        company: "",
+        address_1: String(values.address_1 || ""),
+        address_2: String(values.address_2 || ""),
+        city: String(values.city || ""),
+        state: String(values.state || ""),
+        postcode: "",
+        country: String(values.country || "CL"),
+      };
+
+      const shippingAddress = {
+        first_name: personal.first_name,
+        last_name: personal.last_name,
+        phone: personal.phone,
+        ...sharedAddress,
+      };
+
+      const fiscalType = String(values.document_type || "boleta");
+      const useDeliveryAsBilling =
+        fiscalType !== "factura" || Boolean(values.invoice_same_as_shipping);
+
+      const invoiceAddress = {
+        first_name: String(values.invoice_first_name || ""),
+        last_name: String(values.invoice_last_name || ""),
+        phone: String(values.invoice_phone || ""),
+        company: "",
+        address_1: String(values.invoice_address_1 || ""),
+        address_2: String(values.invoice_address_2 || ""),
+        city: String(values.invoice_city || ""),
+        state: String(values.invoice_state || ""),
+        postcode: "",
+        country: String(values.invoice_country || "CL"),
+      };
+
+      const billingAddress = useDeliveryAsBilling
+        ? {
+            ...personal,
+            ...sharedAddress,
+          }
+        : {
+            first_name: invoiceAddress.first_name,
+            last_name: invoiceAddress.last_name,
+            email: personal.email,
+            phone: invoiceAddress.phone,
+            company: "",
+            address_1: invoiceAddress.address_1,
+            address_2: invoiceAddress.address_2,
+            city: invoiceAddress.city,
+            state: invoiceAddress.state,
+            postcode: "",
+            country: invoiceAddress.country,
+          };
+
+      const wantsSave = Boolean(values.save_info);
+
+      const fiscalDocument = {
+        type: fiscalType,
+        rut: String(values.invoice_rut || "").trim(),
+        business_name: String(values.invoice_business_name || "").trim(),
+        business_activity: String(
+          values.invoice_business_activity || "",
+        ).trim(),
+        // Intención explícita. WordPress es la fuente de verdad que decide
+        // cómo se guardan billing_* y shipping_* en la orden.
+        use_shipping_as_billing: useDeliveryAsBilling,
+        // Compatibilidad temporal con pedidos creados por versiones anteriores.
+        use_shipping_address: useDeliveryAsBilling,
+      };
+
+      if (fiscalDocument.type === "factura") {
+        const requiredInvoiceFields = [
+          fiscalDocument.rut,
+          fiscalDocument.business_name,
+          fiscalDocument.business_activity,
+        ];
+
+        if (!useDeliveryAsBilling) {
+          requiredInvoiceFields.push(
+            invoiceAddress.first_name,
+            invoiceAddress.last_name,
+            invoiceAddress.address_1,
+            invoiceAddress.city,
+            invoiceAddress.state,
+          );
+        }
+
+        if (requiredInvoiceFields.some((value: unknown) => !value)) {
+          throw new Error("Completa todos los datos de facturación.");
+        }
+
+        if (!isValidRut(fiscalDocument.rut)) {
+          validateRutField({ showError: true });
+          rutInput?.focus();
+          throw new Error("Ingresa un RUT válido.");
+        }
+
+        fiscalDocument.rut = formatRut(fiscalDocument.rut);
+      }
+
+      if (!loggedIn && wantsSave) {
+        const savedDeliveryAddress = captureAddress();
+
+        try {
+          if (savedDeliveryAddress) {
+            const savedAt = Date.now();
+            localStorage.setItem(
+              SAVED_KEY,
+              JSON.stringify({
+                created_at: savedAt,
+                expires: savedAt + SAVED_ADDRESS_MAX_AGE,
+                address: savedDeliveryAddress,
+              }),
+            );
+          }
+        } catch {}
+      }
+
+      if (loggedIn && wantsSave) {
+        status.textContent = "Guardando tus datos…";
+        const saveResponse = await fetch("/api/auth/customer-data", {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            section: "all",
+            personal,
+            address: sharedAddress,
+          }),
+        });
+        const saveResult = await saveResponse.json().catch(() => null);
+        if (!saveResponse.ok || !saveResult?.ok)
+          throw checkoutResponseError(
+            saveResponse,
+            saveResult,
+            "customer-data",
+          );
+      }
+
+      status.textContent = "Procesando pago…";
+
+      if (isExistingOrderPayment) {
+        const response = await fetch("/api/account/pay-order", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            order_id: existingOrderId,
+            order_key: guestOrderKey,
+            billing_address: billingAddress,
+            shipping_address: shippingAddress,
+            payment_method: String(values.payment_method || ""),
+            fiscal_document: fiscalDocument,
+          }),
+        });
+
+        const result = await response.json().catch(() => null);
+        if (!response.ok || !result?.ok) {
+          throw checkoutResponseError(response, result, "pay-order");
+        }
+
+        const redirectUrl = String(result.data?.redirect_url || "");
+        if (!redirectUrl) {
+          throw new Error("El medio de pago no devolvió una respuesta válida.");
+        }
+
+        rememberPendingOrder(existingOrderId, guestOrderKey);
+        saveCheckoutDraft();
+        status.textContent = "Redirigiendo al medio de pago…";
+        location.assign(redirectUrl);
+        return;
+      }
+
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          billing_address: billingAddress,
+          shipping_address: shippingAddress,
+          payment_method: String(values.payment_method || ""),
+          payment_data: [],
+          fiscal_document: fiscalDocument,
+        }),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.ok) {
+        if (result?.order?.id) {
+          rememberPendingOrder(result.order.id, result.order.key || "");
+          pendingRecoveryUrl = `/checkout?pay_order=${encodeURIComponent(result.order.id)}`;
+          if (result.order.key)
+            pendingRecoveryUrl += `&order_key=${encodeURIComponent(result.order.key)}`;
+        }
+        throw checkoutResponseError(response, result, "checkout");
+      }
+
+      const data = result.data;
+      if (data?.order_id) {
+        rememberPendingOrder(data.order_id, data.order_key || "");
+        pendingRecoveryUrl = `/checkout?pay_order=${encodeURIComponent(data.order_id)}`;
+        if (data.order_key)
+          pendingRecoveryUrl += `&order_key=${encodeURIComponent(data.order_key)}`;
+      }
+
+      if (data?.order_id && checkoutSessionToken) {
+        try {
+          await fetch("/api/checkout-session", {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              token: checkoutSessionToken,
+              order_id: Number(data.order_id),
+            }),
+          });
+        } catch {}
+      }
+
+      const paymentResult = data?.payment_result;
+      if (paymentResult?.redirect_url) {
+        // En este punto la orden ya existe aunque el pago todavía no termine.
+        // Guardamos su ID para que Atrás / cancelar / rechazar retome la misma
+        // orden en vez de intentar crear una nueva.
+        if (data?.order_id) {
+          rememberPendingOrder(data.order_id, data.order_key || "");
+        }
+
+        // Todavía no sabemos si el cliente pagará, cancelará o será rechazado.
+        // El borrador se elimina únicamente cuando llegamos a /pago/exito.
+        saveCheckoutDraft();
+        status.textContent = "Redirigiendo al medio de pago…";
+        location.assign(paymentResult.redirect_url);
+        return;
+      }
+      if (data?.order_id && paymentResult?.payment_status === "success") {
+        location.assign(
+          `/pago/exito?order_id=${encodeURIComponent(data.order_id)}`,
+        );
+        return;
+      }
+      throw new Error("WooCommerce no devolvió una respuesta de pago válida.");
+    } catch (error) {
+      const details = error as {
+        status?: number;
+        code?: string;
+        stage?: string;
+        retryAfter?: number;
+      };
+      if (details?.status === 429)
+        checkoutRetryAt = Date.now() + (details.retryAfter || 60) * 1000;
+      console.error("Checkout error:", {
+        status: details?.status,
+        code: details?.code,
+        stage: details?.stage,
+      });
+      status.textContent =
+        pendingRecoveryUrl && details?.status !== 429
+          ? "El pedido ya fue creado, pero faltó completar su preparación. Pulsa «Ir a pagar» para retomar el mismo pedido."
+          : friendlyCheckoutError(error);
+      checkoutSubmitting = false;
+      submitButton.disabled = false;
+    }
+  });
+</script>
+<style is:global>
+  @layer components {
+    .store-checkout_wrap {
+      .contact-panel .store-checkout_panel-heading h2 {
+        margin-bottom: 0;
+      }
+      .contact-panel .store-checkout_panel-heading {
+        margin-bottom: var(--space-3);
+      }
+      .contact-panel
+        :is([data-email-access-status], #checkout-save-hint):empty {
+        display: none;
+      }
+
+      :where(h1, h2, h3, h4, h5, h6) {
+        margin-top: 0;
+      }
+      .store-checkout_checkout {
+        min-width: 0;
+      }
+      .store-checkout_checkout-heading {
+        display: flex;
+        gap: var(--space-4);
+      }
+      .store-checkout_signed {
+        margin: 0.5rem 0;
+      }
+      .store-checkout_checkout-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(20rem, 24.375rem);
+        gap: var(--space-6);
+        align-items: start;
+      }
+      .store-checkout_order-summary {
+        position: sticky;
+        top: calc(var(--store-header-height, 6rem) + var(--space-4));
+        align-self: start;
+        min-width: 0;
+        max-height: none;
+        overflow: visible;
+      }
+      .store-checkout_checkout-main {
+        min-width: 0;
+      }
+      .store-checkout_panel > :last-child {
+        margin-bottom: 0;
+      }
+      .store-checkout_panel {
+        border: 0.0625rem solid var(--border);
+        padding: var(--space-5);
+        margin: 0 0 var(--space-4);
+      }
+      .store-checkout_grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4);
+      }
+      .store-checkout_grid label {
+        display: grid;
+        gap: 0.4rem;
+        font-weight: var(--primary-bold);
+      }
+      .store-checkout_optional {
+        font-weight: var(--primary-regular);
+        color: var(--text-2);
+        font-size: var(--text-small);
+      }
+      input,
+      select {
+        min-height: var(--control-height);
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .store-checkout_save-info-row {
+        margin: 0 0 var(--space-4);
+        padding: 0.2rem 0.1rem;
+      }
+      .store-checkout_save-info {
+        display: flex;
+        gap: 0.65rem;
+      }
+      .store-checkout_save-info input {
+        min-height: auto;
+      }
+      .store-checkout_payment-note {
+        margin: -0.25rem 0 0.8rem;
+        color: var(--text-2);
+        font-size: var(--text-small);
+      }
+      .store-checkout_payments {
+        display: grid;
+        gap: 0.65rem;
+      }
+      .store-checkout_payment {
+        display: flex;
+        gap: 0.7rem;
+        border: 0.0625rem solid var(--border);
+        padding: 0.9rem;
+      }
+      .store-checkout_payment input {
+        min-height: auto;
+      }
+      .store-checkout_summary-items {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 0px;
+      }
+      .store-checkout_summary-items li {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.75rem;
+        align-items: center;
+        padding-bottom: var(--space-2);
+        margin-bottom: var(--space-2);
+        border-bottom: 0.0625rem solid var(--border);
+      }
+      .store-checkout_summary-items li strong {
+        font-weight: normal;
+        font-size: 1rem;
+        line-height: 1.2rem;
+        padding-bottom: 0.3rem;
+      }
+      .store-checkout_summary-items img,
+      .store-checkout_summary-image-placeholder {
+        width: 3.75rem;
+        height: 3.75rem;
+        object-fit: cover;
+        background: var(--background-2);
+        border: 0.0625rem solid var(--border);
+        border-radius: var(--radius-small);
+      }
+      .store-checkout_summary-image-placeholder {
+        display: block;
+      }
+      .store-checkout_summary-items div {
+        display: grid;
+        gap: 0rem;
+      }
+      .store-checkout_summary-items span {
+        font-size: 0.85rem;
+        color: var(--text-2);
+      }
+      .store-checkout_summary-totals {
+        margin: var(--space-0) 0 0;
+        display: grid;
+        gap: 0.65rem;
+      }
+      .store-checkout_summary-totals div {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-4);
+      }
+      .store-checkout_summary-totals dt,
+      .store-checkout_summary-totals dd {
+        margin: 0;
+      }
+      .store-checkout_summary-discount {
+        color: var(--store-success);
+      }
+      .store-checkout_summary-total {
+        font-size: var(--text-main);
+        padding-top: 0.75rem;
+        border-top: 0.0625rem solid var(--border);
+      }
+      .store-checkout_pay {
+        min-height: var(--control-height);
+        border: 0;
+        background: var(--text);
+        color: var(--background);
+        font: inherit;
+        cursor: pointer;
+      }
+      .store-checkout_pay:disabled {
+        opacity: 0.5;
+      }
+      .store-checkout_checkout-status {
+        min-height: 1.2em;
+        margin: 0.65rem 0 0;
+        font-size: var(--text-small);
+        color: var(--text);
+      }
+      .store-checkout_warning,
+      .store-checkout_error-box {
+        padding: var(--space-4);
+        background: var(--background-2);
+        border-radius: var(--radius-small);
+      }
+      .store-checkout_retry-checkout {
+        display: inline-block;
+        margin-top: 0.75rem;
+        padding: 0.75rem var(--space-4);
+        border: 0.0625rem solid var(--text);
+      }
+      @media (max-width: 64rem) {
+        .store-checkout_order-summary {
+          position: static;
+          max-height: none;
+          overflow: visible;
+        }
+        .store-checkout_checkout-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 48rem) {
+        .store-checkout_panel {
+          padding: var(--space-5) var(--space-4);
+        }
+        .store-checkout_grid {
+          grid-template-columns: 1fr;
+        }
+        .store-checkout_document-type-selector {
+          grid-template-columns: 1fr;
+        }
+        .store-checkout_checkout-heading {
+          display: grid;
+        }
+        .store-checkout_summary-items li {
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+        .store-checkout_summary-items li > strong:last-child {
+          grid-column: 2;
+        }
+      }
+      .store-checkout_invoice-address-toggle {
+        display: flex;
+        gap: 0.65rem;
+        padding: 0.9rem 0;
+      }
+      .store-checkout_invoice-address-toggle input {
+        min-height: auto;
+        margin: 0.15rem 0 0;
+      }
+      .store-checkout_invoice-address-fields {
+        margin-top: 0.35rem;
+        border-top: 0.0625rem solid var(--border);
+      }
+      .store-checkout_invoice-address-fields[hidden] {
+        display: none;
+      }
+      .store-checkout_document-type-selector {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+      .store-checkout_document-type-option {
+        display: flex;
+        gap: 0.75rem;
+        border: 0.0625rem solid var(--border);
+        cursor: pointer;
+      }
+      .store-checkout_document-type-option:has(input:checked) {
+        border-color: var(--text);
+        box-shadow: var(--store-shadow);
+      }
+      .store-checkout_document-type-option input {
+        min-height: auto;
+        margin: 0;
+      }
+      .store-checkout_document-type-option span {
+        display: grid;
+        gap: 0.15rem;
+      }
+      .store-checkout_document-type-option strong {
+        font-weight: var(--primary-bold);
+      }
+      .store-checkout_document-type-option small {
+        color: var(--text-2);
+      }
+      .store-checkout_fiscal-fixed-note {
+        margin: 0.25rem 0 0;
+        color: var(--text);
+      }
+      .store-checkout_invoice-fields {
+        border-top: 0.0625rem solid var(--border);
+      }
+      .store-checkout_invoice-fields[hidden] {
+        display: none;
+      }
+      .store-checkout_field-error {
+        min-height: 1em;
+        color: var(--store-danger);
+        font-size: var(--text-small);
+      }
+      .store-checkout_panel-heading {
+        display: flex;
+        align-items: baseline;
+        gap: var(--space-4);
+        margin-bottom: var(--space-4);
+      }
+      .store-checkout_panel-heading span {
+        font-size: var(--text-small);
+        color: var(--text-2);
+      }
+      .store-checkout_contact-email {
+        display: grid;
+        gap: 0.4rem;
+      }
+      .store-checkout_contact-email input {
+        width: 100%;
+        min-height: var(--control-height);
+      }
+      .store-checkout_checkout-save-hint {
+        min-height: 1.2em;
+        margin: 0.5rem 0 0;
+        color: var(--text-2);
+        font-size: var(--text-small);
+      }
+      @media (max-width: 48rem) {
+        .store-checkout_panel-heading {
+          display: block;
+        }
+        .store-checkout_panel-heading span {
+          display: block;
+          margin-top: 0.35rem;
+        }
+      }
+    }
+  }
+</style>

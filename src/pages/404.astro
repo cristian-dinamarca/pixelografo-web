@@ -1,0 +1,18 @@
+---
+import Layout from "@/layouts/StoreLayout.astro";
+Astro.response.status = 404;
+---
+
+<Layout title="Página no encontrada" noindex={true}>
+  <section class="store-utility-page">
+    <h1>No encontramos esa página</h1>
+    <p>
+      Busca un material en el catálogo o vuelve al inicio para explorar la
+      tienda.
+    </p>
+    <div class="store-utility-actions">
+      <a class="store-primary-link" href="/tienda">Explorar el catálogo</a>
+      <a href="/">Volver al inicio</a>
+    </div>
+  </section>
+</Layout>

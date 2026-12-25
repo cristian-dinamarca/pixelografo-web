@@ -1,0 +1,164 @@
+:root {
+  --button-font-size: 0.75rem;
+  --heading-light-weight: 400;
+  --menu-font-size: min(var(--text-main), 1rem);
+  --field-font-size: min(var(--text-main), 1rem);
+  --product-card-title-size: 0.9rem;
+  --product-card-title-line-height: 1.4;
+}
+
+.store-layout_wrap :is(.accordion_title, .card_wrap .heading, .bs-title) {
+  --heading-weight: var(--primary-regular);
+  font-weight: var(--primary-regular);
+}
+
+.store-layout_wrap :is(label, .field-label, .form-choice_text) {
+  font-family: var(--heading-family);
+  font-weight: 500;
+}
+
+.store-layout_wrap
+  :is(.store-catalog_category-choice, .store-category_category-choice)
+  .form-choice_text {
+  font-family: var(--primary-family);
+  font-size: 1rem;
+  font-weight: var(--primary-regular);
+}
+
+.store-layout_wrap .store-checkout_save-info .form-choice_text {
+  font-family: var(--primary-family);
+}
+
+.store-layout_wrap
+  :is(
+    button,
+    .button_wrap:not(.logo),
+    .promotions-cta,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"]
+  ) {
+  font-family: var(--heading-family);
+  text-transform: none;
+  font-size: var(--button-font-size);
+  font-weight: var(--primary-regular);
+}
+
+.store-layout_wrap
+  :is(nav a, nav button, nav summary, .nav_link, .store-category-menu_link) {
+  font-family: var(--heading-family);
+}
+
+.store-layout_wrap
+  :is(
+    .store-nav_links,
+    .store-nav_mobile-links,
+    .store-category-menu_wrap,
+    .store-footer_wrap nav,
+    .store-account-nav_navigation
+  )
+  :is(a, button, summary, .button_wrap) {
+  font-size: var(--menu-font-size);
+  font-weight: var(--heading-light-weight);
+}
+
+.store-layout_wrap .store-category-menu_title {
+  font-size: var(--text-large);
+  font-weight: var(--primary-medium);
+}
+
+/* Navigation links follow the category toggle rather than CTA typography. */
+.store-layout_wrap
+  :is(.store-nav_links, .store-nav_mobile-links)
+  :is(
+    .store-nav_primary-list > li > .button_wrap,
+    .store-nav_mobile-list > li > .button_wrap
+  ) {
+  font-size: var(--menu-font-size);
+  font-weight: var(--heading-light-weight);
+  line-height: var(--text-main-line-height);
+  text-transform: none;
+}
+
+.store-layout_wrap .store-cart_columns {
+  font-family: var(--heading-family);
+}
+
+.store-layout_wrap .store-cart_columns > span {
+  font-weight: var(--heading-light-weight);
+}
+
+.store-layout_wrap
+  :is(.store-breadcrumb_wrap, .store-nav_header .logo, .store-footer_logo) {
+  font-family: var(--heading-family);
+}
+
+.store-layout_wrap .store-footer_wrap nav .heading {
+  font-size: var(--h5);
+  line-height: var(--h5-line-height);
+  text-transform: none;
+}
+
+.store-layout_wrap
+  :is(
+    input:not(
+      [type="button"],
+      [type="submit"],
+      [type="reset"],
+      [type="checkbox"],
+      [type="radio"]
+    ),
+    textarea,
+    select
+  ) {
+  font-size: var(--field-font-size);
+}
+
+.store-layout_wrap .store-announcement_wrap {
+  font-family: var(--heading-family);
+}
+
+.store-layout_wrap .store-announcement_wrap .marquee_panel > span {
+  font-family: var(--heading-family);
+}
+
+.store-layout_wrap .store-footer_wrap nav .button_wrap {
+  text-transform: none;
+}
+
+.store-layout_wrap .card_wrap.product:not(.compact) .card_content > .heading {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: var(--product-card-title-size);
+  line-height: var(--product-card-title-line-height);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.store-layout_wrap
+  :is(
+    .card_price,
+    .store-product_current-price,
+    .store-product_regular-price,
+    .store-product_unit-price-note,
+    #sticky-product-price,
+    #sticky-regular-price,
+    .store-product_sticky-unit-price-note,
+    .store-cart_unit-price,
+    .store-cart_cart-line-price,
+    .store-cart_totals dd,
+    .side-cart_side-cart-price,
+    [data-sidecart-subtotal-value],
+    [data-sidecart-discount-value],
+    .store-checkout_summary-items > li > strong,
+    .store-checkout_summary-totals dd,
+    .store-account_order-total,
+    .store-account_order-items > li > b,
+    .store-account_order-item-note,
+    .store-account_order-totals dd,
+    .product-search_product-search-meta > span:first-child,
+    .store-catalog_prices input
+  ) {
+  font-family: var(--heading-family);
+}

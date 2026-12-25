@@ -1,0 +1,144 @@
+---
+import "@/styles/store-bento.css";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+import Icon from "@/components/media/Icon.astro";
+import arrowIcon from "@/assets/icons/arrow-full.svg";
+import Img from "@/components/media/Img.astro";
+import { parseBento } from "@/lib/bento";
+
+interface Props {
+  data: unknown;
+  eagerFirstImage?: boolean;
+}
+const { data: raw, eagerFirstImage = false } = Astro.props;
+const data = parseBento(raw);
+const headingTag = "h2";
+const style = `--bs-min-height:${data.minHeight}px;--bs-max-height:${data.maxHeight}px;--bs-image-height:${data.imageHeight}px;--bs-gap:var(--store-card-gap);--bs-default-background:${data.defaultBackgroundColor};`;
+const cards = data.cards;
+---
+
+{
+  data.cards.length > 0 && (
+    <section
+      class:list={["bs-bento margin-bottom-5", `bs-theme-${data.theme}`]}
+      style={style}
+      aria-label="Contenido destacado"
+    >
+      <div
+        class:list={[
+          "bs-grid",
+          `bs-layout-${data.layout}`,
+          `bs-height-${data.heightMode}`,
+        ]}
+      >
+        {cards.map((card, index) => {
+          const background = card.background || card.image;
+          const cardStyle = `--bs-cols-desktop:${card.size.desktop.columns};--bs-cols-desktop-units:${Math.round(card.size.desktop.columns * 2)};--bs-rows-desktop:${card.size.desktop.rows};--bs-rows-desktop-units:${Math.round(card.size.desktop.rows * 2)};--bs-cols-tablet:${card.size.tablet.columns};--bs-cols-tablet-units:${Math.round(card.size.tablet.columns * 2)};--bs-rows-tablet:${card.size.tablet.rows};--bs-rows-tablet-units:${Math.round(card.size.tablet.rows * 2)};--bs-cols-mobile:1;--bs-cols-mobile-units:1;--bs-rows-mobile:${card.size.mobile.rows};--bs-rows-mobile-units:${Math.round(card.size.mobile.rows * 2)}`;
+          return (
+            <article
+              class:list={["bs-card", background && "bs-has-background"]}
+              style={cardStyle}
+              lang={card.lang || undefined}
+              role={data.heightMode === "bounded" ? "region" : undefined}
+              tabindex={data.heightMode === "bounded" ? 0 : undefined}
+              aria-label={
+                data.heightMode === "bounded"
+                  ? card.title || "Tarjeta"
+                  : undefined
+              }
+            >
+              <div
+                class="bs-card-surface"
+                style={
+                  card.background
+                    ? `--bs-overlay:${card.background.overlay / 100};`
+                    : undefined
+                }
+              >
+                {background && (
+                  <>
+                    <picture class="bs-background-picture" aria-hidden="true">
+                      {card.backgroundMobile && (
+                        <source
+                          media="(max-width: 640px)"
+                          srcset={
+                            card.backgroundMobile.srcset ||
+                            card.backgroundMobile.src
+                          }
+                        />
+                      )}
+                      {card.backgroundTablet && (
+                        <source
+                          media="(max-width: 1024px)"
+                          srcset={
+                            card.backgroundTablet.srcset ||
+                            card.backgroundTablet.src
+                          }
+                        />
+                      )}
+                      <Img
+                        variant="constrained"
+                        unoptimized
+                        class="bs-background"
+                        src={background.src}
+                        width={background.width}
+                        height={background.height}
+                        alt=""
+                        referrerpolicy="no-referrer"
+                        srcset={background.srcset || undefined}
+                        sizes="100vw"
+                        loading={
+                          eagerFirstImage && index === 0 ? "eager" : "lazy"
+                        }
+                        decoding="async"
+                        fetchPriority={
+                          eagerFirstImage && index === 0 ? "high" : undefined
+                        }
+                        style={`object-position:${background.focalX}% ${background.focalY}%;`}
+                      />
+                    </picture>
+                    <div class="bs-scrim" aria-hidden="true" />
+                  </>
+                )}
+                <div class="bs-body">
+                  {card.eyebrow && (
+                    <Paragraph variant="small" class="bs-eyebrow">
+                      {card.eyebrow}
+                    </Paragraph>
+                  )}
+                  {card.title && (
+                    <Heading
+                      tag={headingTag}
+                      variant="h4"
+                      class="bs-title"
+                    >
+                      {card.title}
+                    </Heading>
+                  )}
+                  {card.description && (
+                    <Paragraph class="bs-description">
+                      {card.description}
+                    </Paragraph>
+                  )}
+                  {card.link.href && (
+                    <Button
+                      element="link"
+                      emphasis="dark"
+                      class="bs-link"
+                      href={card.link.href}
+                      aria-label={`${card.link.label || "Ver más"}: ${card.title}`}
+                    >
+                      <Icon src={arrowIcon} />
+                    </Button>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  )
+}

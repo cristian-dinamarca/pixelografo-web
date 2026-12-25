@@ -1,0 +1,110 @@
+---
+import Section from "@/components/wrapper/Section.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  token: any;
+  recovery: any;
+  errorMessage: any;
+}
+const { render = true, token, recovery, errorMessage } = Astro.props;
+
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+
+import Button from "@/components/Button.astro";
+---
+
+{
+  render && (
+    <Section class="store-recovery_wrap" paddingTop="small">
+      <section data-scroll-reveal-group class="store-recovery_recovery">
+        {errorMessage ? (
+          <>
+            <Heading tag="h1" variant="h2">
+              No pudimos recuperar este carrito
+            </Heading>
+            <Paragraph>{errorMessage}</Paragraph>
+            <Button element="link" variant="link" href="/tienda">
+              Volver a la tienda
+            </Button>
+          </>
+        ) : (
+          <>
+            <div
+              class="store-recovery_spinner radius-small"
+              aria-hidden="true"
+            />
+            <Heading tag="h1" variant="h2">
+              Recuperando tu carrito…
+            </Heading>
+            <Paragraph>
+              Estamos restaurando tus productos y datos para continuar la
+              compra.
+            </Paragraph>
+          </>
+        )}
+      </section>
+    </Section>
+  )
+}
+<script
+  is:inline
+  define:vars={{
+    canRecover: render && !errorMessage,
+    recoveryBilling: recovery?.billing || {},
+    recoveryToken: recovery?.token || token,
+  }}
+>
+  if (canRecover) {
+    try {
+      sessionStorage.setItem(
+        "astro_checkout_draft_v2",
+        JSON.stringify({
+          context: "cart",
+          created_at: Date.now(),
+          address: recoveryBilling,
+        }),
+      );
+      sessionStorage.setItem("astro_checkout_session_token_v1", recoveryToken);
+    } catch {}
+    location.replace("/checkout?recovered=1");
+  }
+</script>
+<style is:global>
+  @layer components {
+    .store-recovery_wrap {
+      .store-recovery_recovery {
+        max-width: 38.75rem;
+        margin: 8rem auto;
+        text-align: center;
+      }
+      .store-recovery_recovery p {
+        color: var(--text-2);
+        line-height: 1.6;
+      }
+      .store-recovery_recovery a {
+        display: inline-flex;
+        margin-top: var(--space-4);
+        padding: 0.8rem 1.1rem;
+        border-radius: var(--radius-small);
+        background: var(--text);
+        color: var(--background);
+        text-decoration: none;
+      }
+      .store-recovery_spinner {
+        width: 2.625rem;
+        height: 2.625rem;
+        margin: auto;
+        border: 0.1875rem solid var(--border);
+        border-top-color: var(--text);
+        animation: spin 0.75s linear infinite;
+      }
+    }
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  }
+</style>

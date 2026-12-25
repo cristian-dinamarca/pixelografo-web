@@ -1,0 +1,288 @@
+[
+  {
+    "sku": "PP-DEMO-20260929-01",
+    "name": "Cuaderno de bocetos Horizonte",
+    "image": "white-sketchbook",
+    "price": 6990,
+    "category": "Cuadernos y papeles",
+    "description": "Un cuaderno de hojas lisas para guardar ideas, practicar trazos y dibujar cada día. Su espiral permite abrirlo por completo y trabajar cómodamente sobre la mesa.",
+    "attributes": {
+      "Formato": [
+        "A5"
+      ],
+      "Papel": [
+        "120 g/m²"
+      ]
+    },
+    "type": "simple"
+  },
+  {
+    "sku": "PP-DEMO-20260929-02",
+    "name": "Lápices de colores Jardín · 12 tonos",
+    "image": "pencils",
+    "price": 8990,
+    "category": "Dibujo",
+    "description": "Una selección de doce colores para ilustrar flores, personajes y paisajes. Superpone capas suaves para crear nuevos matices y conserva las puntas afiladas para los detalles.",
+    "attributes": {
+      "Contenido": [
+        "12 lápices"
+      ],
+      "Trazo": [
+        "Seco"
+      ]
+    },
+    "type": "simple"
+  },
+  {
+    "sku": "PP-DEMO-20260929-03",
+    "name": "Acuarelas Viaje · estuche de 12 colores",
+    "image": "watercolor",
+    "price": 15990,
+    "category": "Pintura",
+    "description": "Lleva tus primeras aguadas al cuaderno con esta paleta de doce colores. Humedece cada pastilla poco a poco y utiliza la tapa del estuche para preparar tus mezclas.",
+    "attributes": {
+      "Técnica": [
+        "Acuarela"
+      ],
+      "Contenido": [
+        "12 colores"
+      ]
+    },
+    "type": "simple"
+  },
+  {
+    "sku": "PP-DEMO-20260929-04",
+    "name": "Óleos Taller · selección inicial",
+    "image": "oil-paints",
+    "price": 21990,
+    "category": "Pintura",
+    "description": "Un conjunto para explorar mezclas, veladuras y pinceladas con textura. Trabaja sobre una superficie preparada para óleo y deja secar cada capa antes de continuar.",
+    "attributes": {
+      "Técnica": [
+        "Óleo"
+      ],
+      "Contenido": [
+        "6 tubos"
+      ]
+    },
+    "type": "simple"
+  },
+  {
+    "sku": "PP-DEMO-20260929-05",
+    "name": "Pinceles Trazo · set de estudio",
+    "image": "brushes",
+    "price": 10990,
+    "category": "Pinceles y accesorios",
+    "description": "Combina trazos finos y superficies amplias con este juego de pinceles. Enjuaga las cerdas al terminar y deja secar los pinceles en horizontal para conservar su forma.",
+    "attributes": {
+      "Contenido": [
+        "5 pinceles"
+      ],
+      "Uso": [
+        "Pintura"
+      ]
+    },
+    "type": "simple"
+  },
+  {
+    "sku": "PP-DEMO-20260929-06",
+    "name": "Cuaderno Azul de ideas",
+    "image": "blue-notebook",
+    "price": 5990,
+    "category": "Cuadernos y papeles",
+    "description": "Anota composiciones, combina palabras con dibujos y lleva tus ideas contigo. Su cubierta azul aporta un toque de color a tu mesa de trabajo.",
+    "attributes": {
+      "Formato": [
+        "A5"
+      ],
+      "Interior": [
+        "Liso"
+      ]
+    },
+    "type": "simple"
+  },
+  {
+    "sku": "PP-DEMO-20260929-07",
+    "name": "Goma blanca para dibujo",
+    "image": "eraser",
+    "price": 1490,
+    "category": "Dibujo",
+    "description": "Corrige líneas de lápiz y recupera luces en tus bocetos. Utilízala con movimientos suaves y retira los residuos con un pincel limpio.",
+    "attributes": {},
+    "type": "simple"
+  },
+  {
+    "sku": "PP-DEMO-20260929-08",
+    "name": "Kit de escritorio creativo",
+    "image": "stationery",
+    "price": 12990,
+    "category": "Pinceles y accesorios",
+    "description": "Reúne los materiales básicos para empezar una nueva página: útiles de escritura, color y organización. Una invitación a reservar unos minutos al día para crear.",
+    "attributes": {},
+    "type": "simple"
+  },
+  {
+    "sku": "PP-DEMO-20260929-09",
+    "name": "Cuaderno de práctica diaria",
+    "image": "notebook",
+    "price": 4990,
+    "category": "Cuadernos y papeles",
+    "description": "Un espacio sencillo para ensayar letras, dibujar objetos cotidianos y anotar ideas. Dedica una página a cada ejercicio y observa cómo evoluciona tu trazo.",
+    "attributes": {},
+    "type": "simple"
+  },
+  {
+    "sku": "PP-DEMO-20260929-10",
+    "name": "Selección de materiales para collage",
+    "image": "materials",
+    "price": 7990,
+    "category": "Pinceles y accesorios",
+    "description": "Explora composiciones con recortes, contrastes y capas. Organiza tus piezas antes de pegarlas y combina el collage con dibujo para darle un acabado personal.",
+    "attributes": {},
+    "type": "simple"
+  },
+  {
+    "sku": "PP-DEMO-20260929-11",
+    "name": "Bitácora de color y bocetos",
+    "image": "sketchbook",
+    "price": 9990,
+    "category": "Cuadernos y papeles",
+    "description": "Crea una biblioteca personal de combinaciones de color y pequeños dibujos. Ideal para planificar ilustraciones antes de comenzar una composición más grande.",
+    "attributes": {},
+    "type": "simple"
+  },
+  {
+    "sku": "PP-DEMO-20260929-12",
+    "name": "Set de exploración artística",
+    "image": "workspace",
+    "price": 18990,
+    "category": "Pinceles y accesorios",
+    "description": "Prepara una sesión creativa con materiales para dibujar y experimentar sobre papel. Prueba distintas herramientas y registra tus mezclas favoritas en una bitácora.",
+    "attributes": {},
+    "type": "simple"
+  },
+  {
+    "sku": "PP-DEMO-20260929-13",
+    "name": "Cuaderno Espiral para ilustración",
+    "image": "white-sketchbook",
+    "price": 6990,
+    "category": "Cuadernos y papeles",
+    "description": "Elige el formato que acompaña tu manera de dibujar: pequeño para salir con él o amplio para trabajar en el taller. La encuadernación en espiral facilita apoyar las páginas.",
+    "attributes": {
+      "Formato": [
+        "A5",
+        "A4"
+      ]
+    },
+    "type": "variable"
+  },
+  {
+    "sku": "PP-DEMO-20260929-14",
+    "name": "Lápices de colores Estudio",
+    "image": "pencils",
+    "price": 11990,
+    "category": "Dibujo",
+    "description": "Escoge una caja compacta o una paleta más amplia para tus ilustraciones. Aplica los colores con poca presión y construye profundidad mediante capas.",
+    "attributes": {
+      "Presentación": [
+        "12 colores",
+        "24 colores",
+        "36 colores"
+      ]
+    },
+    "type": "variable"
+  },
+  {
+    "sku": "PP-DEMO-20260929-15",
+    "name": "Acuarelas Paisaje",
+    "image": "watercolor",
+    "price": 16990,
+    "category": "Pintura",
+    "description": "Una paleta para estudiar cielos, vegetación y cambios de luz. Elige la cantidad de colores y descubre nuevas mezclas con agua y un pincel limpio.",
+    "attributes": {
+      "Presentación": [
+        "12 colores",
+        "24 colores"
+      ]
+    },
+    "type": "variable"
+  },
+  {
+    "sku": "PP-DEMO-20260929-16",
+    "name": "Óleo para estudio de color",
+    "image": "oil-paints",
+    "price": 5990,
+    "category": "Pintura",
+    "description": "Selecciona el tono que falta en tu paleta y explora sus mezclas. La pintura al óleo permite trabajar transiciones suaves y volver sobre la pincelada durante la sesión.",
+    "attributes": {
+      "Color": [
+        "Azul ultramar",
+        "Amarillo ocre",
+        "Rojo carmín"
+      ]
+    },
+    "type": "variable"
+  },
+  {
+    "sku": "PP-DEMO-20260929-17",
+    "name": "Pincel redondo para acuarela",
+    "image": "brushes",
+    "price": 3490,
+    "category": "Pinceles y accesorios",
+    "description": "Un pincel redondo para líneas, hojas y pequeñas aguadas. Escoge el número según el tamaño de tus trabajos y limpia las cerdas con agua después de usarlo.",
+    "attributes": {
+      "Número": [
+        "4",
+        "8",
+        "12"
+      ]
+    },
+    "type": "variable"
+  },
+  {
+    "sku": "PP-DEMO-20260929-18",
+    "name": "Cuaderno de tapa de color",
+    "image": "blue-notebook",
+    "price": 5990,
+    "category": "Cuadernos y papeles",
+    "description": "Guarda notas, listas y dibujos en un cuaderno que puedas identificar a primera vista. Escoge tu color de cubierta y conviértelo en tu compañero de proyectos.",
+    "attributes": {
+      "Color": [
+        "Azul",
+        "Marfil"
+      ]
+    },
+    "type": "variable"
+  },
+  {
+    "sku": "PP-DEMO-20260929-19",
+    "name": "Block para acuarela de estudio",
+    "image": "sketchbook",
+    "price": 8990,
+    "category": "Cuadernos y papeles",
+    "description": "Practica degradados, reservas de blanco y mezclas húmedas. Escoge el formato de papel y fija los bordes a una tabla cuando trabajes con abundante agua.",
+    "attributes": {
+      "Formato": [
+        "A5",
+        "A4",
+        "A3"
+      ]
+    },
+    "type": "variable"
+  },
+  {
+    "sku": "PP-DEMO-20260929-20",
+    "name": "Set de pinceles para óleo",
+    "image": "paint-tools",
+    "price": 8990,
+    "category": "Pinceles y accesorios",
+    "description": "Reúne los pinceles que necesitas para trabajar manchas, bordes y texturas. Elige la cantidad de piezas y limpia cada herramienta con un producto adecuado a tu técnica.",
+    "attributes": {
+      "Presentación": [
+        "3 pinceles",
+        "6 pinceles"
+      ]
+    },
+    "type": "variable"
+  }
+]

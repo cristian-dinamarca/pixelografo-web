@@ -1,0 +1,92 @@
+---
+export const prerender = false;
+import Layout from "@/layouts/StoreLayout.astro";
+import { getCart } from "@/lib/woocommerce/cart";
+import { formatMoney } from "@/lib/money";
+import { getStoreSettings } from "@/lib/store-settings";
+import Section from "@/components/wrapper/Section.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+
+let cart: any = null;
+let cartError = "";
+const storeSettings = await getStoreSettings();
+try {
+  cart = await getCart(Astro);
+} catch (error: any) {
+  const rateLimited = error?.status === 429;
+  Astro.response.status = rateLimited ? 429 : 503;
+  cartError = rateLimited
+    ? "La tienda está recibiendo demasiadas solicitudes. Espera un momento y vuelve a intentar cargar tu carrito."
+    : "No pudimos cargar tu carrito en este momento. Vuelve a intentarlo en unos momentos.";
+  console.error("Cart load failed", {
+    status: error?.status,
+    code: error?.code,
+  });
+}
+const money = (value: string | number) =>
+  formatMoney(value, cart?.totals || {});
+const hasShipping = Number(cart?.totals?.total_shipping || 0) > 0;
+const hasTax = Number(cart?.totals?.total_tax || 0) > 0;
+const hasDiscount = Number(cart?.totals?.total_discount || 0) > 0;
+const coupons = Array.isArray(cart?.coupons) ? cart.coupons : [];
+
+import { getCartItemAttributes } from "@/lib/cart-item-attributes";
+
+function getCartItemProductHref(item: any) {
+  // Some Store API payloads expose slug, others only permalink.
+  const directSlug = typeof item?.slug === "string" ? item.slug.trim() : "";
+  if (directSlug && directSlug !== "undefined" && directSlug !== "null") {
+    return `/producto/${encodeURIComponent(directSlug)}`;
+  }
+
+  const permalink =
+    typeof item?.permalink === "string" ? item.permalink.trim() : "";
+  if (permalink) {
+    try {
+      const url = new URL(permalink);
+      const parts = url.pathname.split("/").filter(Boolean);
+      const slug = decodeURIComponent(parts.at(-1) || "").trim();
+
+      if (slug && slug !== "undefined" && slug !== "null") {
+        return `/producto/${encodeURIComponent(slug)}`;
+      }
+    } catch {
+      // Ignore malformed/missing permalink and render without a broken link.
+    }
+  }
+
+  return null;
+}
+
+import StoreCart from "@/components/section/StoreCart.astro";
+---
+
+<Layout title="Carrito">
+  {
+    cartError ? (
+      <Section paddingTop="7">
+        <Heading tag="h1" variant="h2">
+          Carrito
+        </Heading>
+        <Paragraph role="alert">{cartError}</Paragraph>
+        <Button class="margin-top-4" element="link" href="/carrito">
+          Volver a intentar
+        </Button>
+      </Section>
+    ) : (
+      <StoreCart
+        cart={cart}
+        storeSettings={storeSettings}
+        money={money}
+        hasShipping={hasShipping}
+        hasTax={hasTax}
+        hasDiscount={hasDiscount}
+        coupons={coupons}
+        getCartItemAttributes={getCartItemAttributes}
+        getCartItemProductHref={getCartItemProductHref}
+      />
+    )
+  }
+</Layout>

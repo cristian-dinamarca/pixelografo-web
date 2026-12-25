@@ -1,0 +1,232 @@
+<script is:inline>
+  (() => {
+    const main = document.querySelector("#main");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    if (!main || !window.IntersectionObserver || !Element.prototype.animate)
+      return;
+    const roots = [main, document.querySelector(".store-footer_wrap")].filter(
+      Boolean,
+    );
+
+    // Groups reveal their children individually; ordinary marked blocks stay
+    // atomic, so their headings and contents never animate twice.
+    const groupItems =
+      '[data-scroll-reveal-group] > :not([data-scroll-reveal-group], [hidden], .sr-only, script, style, input[type="hidden"])';
+    const notices = '[role="status"], [role="alert"], [aria-live]';
+    const controls = 'input:not([type="hidden"]), select, textarea';
+    // A field's label and control enter together. Unlabelled controls (such as
+    // the separate email input) still get their own place in the sequence.
+    const fields = `form .field, form label:has(${controls}):not(.field *), form :is(${controls}):not(label *, .field *)`;
+    const surfaces =
+      ':is(.card_wrap, .bs-card, .store-benefits_wrap > .layout, p, .text, .button-wrapper, .button_wrap, [data-scroll-reveal]:not([data-scroll-reveal="false"])):not([data-scroll-reveal-group])';
+    const blocks = `${surfaces}:not(:has(${controls})), [data-scroll-reveal-panel], .store-cart_items > ul > li[data-scroll-reveal], ${fields}, ${groupItems}:not(:has(${controls}))`;
+    const selector = `${surfaces}, ${fields}, ${groupItems}, h1, h2, h3, [data-scroll-reveal], [data-scroll-reveal-frame]`;
+    const seen = new WeakSet();
+    const visible = new Set();
+    const animations = new Map();
+    const stagger = 80;
+    let nextRevealAt = 0;
+
+    const show = (element, delay = 0) => {
+      visible.delete(element);
+      observer.unobserve(element);
+      element.classList.remove("scroll-reveal-pending");
+      if (reduced.matches) return;
+      const isPanel = element.hasAttribute("data-scroll-reveal-panel");
+      // Frames fade in first; their children keep their own movement/stagger.
+      // Marked panels enter as one unit, with a restrained lift.
+      const frames = isPanel
+        ? [
+            { opacity: 0, translate: "0 28px" },
+            { opacity: 1, translate: "0 0" },
+          ]
+        : element.hasAttribute("data-scroll-reveal-frame")
+        ? [{ opacity: 0 }, { opacity: 1 }]
+        : [
+            { opacity: 0, translate: "0 20px" },
+            { opacity: 1, translate: "0 0" },
+          ];
+      const animation = element.animate(frames, {
+        duration: isPanel ? 850 : 600,
+        delay,
+        easing: isPanel
+          ? "cubic-bezier(.22, 1, .36, 1)"
+          : "cubic-bezier(0, 0, .3, 1)",
+        fill: "backwards",
+      });
+      animations.set(element, animation);
+      animation.finished.then(
+        () => animations.delete(element),
+        () => animations.delete(element),
+      );
+    };
+
+    const flush = () => {
+      // Do not spend the entrance animation behind the pixel curtain.
+      if (document.documentElement.dataset.pixelTransition === "active") return;
+      [...visible]
+        .sort((a, b) => {
+          const first = a.getBoundingClientRect(),
+            second = b.getBoundingClientRect();
+          return Math.abs(first.top - second.top) < 24
+            ? first.left - second.left
+            : first.top - second.top;
+        })
+        .forEach((element) => {
+          const rect = element.getBoundingClientRect();
+          if (
+            !rect.width ||
+            !rect.height ||
+            rect.top >= innerHeight ||
+            rect.bottom <= 0
+          )
+            return;
+          // One shared timeline preserves stagger across rows and separate
+          // observer callbacks, rather than restarting every row at zero.
+          const now = performance.now();
+          const start = Math.max(now, nextRevealAt);
+          show(element, start - now);
+          nextRevealAt = start + stagger;
+        });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        flush();
+      },
+      { rootMargin: "0px 0px -32px 0px", threshold: 0 },
+    );
+
+    const prepare = (root) => {
+      const candidates = root.matches?.(selector) ? [root] : [];
+      candidates.push(...root.querySelectorAll(selector));
+      for (const element of candidates) {
+        const notice = element.matches(notices);
+        const field = element.matches(fields);
+        const cartRow = element.matches(
+          ".store-cart_items > ul > li[data-scroll-reveal]",
+        );
+        const containsFields = Boolean(element.querySelector(controls));
+        const owner = element.parentElement?.closest(blocks);
+        if (
+          seen.has(element) ||
+          (element.hasAttribute("data-scroll-reveal-group") &&
+            !element.hasAttribute("data-scroll-reveal-frame")) ||
+          (notice && !element.textContent.trim()) ||
+          element.closest(
+            '.sr-only, [hidden], dialog, [data-scroll-reveal="false"]',
+          ) ||
+          (containsFields &&
+            !field &&
+            !element.matches(surfaces) &&
+            !element.hasAttribute("data-scroll-reveal-frame")) ||
+          (owner &&
+            (!notice ||
+              !seen.has(owner) ||
+              owner.classList.contains("scroll-reveal-pending") ||
+              animations.has(owner)))
+        )
+          continue;
+        seen.add(element);
+        if (
+          reduced.matches ||
+          (element.contains(document.activeElement) &&
+            !element.hasAttribute("data-scroll-reveal-panel"))
+        )
+          continue;
+        // Keep panel borders in the entrance without moving all fields as a
+        // single block or suppressing their individual stagger.
+        if (containsFields && !field && !cartRow)
+          element.setAttribute("data-scroll-reveal-frame", "");
+        element.classList.add("scroll-reveal-pending");
+        observer.observe(element);
+      }
+    };
+
+    roots.forEach(prepare);
+    const mutationObserver = new MutationObserver((records) => {
+      for (const record of records) {
+        // Empty live regions are left untouched until their message arrives.
+        const target =
+          record.target instanceof Element
+            ? record.target
+            : record.target.parentElement;
+        const notice = target?.closest(notices);
+        if (notice) prepare(notice);
+        if (record.type === "attributes" && !record.target.hidden)
+          prepare(record.target);
+        for (const node of record.addedNodes)
+          if (node instanceof Element) prepare(node);
+      }
+    });
+    roots.forEach((root) =>
+      mutationObserver.observe(root, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["hidden"],
+      }),
+    );
+
+    document.addEventListener("pixel:transition-end", flush);
+    const revealFocused = (event) => {
+      // A keyboard-focused control must not wait for its stagger slot.
+      for (
+        let element = event.target;
+        element instanceof Element && event.currentTarget.contains(element);
+        element = element.parentElement
+      ) {
+        // Keep grouped panels animating as one unit even when a child is
+        // autofocus-focused (for example, the email field on the login page).
+        if (element.hasAttribute("data-scroll-reveal-panel")) continue;
+        animations.get(element)?.cancel();
+        if (element.classList.contains("scroll-reveal-pending")) {
+          observer.unobserve(element);
+          visible.delete(element);
+          element.classList.remove("scroll-reveal-pending");
+        }
+      }
+    };
+    roots.forEach((root) => root.addEventListener("focusin", revealFocused));
+    reduced.addEventListener("change", () => {
+      if (!reduced.matches) return;
+      observer.disconnect();
+      visible.clear();
+      nextRevealAt = 0;
+      animations.forEach((animation) => animation.cancel());
+      roots.forEach((root) =>
+        root
+          .querySelectorAll(".scroll-reveal-pending")
+          .forEach((element) =>
+            element.classList.remove("scroll-reveal-pending"),
+          ),
+      );
+    });
+    addEventListener("pagehide", () => {
+      animations.forEach((animation) => animation.cancel());
+    });
+  })();
+</script>
+
+<style is:global>
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-reveal-pending {
+      opacity: 0;
+      translate: 0 20px;
+    }
+    [data-scroll-reveal-frame].scroll-reveal-pending {
+      translate: none;
+    }
+  }
+  @media print {
+    .scroll-reveal-pending {
+      opacity: 1;
+      translate: none;
+    }
+  }
+</style>

@@ -1,0 +1,110 @@
+---
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"nav"> {
+  render?: boolean;
+  title?: string;
+}
+const { render = true, title = "", ...rest } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const labels: Record<string, string> = {
+  tienda: "Tienda",
+  privacidad: "Privacidad",
+  cookies: "Cookies y datos del navegador",
+  carrito: "Carrito",
+  checkout: "Datos y pago",
+  login: "Iniciar sesión",
+  "mi-cuenta": "Mi cuenta",
+  "datos-personales": "Datos personales",
+  direccion: "Dirección",
+  pedidos: "Mis pedidos",
+  pago: "Pago",
+  exito: "Confirmación",
+  error: "Error de pago",
+  registro: "Registro",
+  recover: "Recuperar carrito",
+};
+const parts = path.split("/").filter(Boolean);
+const items: { label: string; href?: string }[] = [
+  { label: "Inicio", href: "/" },
+];
+if (parts[0] === "producto" || parts[0] === "categoria") {
+  items.push(
+    { label: "Tienda", href: "/tienda" },
+    { label: title || "Producto" },
+  );
+} else if (parts[0] === "mi-cuenta" && parts.length > 1) {
+  items.push(
+    { label: "Mi cuenta", href: "/mi-cuenta" },
+    { label: title || labels[parts[1]] || "Mi cuenta" },
+  );
+} else {
+  items.push({ label: labels[parts.at(-1) || ""] || title || "Página" });
+}
+---
+
+{
+  render && path !== "/" && (
+    <nav
+      class="store-breadcrumb_wrap"
+      aria-label="Ruta de navegación"
+      {...rest}
+    >
+      <ol>
+        {items.map((item, index) => (
+          <li>
+            {index > 0 && <span aria-hidden="true">/</span>}
+            {item.href ? (
+              <a href={item.href}>{item.label}</a>
+            ) : (
+              <span aria-current="page">{item.label}</span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+<style is:global>
+  @layer components {
+    .store-breadcrumb_wrap {
+      position: absolute;
+      top: var(--space-0);
+      left: 50%;
+      transform: translateX(-50%);
+      width: var(--site-width);
+      max-width: var(--max-width-main);
+      z-index: 1;
+      font-size: 0.75rem;
+      color: var(--text-2);
+      ol {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: var(--space-2);
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      li {
+        display: flex;
+        gap: var(--space-2);
+        min-width: 0;
+      }
+      li:last-child {
+        flex: 1;
+      }
+      [aria-current] {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      a {
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      a:hover {
+        color: var(--brand-500);
+        text-decoration: underline;
+      }
+    }
+  }
+</style>

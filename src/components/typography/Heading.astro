@@ -1,0 +1,83 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { slotContent } from "@/utils/slots.ts";
+
+type HeadingStyle =
+  | "inherit"
+  | "display"
+  | "h1"
+  | "h2"
+  | "h3"
+  | "h4"
+  | "h5"
+  | "h6"
+  | "large"
+  | "main"
+  | "small";
+
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Unbounded weight; defaults to semibold. */
+  weight?: "light" | "regular" | "medium" | "semibold";
+  /** Heading level. */
+  tag?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+  /** Type style. */
+  variant?: HeadingStyle;
+  /**
+   * Maximum line length in characters.
+   *
+   * @min 1
+   * @int
+   */
+  maxWidth?: number;
+}
+
+const {
+  render = true,
+  tag: Tag = "h2",
+  variant = Tag,
+  maxWidth,
+  weight,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const content = await slotContent(Astro.slots);
+---
+
+{
+  render && content && (
+    <Tag
+      class:list={[
+        "heading",
+        variant !== "inherit" && `text-style-${variant}`,
+        weight && `heading-${weight}`,
+        className,
+      ]}
+      style={maxWidth ? `--_mw: ${maxWidth}ch;` : undefined}
+      {...rest}
+    >
+      <Fragment set:html={content} />
+    </Tag>
+  )
+}
+
+<style is:global>
+  .heading-light {
+    --heading-weight: 300;
+    font-weight: var(--heading-weight);
+  }
+  .heading-regular {
+    --heading-weight: 400;
+    font-weight: var(--heading-weight);
+  }
+  .heading-medium {
+    --heading-weight: 500;
+    font-weight: var(--heading-weight);
+  }
+  .heading-semibold {
+    --heading-weight: 600;
+    font-weight: var(--heading-weight);
+  }
+</style>

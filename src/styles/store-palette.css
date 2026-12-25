@@ -1,0 +1,47 @@
+:root {
+  --store-field-background: #f8f5ef;
+  --palette-red: #da1723;
+  --store-field-background-hover: #ffffff;
+  --store-save-background: #f1d5b5;
+}
+
+/* Classic remains in base.css; switch storePalette to restore it. */
+:root[data-store-palette="seeds"] {
+  --palette-poppy: #007f77;
+  --palette-peach: #e9f88f;
+  --palette-daisy: #f8f5ef;
+  --palette-sage: #dce7e0;
+  --light-300: var(--palette-daisy);
+  --light-200: color-mix(
+    in srgb,
+    var(--palette-daisy) 85%,
+    var(--palette-sage)
+  );
+  --light-100: #ffffff;
+  --dark-900: #252d2b;
+  --dark-800: #3b4843;
+  --dark-700: #56635d;
+  --brand-500: var(--palette-sage);
+  --brand-text: var(--dark-900);
+  --store-action-background: var(--palette-poppy);
+  --store-action-text: var(--light-100);
+  --store-support: var(--palette-sage);
+  --store-warm: var(--palette-peach);
+  --store-accent: var(--palette-poppy);
+}
+
+:root[data-store-palette="classic"] {
+  --light-100: #ffffff;
+  --light-200: #eaeaea;
+  --light-300: #d9d9d9;
+  --dark-700: #453e42;
+  --dark-800: #2f2b2d;
+  --dark-900: #1f1d1e;
+  --brand-500: #c6fb50;
+  --brand-text: var(--dark-900);
+  --store-action-background: var(--dark-900);
+  --store-action-text: var(--light-100);
+  --store-support: var(--light-200);
+  --store-warm: var(--light-200);
+  --store-accent: var(--brand-500);
+}

@@ -1,0 +1,666 @@
+---
+import Input from "@/components/form/Input.astro";
+import AccordionItem from "@/components/interactive/AccordionItem.astro";
+import Form from "@/components/form/Form.astro";
+import Choice from "@/components/form/Choice.astro";
+import ProductGrid from "@/components/content/ProductGrid.astro";
+
+import StoreUnavailable from "@/components/content/StoreUnavailable.astro";
+import Section from "@/components/wrapper/Section.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  category: any;
+  categories?: { id: number; name: string; slug: string; count: number }[];
+  sort?: string;
+  minPrice?: string;
+  maxPrice?: string;
+  page?: number;
+  total?: number;
+  totalPages?: number;
+  search: any;
+  products: import("@/types/woocommerce").Product[];
+  loadError?: boolean;
+  pageTitle: any;
+}
+const {
+  render = true,
+  loadError = false,
+  category,
+  categories = [],
+  sort = "newest",
+  minPrice = "",
+  maxPrice = "",
+  page = 1,
+  total = 0,
+  totalPages = 0,
+  search,
+  products,
+  pageTitle,
+} = Astro.props;
+
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+
+import Button from "@/components/Button.astro";
+const categoryHref = (value: string) => {
+  const params = new URLSearchParams();
+  if (value) params.set("category", value);
+  if (search) params.set("search", search);
+  params.set("sort", sort);
+  if (minPrice) params.set("min_price", minPrice);
+  if (maxPrice) params.set("max_price", maxPrice);
+  return `/tienda?${params}`;
+};
+const formatPrice = (value: string) =>
+  value === ""
+    ? ""
+    : new Intl.NumberFormat("es-CL", {
+        style: "currency",
+        currency: "CLP",
+        maximumFractionDigits: 0,
+      }).format(Number(value));
+const sortOptions = [
+  { value: "newest", label: "Más recientes" },
+  { value: "price-asc", label: "Precio: menor a mayor" },
+  { value: "price-desc", label: "Precio: mayor a menor" },
+  { value: "name", label: "Nombre: A–Z" },
+  { value: "popularity", label: "Más vendidos" },
+  { value: "rating", label: "Mejor valorados" },
+];
+const removeFilterHref = (key: string) => {
+  const params = new URLSearchParams(
+    new URL(categoryHref(category), Astro.url).search,
+  );
+  params.delete(key);
+  params.delete("page");
+  return params.size ? `/tienda?${params}` : "/tienda";
+};
+const activeFilters = [
+  ...(Astro.url.searchParams.has("sort")
+    ? [
+        {
+          key: "sort",
+          label: sortOptions.find((item) => item.value === sort)?.label || sort,
+        },
+      ]
+    : []),
+  ...(category
+    ? [
+        {
+          key: "category",
+          label:
+            categories.find(
+              (item) => item.slug === category || String(item.id) === category,
+            )?.name || category,
+        },
+      ]
+    : []),
+  ...(search ? [{ key: "search", label: `Búsqueda: ${search}` }] : []),
+  ...(minPrice
+    ? [{ key: "min_price", label: `Mínimo: ${formatPrice(minPrice)}` }]
+    : []),
+  ...(maxPrice
+    ? [{ key: "max_price", label: `Máximo: ${formatPrice(maxPrice)}` }]
+    : []),
+];
+const pageHref = (value: number) =>
+  `${categoryHref(category)}&page=${value}#catalog-results`;
+const pages = Array.from(new Set([1, page - 1, page, page + 1, totalPages]))
+  .filter((value) => value > 0 && value <= totalPages)
+  .sort((a, b) => a - b);
+---
+
+{
+  render && (
+    <Section class="store-catalog_wrap padding-top-7" paddingTop="none">
+      <header class="store-catalog_store-heading margin-bottom-0">
+        <Heading tag="h1" variant="h2">
+          {pageTitle}
+        </Heading>
+      </header>
+      <StoreUnavailable render={loadError} />
+      {!loadError && (
+        <div class="catalog-shortcuts">
+          <a href="#catalog-sort-trigger">Filtrar y ordenar</a>
+          <a href="#catalog-results">Ver productos</a>
+        </div>
+      )}
+      <div class="store-catalog_layout margin-top-6">
+        <aside
+          data-scroll-reveal
+          data-scroll-reveal-panel
+          class="store-catalog_filters radius-small"
+          id="catalog-filters"
+          aria-label="Filtrar productos"
+        >
+          <Form
+            submission="native"
+            method="get"
+            action="/tienda"
+            class="store-catalog_sort"
+          >
+            {search && <input type="hidden" name="search" value={search} />}
+            <AccordionItem
+              heading={
+                sortOptions.find((option) => option.value === sort)?.label ||
+                "Ordenar"
+              }
+              summaryId="catalog-sort-trigger"
+              aria-label="Ordenar productos"
+              headingClass="text-style-h6"
+              data-filter-panel="sort"
+              name="catalog-filter"
+              headingTag="h2"
+              class="store-catalog_filter-group"
+            >
+              <fieldset class="store-catalog_sort-options">
+                <legend class="sr-only">Ordenar por</legend>
+                {sortOptions.map((option) => (
+                  <Choice
+                    type="radio"
+                    name="sort"
+                    value={option.value}
+                    checked={sort === option.value}
+                  >
+                    {option.label}
+                  </Choice>
+                ))}
+              </fieldset>
+            </AccordionItem>
+            <AccordionItem
+              heading="Categorías"
+              headingClass="text-style-h6"
+              data-filter-panel="category"
+              name="catalog-filter"
+              data-filter-active={Boolean(category)}
+              headingTag="h2"
+              class="store-catalog_filter-group"
+            >
+              <fieldset class="store-catalog_category-options">
+                <legend class="sr-only">Filtrar por categoría</legend>
+                <Choice
+                  type="radio"
+                  name="category"
+                  value=""
+                  checked={!category}
+                  class="store-catalog_category-choice"
+                >
+                  Ver todo
+                </Choice>
+                {categories.map((item) => (
+                  <Choice
+                    type="radio"
+                    name="category"
+                    value={item.slug}
+                    checked={
+                      category === item.slug || category === String(item.id)
+                    }
+                    class="store-catalog_category-choice"
+                  >
+                    {`${item.name} (${item.count})`}
+                  </Choice>
+                ))}
+              </fieldset>
+            </AccordionItem>
+            <AccordionItem
+              heading="Precio"
+              headingClass="text-style-h6"
+              data-filter-panel="price"
+              name="catalog-filter"
+              data-filter-active={Boolean(minPrice || maxPrice)}
+              headingTag="h2"
+              class="store-catalog_filter-group price"
+            >
+              <p id="catalog-price-help" class="sr-only">
+                Precios en pesos chilenos. Deja el campo vacío para no
+                establecer ese límite.
+              </p>
+              <div class="store-catalog_prices">
+                <div class="field">
+                  <span class="field-label" id="catalog-min-label">
+                    Mínimo
+                  </span>
+                  <Input
+                    externalLabel
+                    name="min_price"
+                    id="catalog-min-price"
+                    aria-label="Precio mínimo"
+                    aria-describedby="catalog-price-help"
+                    aria-labelledby="catalog-min-label"
+                    variant="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    placeholder="$1.000"
+                    value={formatPrice(minPrice)}
+                    data-price-input
+                  />
+                </div>
+                <div class="field">
+                  <span class="field-label" id="catalog-max-label">
+                    Máximo
+                  </span>
+                  <Input
+                    externalLabel
+                    name="max_price"
+                    id="catalog-max-price"
+                    aria-label="Precio máximo"
+                    aria-describedby="catalog-price-help"
+                    aria-labelledby="catalog-max-label"
+                    variant="text"
+                    inputmode="numeric"
+                    autocomplete="off"
+                    placeholder="$1.000.000"
+                    value={formatPrice(maxPrice)}
+                    data-price-input
+                  />
+                </div>
+              </div>
+              <Button type="submit" class="store-catalog_apply width-full">
+                Aplicar filtros
+              </Button>
+              {(minPrice || maxPrice) && (
+                <Button
+                  element="link"
+                  variant="link"
+                  href={categoryHref(category).replace(
+                    /&(?:min_price|max_price)=[^&]*/g,
+                    "",
+                  )}
+                >
+                  Quitar filtro de precio
+                </Button>
+              )}
+            </AccordionItem>
+          </Form>
+          {!loadError && total > 0 && (
+            <Paragraph class="store-catalog_count">
+              Mostrando {(page - 1) * 12 + 1}–
+              {(page - 1) * 12 + products.length} de {total} productos
+            </Paragraph>
+          )}
+        </aside>
+        <div class="store-catalog_results" id="catalog-results">
+          {activeFilters.some((filter) => filter.key !== "sort") && (
+            <div
+              class="store-catalog_active-filters"
+              role="group"
+              aria-label="Filtros activos"
+            >
+              {activeFilters
+                .filter((filter) => filter.key !== "sort")
+                .map((filter, index) => (
+                  <a
+                    style={`--filter-index: ${index}`}
+                    class="store-catalog_filter-chip align-items-center justify-content-between radius-small"
+                    href={removeFilterHref(filter.key)}
+                    aria-label={`Quitar filtro: ${filter.label}`}
+                  >
+                    <span>{filter.label}</span>
+                    <span aria-hidden="true">×</span>
+                  </a>
+                ))}
+            </div>
+          )}
+          {!loadError && products.length === 0 && (
+            <div class="store-empty-state">
+              <Paragraph>
+                {search
+                  ? "No encontramos productos para esta búsqueda."
+                  : "No hay productos para mostrar."}
+              </Paragraph>
+              {activeFilters.length > 0 && (
+                <a
+                  href={
+                    search
+                      ? `/tienda?search=${encodeURIComponent(search)}`
+                      : "/tienda"
+                  }
+                >
+                  Quitar filtros
+                </a>
+              )}
+              {(search || activeFilters.length === 0) && (
+                <a href="/tienda">Ver todo el catálogo</a>
+              )}
+            </div>
+          )}
+          <ProductGrid products={products} />
+          {!loadError && totalPages > 1 && (
+            <nav
+              class="store-catalog_pagination justify-content-center align-items-center margin-top-5"
+              aria-label="Páginas de productos"
+            >
+              <ul>
+                {page > 1 && (
+                  <li>
+                    <Button
+                      element="link"
+                      emphasis="secondary"
+                      href={pageHref(page - 1)}
+                      rel="prev"
+                      aria-label="Página anterior"
+                    >
+                      <span aria-hidden="true">←</span>
+                      <span>Anterior</span>
+                    </Button>
+                  </li>
+                )}
+                {pages.map((value, index) => (
+                  <li>
+                    {index > 0 && value - pages[index - 1] > 1 && (
+                      <span aria-hidden="true">…</span>
+                    )}
+                    <Button
+                      element="link"
+                      emphasis={value === page ? "dark" : "secondary"}
+                      href={pageHref(value)}
+                      aria-current={value === page ? "page" : undefined}
+                      aria-label={`Página ${value}`}
+                    >
+                      {value}
+                    </Button>
+                  </li>
+                ))}
+                {page < totalPages && (
+                  <li>
+                    <Button
+                      element="link"
+                      emphasis="secondary"
+                      href={pageHref(page + 1)}
+                      rel="next"
+                      aria-label="Página siguiente"
+                    >
+                      <span>Siguiente</span>
+                      <span aria-hidden="true">→</span>
+                    </Button>
+                  </li>
+                )}
+              </ul>
+            </nav>
+          )}
+        </div>
+      </div>
+    </Section>
+  )
+}
+<script>
+  document
+    .querySelectorAll<HTMLFormElement>(".store-catalog_sort")
+    .forEach((form) => {
+      const priceFields =
+        form.querySelectorAll<HTMLInputElement>("[data-price-input]");
+      const parsePrice = (value: string) => value.replace(/[$.\s]/g, "");
+      const formatter = new Intl.NumberFormat("es-CL", {
+        style: "currency",
+        currency: "CLP",
+        maximumFractionDigits: 0,
+      });
+      priceFields.forEach((input) => {
+        input.addEventListener("input", () => {
+          const clean = parsePrice(input.value);
+          input.setCustomValidity(
+            clean === "" || (/^\d+$/.test(clean) && Number(clean) <= 1e12)
+              ? ""
+              : "Ingresa un precio válido en pesos chilenos.",
+          );
+        });
+        input.addEventListener("blur", () => {
+          const clean = parsePrice(input.value);
+          if (input.validity.valid)
+            input.value = clean ? formatter.format(Number(clean)) : "";
+        });
+      });
+      form.addEventListener("formdata", (event) => {
+        priceFields.forEach((input) =>
+          event.formData.set(input.name, parsePrice(input.value)),
+        );
+      });
+      form
+        .querySelectorAll<HTMLInputElement>('input[type="radio"]')
+        .forEach((input) =>
+          input.addEventListener("change", () => form.requestSubmit()),
+        );
+      const panels = form.querySelectorAll<HTMLDetailsElement>(
+        "[data-filter-panel]",
+      );
+      document.addEventListener("click", (event) => {
+        if (event.target instanceof Node && !form.contains(event.target))
+          panels.forEach((panel) => {
+            panel.open = false;
+          });
+      });
+      form.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        const open = form.querySelector<HTMLDetailsElement>(
+          "[data-filter-panel][open]",
+        );
+        if (open) {
+          open.open = false;
+          open.querySelector<HTMLElement>("summary")?.focus();
+        }
+      });
+    });
+</script>
+<style is:global>
+  @layer components {
+    .store-catalog_wrap {
+      .store-catalog_apply {
+        --button-background: var(--store-warm);
+        --button-border: var(--store-warm);
+        --button-background-hover: color-mix(
+          in srgb,
+          var(--store-warm),
+          black 10%
+        );
+        --button-border-hover: var(--button-background-hover);
+      }
+      .store-catalog_layout {
+        display: grid;
+        grid-template-columns: 17rem minmax(0, 1fr);
+        gap: var(--space-6);
+        align-items: start;
+      }
+      .store-catalog_active-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+      }
+      .store-catalog_filter-chip {
+        display: inline-flex;
+        gap: var(--space-2);
+        padding: 0.375rem 0.625rem;
+        background: var(--store-warm);
+        font-size: var(--text-small);
+        color: var(--text);
+      }
+      .store-catalog_filter-chip:hover {
+        background: color-mix(in srgb, var(--store-warm), black 10%);
+      }
+      .store-catalog_filter-chip > :last-child {
+        flex: none;
+      }
+      .store-catalog_filters {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        border: var(--border-width) solid var(--border);
+        padding: var(--space-3) var(--space-4);
+      }
+      .store-catalog_filters .store-catalog_filter-group .heading {
+        margin: 0;
+      }
+      .store-catalog_filter-group {
+        padding-bottom: 0;
+        border-bottom: var(--border-width) solid var(--border);
+      }
+      .store-catalog_filter-group .accordion_toggle {
+        padding-block: var(--space-4);
+      }
+      .store-catalog_filter-group .accordion_body {
+        padding-bottom: var(--space-4);
+      }
+      .store-catalog_filter-group .accordion_title {
+        margin: 0;
+      }
+      .store-catalog_filter-group.price {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+      .store-catalog_filters nav {
+        display: block;
+      }
+      .store-catalog_filters nav ul {
+        display: grid;
+        gap: var(--space-2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .store-catalog_filters nav a {
+        font-size: var(--text-small);
+        line-height: 1.4;
+        justify-content: start;
+        text-align: left;
+        white-space: normal;
+      }
+      .store-catalog_category-options {
+        display: grid;
+        gap: var(--space-2);
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      .store-catalog_category-choice {
+        min-width: 0;
+        font-size: var(--text-small);
+        font-family: var(--primary-family);
+        font-weight: var(--primary-regular);
+        line-height: 1.4;
+      }
+      .store-catalog_category-choice .form-choice_text {
+        font-family: var(--primary-family);
+        font-weight: var(--primary-regular);
+      }
+      .store-catalog_filters [aria-current="page"] {
+        font-weight: var(--primary-bold);
+        color: var(--store-action-background);
+      }
+      .store-catalog_results {
+        position: relative;
+        min-width: 0;
+      }
+      .store-catalog_sort {
+        display: grid;
+        gap: var(--space-0);
+        margin: 0;
+      }
+      .store-catalog_sort .form-select {
+        min-width: 0;
+      }
+      .store-catalog_sort select[name="sort"] {
+        font-size: var(--text-small);
+        line-height: 1.4;
+      }
+      .store-catalog_prices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-2);
+        margin-bottom: var(--space-2);
+      }
+      .store-catalog_prices .field-label {
+        margin-bottom: 5px;
+      }
+      .store-catalog_prices .field-label span {
+        font-size: 0.75rem;
+      }
+      .store-catalog_prices .field {
+        gap: 0;
+      }
+      .store-catalog_prices .field,
+      .store-catalog_prices input {
+        min-width: 0;
+        width: 100%;
+      }
+      .store-catalog_prices :is(input, .field-label) {
+        font-size: var(--text-small);
+        line-height: 1.4;
+      }
+      .store-catalog_prices input {
+        padding-inline: var(--space-2);
+      }
+      .store-catalog_pagination {
+        display: block;
+      }
+      .store-catalog_pagination ul {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .store-catalog_count {
+        position: absolute;
+        bottom: calc(100% + var(--space-2));
+        right: 0;
+        margin: 0;
+        text-align: right;
+        color: var(--text-2);
+        font-size: var(--text-small);
+      }
+      .product-grid_wrap {
+        @media (width >= 48rem) {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        @media (width >= 90.0625rem) {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 64rem) {
+        .store-catalog_count {
+          position: static;
+          margin-bottom: var(--space-3);
+        }
+        .store-catalog_filters {
+          position: static;
+          max-height: none;
+          overflow: visible;
+        }
+        .store-catalog_layout {
+          padding-top: 0;
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 48rem) {
+        .store-catalog_filters {
+          padding: var(--space-1) var(--space-4) !important;
+        }
+        .store-catalog_layout {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .store-catalog_sort {
+          justify-content: start;
+          grid-template-columns: 1fr;
+        }
+      }
+      .store-catalog_store-heading {
+        display: grid;
+        gap: 0.45rem;
+      }
+      .store-catalog_store-heading a {
+        width: max-content;
+        color: var(--text-2);
+        text-decoration: none;
+        font-size: var(--text-small);
+        font-weight: var(--primary-bold);
+      }
+      .store-catalog_store-heading a:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.1875rem;
+      }
+    }
+  }
+</style>

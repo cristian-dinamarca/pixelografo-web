@@ -1,0 +1,20 @@
+---
+export const prerender = false;
+import Layout from "@/layouts/StoreLayout.astro";
+import StoreHome from "@/components/section/StoreHome.astro";
+import { getProducts } from "@/lib/woocommerce/products";
+import { getSiteContent } from "@/lib/site-content";
+const content = await getSiteContent();
+let loadError = false;
+const products = await getProducts(
+  Astro,
+  "per_page=8&orderby=date&order=desc",
+).catch(() => {
+  loadError = true;
+  return [];
+});
+---
+
+<Layout title="Arte y materiales para tu día a día" content={content}>
+  <StoreHome products={products} loadError={loadError} content={content} />
+</Layout>

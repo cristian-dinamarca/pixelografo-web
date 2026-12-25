@@ -1,0 +1,19 @@
+---
+export const prerender = false;
+import Layout from "@/layouts/StoreLayout.astro";
+const status = Astro.url.searchParams.get("status");
+const messages: Record<string, string> = {
+  "8": "La transacción no pudo ser autorizada. No se realizó ningún cobro.",
+  "9": "La transacción fue cancelada por el usuario.",
+  "10": "La transacción expiró por inactividad.",
+  "11": "Ocurrió un error en el formulario de pago.",
+  "12": "No se pudo procesar el pago.",
+  "13": "El monto del carrito cambió durante el proceso de pago.",
+};
+
+import StorePaymentError from "@/components/section/StorePaymentError.astro";
+---
+
+<Layout checkoutShell title="Pago no completado">
+  <StorePaymentError status={status} messages={messages} />
+</Layout>

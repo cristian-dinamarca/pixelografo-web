@@ -1,0 +1,424 @@
+---
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Slider from "@/components/interactive/Slider.astro";
+import Eyebrow from "@/components/typography/Eyebrow.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Card from "@/components/item/Card.astro";
+import type { Product } from "@/types/woocommerce";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Store API products. */
+  products?: Product[];
+  /** Section title. */
+  title?: string;
+  /** Eyebrow text. Supports inline markup. */
+  eyebrow?: string;
+  /** Slides shown from 64rem. */
+  slidesPerView?: number;
+  /** Slides shown from 48rem. */
+  tabletSlides?: number;
+  /** Slides shown below 48rem. */
+  mobileSlides?: number;
+  /** Show page markers. */
+  showDots?: boolean;
+  /** Show arrow controls. */
+  showArrows?: boolean;
+  /** Accessible label. */
+  ariaLabel?: string;
+  /** Additional classes on the section. */
+  class?: string;
+}
+const {
+  render = true,
+  products = [],
+  title = "Otros productos",
+  eyebrow = "",
+  slidesPerView = 4,
+  tabletSlides = 2,
+  mobileSlides = 2,
+  showDots = false,
+  showArrows = true,
+  ariaLabel = title,
+  class: className,
+} = Astro.props;
+---
+
+{
+  render && products.length > 0 && (
+    <section
+      class:list={["product-carousel_wrap", "margin-top-5", className]}
+      aria-label={ariaLabel}
+    >
+      <ContentWrapper>
+        <Eyebrow>{eyebrow}</Eyebrow>
+        <Heading tag="h2" class="text-transform-uppercase" variant="h3">
+          {title}
+        </Heading>
+        <Slider
+          label={ariaLabel}
+          variant="contained"
+          xsmall={mobileSlides}
+          medium={tabletSlides}
+          large={slidesPerView}
+          showMarkers={showDots}
+          showArrows={showArrows}
+        >
+          {products.map((product) => (
+            <Card variant="product" product={product} />
+          ))}
+        </Slider>
+      </ContentWrapper>
+    </section>
+  )
+}
+
+<script>
+  for (const carousel of document.querySelectorAll<HTMLElement>(".product-carousel_wrap")) {
+    const rail = carousel.querySelector<HTMLElement>(".slider_list");
+    if (!rail) continue;
+
+    const slider = carousel.querySelector<HTMLElement>(".slider_wrap");
+    const image = rail.querySelector<HTMLElement>(".card_visual");
+    if (slider && image) {
+      const alignControls = () => {
+        const center =
+          image.getBoundingClientRect().top -
+          slider.getBoundingClientRect().top +
+          image.offsetHeight / 2;
+        slider.style.setProperty("--product-controls-top", `${center}px`);
+      };
+      const observer = new ResizeObserver(alignControls);
+      observer.observe(rail);
+      observer.observe(image);
+      alignControls();
+    }
+
+    const cards = [...rail.children] as HTMLElement[];
+    if (!cards.length || matchMedia("(prefers-reduced-motion: reduce)").matches) continue;
+
+    let navigationActive = false;
+    let pointerOriginX = 0;
+    let pointerStartScroll = 0;
+    let pointerDown = false;
+    let pointerDragging = false;
+    let settleTimer = 0;
+    let animationFrame = 0;
+    let previousFrame = 0;
+    let interactionStart = rail.scrollLeft;
+    let navigationDirection = 0;
+    let buttonNavigation = false;
+    type CardMotion = {
+      x: number;
+      vx: number;
+      rotation: number;
+      vRotation: number;
+      targetX: number;
+      targetRotation: number;
+      progress: number;
+    };
+    const cardMotion = new Map<HTMLElement, CardMotion>();
+    cards.forEach((card) => {
+      cardMotion.set(card, {
+        x: 0,
+        vx: 0,
+        rotation: 0,
+        vRotation: 0,
+        targetX: 0,
+        targetRotation: 0,
+        progress: 0,
+      });
+    });
+
+    const applyElasticMovement = () => {
+      const railBounds = rail.getBoundingClientRect();
+      const gap = Number.parseFloat(getComputedStyle(rail).columnGap) || 0;
+      const step = Math.max((cards[0]?.offsetWidth ?? rail.clientWidth) + gap, 1);
+      const travel = rail.scrollLeft - interactionStart;
+      const measuredProgress = Math.tanh(travel / Math.max(step * 0.65, 1));
+      // Prev/Next activates the full overlap with its smooth scroll. Dragging
+      // follows the actual pointer-driven distance instead.
+      const travelProgress = buttonNavigation
+        ? navigationDirection
+        : Math.abs(measuredProgress) > 0.015
+          ? measuredProgress
+          : navigationDirection * 0.04;
+      const measuredCards = cards.map((card, index) => ({
+        card,
+        index,
+        bounds: card.getBoundingClientRect(),
+      }));
+      const visibleIndices = measuredCards
+        .filter(({ bounds }) => bounds.right > railBounds.left && bounds.left < railBounds.right)
+        .map(({ index }) => index);
+      const nextIndex = navigationDirection > 0
+        ? Math.max(...visibleIndices) + 1
+        : navigationDirection < 0
+          ? Math.min(...visibleIndices) - 1
+          : -1;
+      const participatingCards = measuredCards
+        // Include one card beyond the viewport so it joins the overlap while
+        // entering, rather than only after it has fully arrived.
+        .filter(({ bounds, index }) =>
+          (bounds.right > railBounds.left - step && bounds.left < railBounds.right + step) ||
+          index === nextIndex
+        )
+        .sort((a, b) => a.bounds.left - b.bounds.left);
+
+      cards.forEach((card) => {
+        const state = cardMotion.get(card)!;
+        state.targetX = 0;
+        state.targetRotation = 0;
+      });
+      participatingCards.forEach(({ card, index }, position) => {
+        // ScrollReveal also animates `translate` when a card enters the
+        // viewport. Cancel that one entrance animation so it cannot override
+        // the carousel's horizontal motion on the incoming card.
+        card.classList.remove("scroll-reveal-pending");
+        card.getAnimations().forEach((animation) => {
+          if (
+            animation.effect instanceof KeyframeEffect &&
+            animation.effect.getKeyframes().some((frame) => frame.translate != null)
+          ) {
+            animation.cancel();
+          }
+        });
+        const rank = participatingCards.length > 1
+          ? position / (participatingCards.length - 1)
+          : 1;
+        const progress = travelProgress < 0 ? 1 - rank : rank;
+        const state = cardMotion.get(card)!;
+        state.progress = progress;
+        // As the rail advances, incoming cards slide back over the cards
+        // before them. The offset only exists during navigation and the
+        // spring returns each card to its exact rail position afterward.
+        state.targetX = -travelProgress * Math.pow(progress, 1.4) * step * 0.32;
+        const alternatingTilt = index % 2 === 0 ? 1 : -1;
+        state.targetRotation = travelProgress * alternatingTilt * (0.7 + progress * 1.7);
+      });
+    };
+
+    const animateCards = (time: number) => {
+      const dt = Math.min((time - (previousFrame || time)) / 1000, 0.032);
+      previousFrame = time;
+      let moving = false;
+
+      cards.forEach((card) => {
+        const state = cardMotion.get(card)!;
+        // Solve a damped spring analytically so the motion is independent of
+        // frame rate. Later cards carry more inertia and settle more slowly.
+        const mass = 0.85 + state.progress * 0.55;
+        const springStiffness = 245;
+        const naturalFrequency = Math.sqrt(springStiffness / mass);
+        const dampingRatio = 0.82;
+        const decay = dampingRatio * naturalFrequency;
+        const dampedFrequency = naturalFrequency * Math.sqrt(1 - dampingRatio ** 2);
+        const decayFactor = Math.exp(-decay * dt);
+        const cos = Math.cos(dampedFrequency * dt);
+        const sin = Math.sin(dampedFrequency * dt);
+
+        const advanceSpring = (position: number, velocity: number, target: number) => {
+          const offset = position - target;
+          const sineTerm = (velocity + decay * offset) / dampedFrequency;
+          const nextOffset = decayFactor * (offset * cos + sineTerm * sin);
+          const nextVelocity = decayFactor * (
+            velocity * cos -
+            (decay * sineTerm + dampedFrequency * offset) * sin
+          );
+          return { position: target + nextOffset, velocity: nextVelocity };
+        };
+
+        const horizontal = advanceSpring(state.x, state.vx, state.targetX);
+        const angular = advanceSpring(state.rotation, state.vRotation, state.targetRotation);
+        state.x = horizontal.position;
+        state.vx = horizontal.velocity;
+        state.rotation = angular.position;
+        state.vRotation = angular.velocity;
+        card.style.translate = `${state.x.toFixed(2)}px 0`;
+        card.style.rotate = `${state.rotation.toFixed(3)}deg`;
+
+        if (
+          Math.abs(state.targetX - state.x) > 0.08 ||
+          Math.abs(state.vx) > 0.08 ||
+          Math.abs(state.targetRotation - state.rotation) > 0.01 ||
+          Math.abs(state.vRotation) > 0.01
+        ) {
+          moving = true;
+        } else {
+          state.x = state.targetX;
+          state.rotation = state.targetRotation;
+          state.vx = 0;
+          state.vRotation = 0;
+        }
+      });
+
+      if (moving) animationFrame = requestAnimationFrame(animateCards);
+      else {
+        animationFrame = 0;
+        previousFrame = 0;
+        if (!navigationActive) cards.forEach((card) => (card.style.zIndex = ""));
+      }
+    };
+
+    const ensureAnimation = () => {
+      if (!animationFrame) animationFrame = requestAnimationFrame(animateCards);
+    };
+
+    const finishNavigation = () => {
+      if (!navigationActive) return;
+      navigationActive = false;
+      cards.forEach((card) => {
+        const state = cardMotion.get(card)!;
+        state.targetX = 0;
+        state.targetRotation = 0;
+      });
+      buttonNavigation = false;
+      ensureAnimation();
+    };
+
+    const activateNavigation = (
+      restart = false,
+      startAt = rail.scrollLeft,
+      direction = navigationDirection,
+      fromButton = false,
+    ) => {
+      if (restart || !navigationActive) interactionStart = startAt;
+      navigationDirection = direction;
+      buttonNavigation = fromButton;
+      navigationActive = true;
+      window.clearTimeout(settleTimer);
+      cards.forEach((card, index) => {
+        card.style.zIndex = String(index + 1);
+      });
+      applyElasticMovement();
+      ensureAnimation();
+    };
+
+    carousel.querySelectorAll<HTMLButtonElement>("[data-step]").forEach((button) => {
+      button.addEventListener(
+        "click",
+        () => activateNavigation(true, rail.scrollLeft, Number(button.dataset.step), true),
+        { capture: true },
+      );
+    });
+
+    rail.addEventListener("pointerdown", (event) => {
+      pointerOriginX = event.clientX;
+      pointerStartScroll = rail.scrollLeft;
+      pointerDown = true;
+    });
+
+    rail.addEventListener("pointermove", (event) => {
+      if (!pointerDown || Math.abs(event.clientX - pointerOriginX) < 4) return;
+      if (!pointerDragging) {
+        pointerDragging = true;
+        activateNavigation(true, pointerStartScroll, Math.sign(pointerOriginX - event.clientX));
+      } else {
+        navigationDirection = Math.sign(pointerOriginX - event.clientX) || navigationDirection;
+        activateNavigation(false, rail.scrollLeft, navigationDirection);
+      }
+    });
+
+    const releasePointer = () => {
+      pointerDown = false;
+      pointerDragging = false;
+      if (navigationActive) {
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(finishNavigation, 140);
+      }
+    };
+    rail.addEventListener("pointerup", releasePointer);
+    rail.addEventListener("pointercancel", releasePointer);
+
+    rail.addEventListener("scroll", () => {
+      if (!navigationActive) return;
+      applyElasticMovement();
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(() => {
+        if (!pointerDown) finishNavigation();
+      }, 140);
+    }, { passive: true });
+
+    rail.addEventListener("scrollend", () => {
+      if (pointerDown) return;
+      window.clearTimeout(settleTimer);
+      finishNavigation();
+    });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .product-carousel_wrap.padding-top-small {
+      margin-top: 0;
+    }
+    .product-carousel_wrap.store-product_related-carousel {
+      width: var(--site-width);
+      max-width: var(--max-width-main);
+      margin-inline: auto;
+    }
+    .product-carousel_wrap .slider_wrap {
+      position: relative;
+      --_gap-size: var(--store-card-gap);
+      @media (width < 48rem) {
+        --_visible: 2;
+      }
+      @media (width >= 48rem) {
+        --_visible: 3;
+      }
+      @media (width >= 75rem) {
+        --_visible: 4;
+      }
+      @media (width >= 90.0625rem) {
+        --_visible: 5;
+      }
+    }
+    .product-carousel_wrap .slider_list {
+      position: relative;
+      z-index: 0;
+      isolation: isolate;
+      padding-block: var(--space-3);
+      padding-inline-end: var(--space-2);
+
+      & > * {
+        position: relative;
+        translate: 0 0;
+        rotate: 0deg;
+        transition: none;
+        will-change: translate, rotate;
+      }
+    }
+    .product-carousel_wrap .slider_controls {
+      position: absolute;
+      top: var(--product-controls-top, 50%);
+      inset-inline: 0;
+      transform: translateY(-50%);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .product-carousel_wrap .slider_steps {
+      width: 100%;
+      margin: 0;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .product-carousel_wrap .slider_steps .button_wrap {
+      pointer-events: auto;
+      background: #fff;
+      border-radius: var(--radius-small);
+      box-shadow: 0 2px 8px #252d2b14;
+    }
+    @media (width < 30rem) {
+      .product-carousel_wrap .slider_wrap {
+        width: calc(100% - 2px);
+        margin-inline: 1px;
+      }
+    }
+    .product-carousel_wrap .slider_steps [data-step="-1"] {
+      translate: -50% 0;
+    }
+    .product-carousel_wrap .slider_steps [data-step="1"] {
+      translate: 50% 0;
+    }
+  }
+</style>

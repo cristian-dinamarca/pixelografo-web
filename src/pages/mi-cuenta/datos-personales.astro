@@ -1,0 +1,21 @@
+---
+export const prerender = false;
+import Layout from "@/layouts/StoreLayout.astro";
+import { me } from "@/lib/auth/session";
+
+Astro.response.headers.set(
+  "Cache-Control",
+  "no-store, no-cache, must-revalidate, max-age=0",
+);
+
+const user = await me(Astro);
+if (!user) return Astro.redirect("/login?redirect=/mi-cuenta/datos-personales");
+
+const billing = user.billing || {};
+
+import StorePersonalDetails from "@/components/section/StorePersonalDetails.astro";
+---
+
+<Layout title="Datos personales">
+  <StorePersonalDetails user={user} billing={billing} />
+</Layout>

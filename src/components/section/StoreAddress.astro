@@ -1,0 +1,234 @@
+---
+import PrivacyNotice from "@/components/content/PrivacyNotice.astro";
+import ChileAddressFields from "@/components/content/ChileAddressFields.astro";
+
+import StoreAccountNav from "@/components/content/StoreAccountNav.astro";
+import Section from "@/components/wrapper/Section.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  billing: any;
+}
+const { render = true, billing } = Astro.props;
+
+import Heading from "@/components/typography/Heading.astro";
+import Form from "@/components/form/Form.astro";
+import Input from "@/components/form/Input.astro";
+import Button from "@/components/Button.astro";
+---
+
+{
+  render && (
+    <Section class="store-address_wrap" paddingTop="7">
+      <section class="store-address_account-page width-full">
+        <header>
+          <Heading tag="h1" variant="h2">
+            Dirección
+          </Heading>
+        </header>
+
+        <StoreAccountNav active="address">
+          <Form
+            submission="custom"
+            id="address-form"
+            data-scroll-reveal-group
+            class="store-address_panel radius-small"
+          >
+            <div data-scroll-reveal-group class="store-address_fields">
+              <ChileAddressFields values={billing} />
+
+              <label>
+                Dirección
+                <Input
+                  externalLabel
+                  name="address_1"
+                  autocomplete="address-line1"
+                  value={billing.address_1 || ""}
+                  required
+                />
+              </label>
+
+              <label>
+                <span>
+                  Depto / oficina{" "}
+                  <small class="store-form_optional">(opcional)</small>
+                </span>
+                <Input
+                  externalLabel
+                  name="address_2"
+                  autocomplete="address-line2"
+                  value={billing.address_2 || ""}
+                />
+              </label>
+            </div>
+
+            <PrivacyNotice purpose="guardar y actualizar tu dirección de entrega" />
+            <div
+              data-scroll-reveal-group
+              class="store-address_actions align-items-center"
+            >
+              <Button
+                id="save-address"
+                class="padding-left-4 padding-right-4"
+                type="submit"
+                emphasis="dark"
+              >
+                Guardar cambios
+              </Button>
+              <p
+                class="text text-style-main"
+                id="address-status"
+                role="status"
+                aria-live="polite"
+              />
+            </div>
+          </Form>
+        </StoreAccountNav>
+      </section>
+    </Section>
+  )
+}
+<script>
+  const form = document.querySelector<HTMLElement>("#address-form");
+  const button = document.querySelector<HTMLElement>("#save-address");
+  const status = document.querySelector<HTMLElement>("#address-status");
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (
+      !(form instanceof HTMLFormElement) ||
+      !(button instanceof HTMLButtonElement) ||
+      !(status instanceof HTMLElement)
+    )
+      return;
+
+    button.disabled = true;
+    status.textContent = "Guardando…";
+    status.className = "";
+
+    try {
+      const values = Object.fromEntries(new FormData(form).entries());
+
+      const response = await fetch("/api/auth/customer-data", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          section: "address",
+          address: {
+            country: String(values.country || "CL"),
+            state: String(values.state || ""),
+            city: String(values.city || ""),
+            address_1: String(values.address_1 || ""),
+            address_2: String(values.address_2 || ""),
+          },
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.ok)
+        throw new Error(result.error || "No fue posible guardar la dirección.");
+
+      status.textContent = "Dirección actualizada.";
+      status.className = "store-address_success";
+    } catch (error) {
+      status.textContent =
+        error instanceof Error
+          ? error.message
+          : "No fue posible guardar la dirección.";
+      status.className = "error";
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+<style is:global>
+  @layer components {
+    .store-address_wrap {
+      #save-address {
+        --store-action-background: var(--store-warm);
+        --store-action-text: var(--text);
+      }
+      p {
+        line-height: var(--text-main-line-height);
+      }
+      .heading {
+        margin-top: 0;
+      }
+      .form_fields {
+        row-gap: var(--space-4);
+      }
+      .store-address_account-page {
+        min-width: 0;
+      }
+      .store-address_back {
+        display: inline-block;
+        margin-bottom: var(--space-5);
+        color: inherit;
+      }
+      .store-address_account-page header {
+        margin-bottom: var(--space-5);
+      }
+      .store-address_account-page header p {
+        margin: 0;
+        color: var(--text-2);
+      }
+      .store-address_panel {
+        border: 0.0625rem solid var(--border);
+        padding: var(--space-5);
+      }
+      .store-address_fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4);
+      }
+      .store-address_fields label {
+        display: grid;
+        gap: 0.4rem;
+        font-weight: var(--primary-bold);
+      }
+      .store-address_optional {
+        font-weight: var(--primary-regular);
+        color: var(--text-2);
+        font-size: var(--text-small);
+      }
+      input,
+      select {
+        width: 100%;
+        min-height: var(--control-height);
+      }
+      .store-address_actions {
+        display: flex;
+        gap: var(--space-4);
+        flex-wrap: wrap;
+        margin-top: 0;
+      }
+      .store-address_actions button {
+        min-height: var(--control-height);
+        cursor: pointer;
+      }
+      .store-address_actions button:disabled {
+        opacity: 0.55;
+      }
+      .store-address_actions p {
+        margin: 0;
+      }
+      .store-address_success {
+        color: var(--store-success);
+      }
+      .error {
+        color: var(--store-danger);
+      }
+      @media (max-width: 48rem) {
+        .store-address_fields {
+          grid-template-columns: 1fr;
+        }
+        .store-address_panel {
+          padding: var(--space-5) var(--space-4) !important;
+        }
+      }
+    }
+  }
+</style>

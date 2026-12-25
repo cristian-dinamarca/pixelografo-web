@@ -1,0 +1,174 @@
+---
+import Layout from "@/layouts/StoreLayout.astro";
+import {
+  dataController as controller,
+  PRIVACY_VERSION,
+  privacyContact,
+} from "@/lib/privacy";
+import PrivacyNotice from "@/components/content/PrivacyNotice.astro";
+---
+
+<Layout title="Política de privacidad">
+  <article class="store-utility-page legal-page">
+    <h1>Política de privacidad</h1>
+    <p>
+      Versión {PRIVACY_VERSION}. Esta política explica cómo se usan los datos en
+      la tienda de Pixelógrafo.
+    </p>
+    <section aria-labelledby="responsable">
+      <h2 id="responsable">Responsable de tus datos</h2>
+      <dl>
+        <dt>Razón social y RUT</dt><dd>{controller.name}, {controller.rut}.</dd>
+        <dt>Domicilio</dt><dd>{controller.address}.</dd>
+        <dt>Contacto de privacidad</dt><dd>
+          <a href={privacyContact}>{controller.email}</a>
+        </dd>
+      </dl>
+    </section>
+    <section aria-labelledby="usos">
+      <h2 id="usos">Qué datos usamos y para qué</h2>
+      <ul>
+        <li>
+          <strong>Compra y despacho:</strong> nombre, correo, dirección y detalles
+          del pedido para preparar, cobrar, entregar y dar seguimiento a tu compra.
+          El teléfono es opcional. Los datos tributarios adicionales se solicitan
+          cuando eliges factura.
+        </li>
+        <li>
+          <strong>Cuenta:</strong> correo y código de verificación para identificarte
+          y permitirte consultar tus pedidos. La cuenta se crea al verificar el correo.
+          No necesitas crear una cuenta para comprar.
+        </li>
+        <li>
+          <strong>Recuperar una compra:</strong> se guardan borradores temporales
+          mientras completas el checkout. El sitio puede enviar los datos que ingresas
+          al servidor para conservar el intento de compra; esto no autoriza mensajes
+          publicitarios.
+        </li>
+        <li>
+          <strong>Recordar tus datos:</strong> si marcas la opción correspondiente,
+          guardamos tu dirección en este navegador por hasta 90 días o actualizamos
+          los datos de tu cuenta. Puedes comprar sin marcarla.
+        </li>
+        <li>
+          <strong>Favoritos:</strong> al pulsar un corazón, guardamos el identificador,
+          nombre, enlace e imagen del producto en este navegador. Puedes quitarlos
+          desde Mis favoritos o borrando los datos del sitio; no se sincronizan con
+          tu cuenta.
+        </li>
+        <li>
+          <strong>Reseñas:</strong> si decides enviar una opinión, solicitas publicar
+          tu nombre de autor, valoración, texto y los archivos que adjuntes. No publiques
+          RUT, direcciones, datos sensibles ni imágenes de otras personas sin autorización.
+        </li>
+        <li>
+          <strong>Funcionamiento y seguridad:</strong> cookies de sesión y carrito,
+          solicitudes técnicas y registros del alojamiento necesarios para prestar
+          el servicio y detectar errores.
+        </li>
+      </ul>
+      <p>
+        El tratamiento necesario para atender tu compra o una solicitud se
+        vincula a esa relación contractual o precontractual. Los documentos
+        tributarios y otros registros legalmente exigidos se conservan por
+        obligación legal. Las funciones opcionales dependen de tu elección; no
+        condicionan la compra ni autorizan otros usos.
+      </p>
+      <p>
+        Solo pedimos los datos necesarios para estas finalidades. Los campos
+        obligatorios se indican en cada formulario. Si no los proporcionas,
+        puede que no podamos completar esa gestión.
+      </p>
+    </section>
+    <section aria-labelledby="destinatarios">
+      <h2 id="destinatarios">Con quién se comparten</h2>
+      <p>
+        La tienda utiliza Astro y WordPress/WooCommerce para gestionar compras y
+        cuentas. El alojamiento, el envío de correos de acceso y pedidos, los
+        servicios de despacho y el proveedor de pago pueden tratar los datos
+        necesarios para sus funciones. La confirmación del pago se realiza
+        mediante Webpay; este formulario no pide ni guarda el número completo de
+        tu tarjeta ni su código de seguridad.
+      </p>
+      <p>
+        Algunas imágenes se sirven desde el servidor de medios de la tienda y
+        desde Unsplash. Al cargarlas, tu navegador comunica al proveedor datos
+        técnicos, como la dirección IP. La ubicación de los servidores y las
+        condiciones de los proveedores deben considerarse al evaluar eventuales
+        transferencias internacionales. Puedes pedir información sobre los
+        destinatarios de tus datos a nuestro contacto de privacidad.
+      </p>
+      <p>
+        Esta versión del sitio no integra analítica publicitaria, píxeles de
+        remarketing ni un formulario de suscripción comercial. Si incorporamos
+        nuevas finalidades opcionales, deberá informarse su alcance y obtenerse
+        la autorización que corresponda antes de activarlas.
+      </p>
+    </section>
+    <section aria-labelledby="conservacion">
+      <h2 id="conservacion">Conservación y seguridad</h2>
+      <p>
+        En el navegador, la dirección recordada caduca a los 90 días; los
+        borradores se usan hasta 6 horas y se eliminan al confirmar el pago o al
+        borrar los datos locales. Consulta los plazos de cada cookie en la <a
+          href="/cookies">política de cookies y almacenamiento</a
+        >.
+      </p>
+      <p>
+        Los plazos del navegador no eliminan los pedidos del servidor. Los
+        pedidos, comprobantes tributarios, cuentas, reseñas, copias de respaldo
+        y registros de seguridad tienen finalidades y obligaciones distintas. Al
+        recibir una solicitud de supresión, se evaluará qué datos pueden
+        eliminarse y cuáles deben mantenerse para cumplir una obligación legal o
+        atender una reclamación. Puedes solicitar información específica sobre
+        la conservación de tus datos.
+      </p>
+      <p>
+        Las cookies de autenticación y carrito se protegen con HttpOnly y
+        SameSite; en producción se configuran para HTTPS. Estas medidas
+        complementan los controles de acceso, actualizaciones y procedimientos
+        que debe mantener la empresa.
+      </p>
+    </section>
+    <section aria-labelledby="derechos">
+      <h2 id="derechos">Ejercer tus derechos</h2>
+      <p>
+        Puedes solicitar acceso, rectificación, supresión, oposición,
+        portabilidad y bloqueo temporal cuando corresponda, así como retirar una
+        autorización para usos opcionales. Retirarla no afecta el tratamiento
+        anterior ni obliga a eliminar información que deba conservarse
+        legalmente.
+      </p>
+      <p>
+        Escribe a <a
+          href={`${privacyContact}?subject=${encodeURIComponent("Solicitud sobre mis datos personales")}`}
+          >{controller.email}</a
+        >, indica qué derecho quieres ejercer y el correo asociado a tu compra.
+        No envíes contraseñas, códigos de acceso ni una copia de tu cédula en el
+        primer mensaje. Si hace falta verificar tu identidad, se te indicará un
+        medio proporcional a la solicitud.
+      </p>
+      <p>
+        Atenderemos tu solicitud conforme al procedimiento y los plazos legales
+        aplicables. Si se rechaza total o parcialmente, corresponde explicar el
+        motivo y los medios de reclamación previstos en la normativa vigente.
+      </p>
+      <p>
+        En <a href="/mi-cuenta/datos-personales">Mi cuenta</a> puedes corregir datos
+        de tu perfil. En <a href="/cookies#datos-locales"
+          >datos guardados en este navegador</a
+        > puedes borrar la información local sin enviar una solicitud.
+      </p>
+    </section>
+    <section>
+      <h2>Cambios de esta política</h2><p>
+        La fecha de versión permite identificar cambios. Una finalidad nueva que
+        requiera autorización no queda autorizada solo por actualizar este
+        texto.
+      </p>
+    </section>
+    <PrivacyNotice
+      purpose="atender tus solicitudes sobre protección de datos"
+    />
+  </article>
+</Layout>

@@ -1,0 +1,13 @@
+---
+import Card from "@/components/item/Card.astro";
+import type { Product } from "@/types/woocommerce";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Store API product. */
+  product?: Product;
+}
+const { render = true, product } = Astro.props;
+---
+
+{render && product && <Card variant="product" product={product} />}

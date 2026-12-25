@@ -1,0 +1,31 @@
+--- astro-headless-auth.php
++++ astro-headless-auth.php
+@@ -377,7 +377,7 @@
+         $b = self::json_body($request);
+         $email = self::clean_email($b['email'] ?? '');
+ 
+-        // No revela si existe o no una cuenta; solo valida el formato.
++        // Valida el formato antes de consultar la cuenta.
+         if (!$email || !is_email($email)) {
+             return new WP_Error(
+                 'astro_invalid_email',
+@@ -395,6 +395,11 @@
+             );
+         }
+ 
++        $exists = (bool) get_user_by('email', $email);
++        if (!empty($b['existing_only']) && !$exists) {
++            return ['success' => true, 'exists' => false, 'message' => 'Puedes continuar como invitado.'];
++        }
++
+         $code = self::create_email_code($email);
+         $sent = self::send_email_code($email, $code);
+ 
+@@ -415,6 +420,7 @@
+ 
+         return [
+             'success' => true,
++            'exists' => $exists,
+             'message' => 'Te enviamos un código de 6 dígitos.',
+         ];
+     }

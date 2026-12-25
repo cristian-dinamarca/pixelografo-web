@@ -1,0 +1,1183 @@
+---
+import PrivacyNotice from "@/components/content/PrivacyNotice.astro";
+import Modal from "@/components/interactive/Modal.astro";
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Store API product identifier. */
+  productId?: number;
+  /** Published product reviews. */
+  reviews?: {
+    author?: string;
+    verified?: boolean;
+    date?: string;
+    date_label?: string;
+    rating?: number;
+    content?: string;
+    media?: { url?: string; type?: string };
+  }[];
+  /** Total published reviews. */
+  reviewCount?: number;
+  /** Average rating out of five. */
+  averageRating?: number;
+  /** Maximum reviews to show. Zero shows all. */
+  maxReviews?: number;
+  /** Whether a customer is signed in. */
+  loggedIn?: boolean;
+  /** Sign-in destination. */
+  loginUrl?: string;
+}
+import Input from "@/components/form/Input.astro";
+const {
+  render = true,
+  productId,
+  reviews = [],
+  reviewCount = reviews.length,
+  averageRating = 0,
+  maxReviews = 6,
+  loggedIn = false,
+  loginUrl = "/login",
+  class: className,
+  ...rest
+} = Astro.props;
+
+const safeAvg = Number(averageRating || 0);
+const safeMaxReviews = Math.max(0, Number(maxReviews ?? 6));
+const visibleReviews =
+  safeMaxReviews > 0 ? reviews.slice(0, safeMaxReviews) : reviews;
+const stars = (rating: number) =>
+  Array.from({ length: 5 }, (_, index) => index < Math.round(rating));
+
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Button from "@/components/Button.astro";
+import RichText from "@/components/typography/RichText.astro";
+import Img from "@/components/media/Img.astro";
+import Video from "@/components/media/Video.astro";
+import Form from "@/components/form/Form.astro";
+import Textarea from "@/components/form/Textarea.astro";
+
+import Slider from "@/components/interactive/Slider.astro";
+---
+
+{
+  render && productId && (
+    <div class:list={["product-reviews_wrap width-full", className]} {...rest}>
+      <div
+        class="product-reviews_product-reviews"
+        id="reseñas"
+        data-product-reviews
+        data-product-id={productId}
+        data-logged-in={loggedIn ? "1" : "0"}
+        data-login-url={loginUrl}
+      >
+        <div class="product-reviews_overview">
+          <header data-scroll-reveal class="product-reviews_reviews-heading">
+            <Heading tag="h2" variant="h5" id="reviews-title">
+              Opiniones
+            </Heading>
+            <div
+              class="product-reviews_rating-summary"
+              role="group"
+              aria-label={
+                reviewCount
+                  ? `${safeAvg.toFixed(1)} de 5 estrellas, basado en ${reviewCount} reseñas`
+                  : "Este producto aún no tiene reseñas"
+              }
+            >
+              <span class="product-reviews_rating-number weight-bold">
+                {safeAvg.toFixed(1)}
+              </span>
+              <span class="product-reviews_rating-stars" aria-hidden="true">
+                <span>★★★★★</span>
+                <span
+                  class="product-reviews_rating-stars-fill"
+                  style={`width:${(safeAvg / 5) * 100}%`}
+                >
+                  ★★★★★
+                </span>
+              </span>
+              <span class="product-reviews_review-count">
+                {reviewCount
+                  ? `Basado en ${reviewCount} ${reviewCount === 1 ? "reseña" : "reseñas"}`
+                  : "Sin reseñas todavía"}
+              </span>
+            </div>
+            <Button
+              class="product-reviews_write-review"
+              emphasis="dark"
+              type="button"
+              data-review-open
+            >
+              Escribir una reseña
+            </Button>
+          </header>
+          <Slider
+            class="product-reviews_reviews-carousel"
+            label="Opiniones de clientes"
+            variant="contained"
+            xsmall={1}
+            small={1}
+            medium={1}
+            large={1}
+            showArrows={visibleReviews.length > 1}
+            previousLabel="Opinión anterior"
+            nextLabel="Opinión siguiente"
+          >
+            {visibleReviews.length > 0 &&
+              visibleReviews.map((review: any) => (
+                <article
+                  data-scroll-reveal
+                  class="product-reviews_review-card radius-small"
+                >
+                  <div class="product-reviews_review-top justify-content-between">
+                    <div>
+                      <strong>{review.author || "Cliente"}</strong>
+                      {review.verified && (
+                        <span class="product-reviews_verified radius-small weight-bold">
+                          Compra verificada
+                        </span>
+                      )}
+                    </div>
+                    <time datetime={review.date}>
+                      {review.date_label || ""}
+                    </time>
+                  </div>
+                  <div
+                    class="product-reviews_stars small"
+                    role="img"
+                    aria-label={`${review.rating} de 5 estrellas`}
+                  >
+                    {stars(Number(review.rating || 0)).map((filled) => (
+                      <span class={filled ? "filled" : ""}>★</span>
+                    ))}
+                  </div>
+                  <RichText
+                    class="product-reviews_review-content"
+                    set:html={review.content || ""}
+                  />
+                  {review.media?.url && review.media?.type === "image" && (
+                    <button
+                      class="product-reviews_review-media-button padding-0 margin-top-4"
+                      type="button"
+                      data-review-media={review.media.url}
+                      data-review-media-type="image"
+                      aria-label={`Ampliar foto de la reseña de ${review.author || "Cliente"}`}
+                    >
+                      <Img
+                        unoptimized
+                        src={review.media.url}
+                        alt="Foto incluida en la reseña"
+                        loading="lazy"
+                      />
+                    </button>
+                  )}
+                  {review.media?.url && review.media?.type === "video" && (
+                    <Video
+                      autoplay={false}
+                      muted={false}
+                      loop={false}
+                      variant="auto"
+                      class="product-reviews_review-video margin-top-4 radius-small"
+                      src={review.media.url}
+                      controls
+                      preload="metadata"
+                    />
+                  )}
+                </article>
+              ))}
+            {!visibleReviews.length && (
+              <article
+                data-scroll-reveal
+                class="product-reviews_empty-reviews radius-small"
+              >
+                <strong>Sé la primera persona en reseñar este producto.</strong>
+                <Paragraph>
+                  Comparte tu experiencia para ayudar a otras personas a
+                  decidir.
+                </Paragraph>
+              </article>
+            )}
+          </Slider>
+        </div>
+
+        <Modal
+          id="productreviews-1"
+          label="Escribir una reseña"
+          variant="custom"
+          class="product-reviews_review-dialog radius-small padding-0"
+          data-review-dialog
+        >
+          <div class="product-reviews_review-shell width-full radius-small">
+            <header class="product-reviews_dialog-header justify-content-between align-items-center">
+              <div>
+                <span
+                  class="product-reviews_step-counter weight-bold"
+                  data-step-counter
+                >
+                  Paso 1 de 4
+                </span>
+                <div
+                  class="product-reviews_progress radius-small"
+                  aria-hidden="true"
+                >
+                  <span data-progress />
+                </div>
+              </div>
+              <Button
+                type="button"
+                class="product-reviews_close-dialog radius-small"
+                data-review-close
+                aria-label="Cerrar"
+              >
+                ×
+              </Button>
+            </header>
+
+            <Form submission="custom" data-review-form>
+              <PrivacyNotice purpose="gestionar y publicar la reseña, tu nombre de autor y los archivos que decidas enviar" />
+              <section
+                class="product-reviews_review-step is-active"
+                data-step="1"
+              >
+                <Paragraph class="product-reviews_step-kicker text-transform-uppercase weight-bold">
+                  Tu experiencia
+                </Paragraph>
+                <Heading tag="h3" variant="h5">
+                  ¿Cómo evaluarías este producto?
+                </Heading>
+                <Paragraph class="product-reviews_step-copy">
+                  Elige una puntuación para continuar.
+                </Paragraph>
+
+                <div
+                  class="product-reviews_star-picker justify-content-center"
+                  data-star-picker
+                  role="radiogroup"
+                  aria-label="Evaluación"
+                >
+                  {[1, 2, 3, 4, 5].map((value) => (
+                    <Button
+                      type="button"
+                      data-rating={value}
+                      role="radio"
+                      aria-checked="false"
+                      tabindex={value === 1 ? 0 : -1}
+                      aria-label={`${value} ${value === 1 ? "estrella" : "estrellas"}`}
+                    >
+                      <span data-button-static aria-hidden="true">
+                        ★
+                      </span>
+                    </Button>
+                  ))}
+                </div>
+                <input type="hidden" name="rating" value="" />
+              </section>
+
+              <section class="product-reviews_review-step" data-step="2" hidden>
+                <Paragraph class="product-reviews_step-kicker text-transform-uppercase weight-bold">
+                  Hazla más útil
+                </Paragraph>
+                <Heading tag="h3" variant="h5">
+                  Añade contenido visual
+                </Heading>
+                <Paragraph class="product-reviews_step-copy">
+                  Es opcional. Puedes continuar sin adjuntar nada.
+                </Paragraph>
+
+                <div class="product-reviews_media-options">
+                  <label class="product-reviews_media-option radius-small">
+                    <span class="product-reviews_media-icon">▧</span>
+                    <strong>Añadir foto</strong>
+                    <span class="product-reviews_reward radius-small weight-bold">
+                      15%
+                    </span>
+                    <small>JPG, PNG o WebP · máx. 8 MB</small>
+                    <Input
+                      externalLabel
+                      class="field-control text-style-main"
+                      variant="file"
+                      name="media"
+                      accept="image/jpeg,image/png,image/webp"
+                      data-image-input
+                    />
+                  </label>
+
+                  <label class="product-reviews_media-option radius-small">
+                    <span class="product-reviews_media-icon">▶</span>
+                    <strong>Añadir video</strong>
+                    <span class="product-reviews_reward radius-small weight-bold">
+                      20%
+                    </span>
+                    <small>MP4, WebM o MOV · máx. 40 MB</small>
+                    <Input
+                      externalLabel
+                      class="field-control text-style-main"
+                      variant="file"
+                      name="video"
+                      accept="video/mp4,video/webm,video/quicktime"
+                      data-video-input
+                    />
+                  </label>
+                </div>
+
+                <div
+                  class="product-reviews_selected-media radius-small"
+                  data-selected-media
+                  hidden
+                />
+              </section>
+
+              <section class="product-reviews_review-step" data-step="3" hidden>
+                <Paragraph class="product-reviews_step-kicker text-transform-uppercase weight-bold">
+                  Cuéntanos más
+                </Paragraph>
+                <Heading tag="h3" variant="h5">
+                  ¿Qué debería saber alguien antes de comprar?
+                </Heading>
+                <Paragraph class="product-reviews_step-copy">
+                  Sé breve y útil. Tienes hasta 280 caracteres para contar tu
+                  experiencia.
+                </Paragraph>
+
+                <label class="product-reviews_review-text-label weight-bold">
+                  Tu reseña
+                  <Textarea
+                    externalLabel
+                    name="content"
+                    minLines={7}
+                    maxlength="280"
+                    minlength="10"
+                    placeholder="Por ejemplo: la calidad, el tamaño, cómo llegó el producto…"
+                    required
+                  />
+                  <span
+                    class="product-reviews_character-count weight-regular"
+                    data-character-count
+                  >
+                    0 / 280
+                  </span>
+                </label>
+              </section>
+
+              <section
+                class="product-reviews_review-step product-reviews_success-step"
+                data-step="4"
+                hidden
+              >
+                <div
+                  class="product-reviews_success-mark radius-small"
+                  aria-hidden="true"
+                >
+                  ✓
+                </div>
+                <Paragraph class="product-reviews_step-kicker text-transform-uppercase weight-bold">
+                  Listo
+                </Paragraph>
+                <Heading tag="h3" variant="h5">
+                  Gracias por compartir tu experiencia
+                </Heading>
+                <Paragraph
+                  class="product-reviews_step-copy"
+                  data-review-confirmation
+                >
+                  Tu reseña fue enviada correctamente.
+                </Paragraph>
+                <Button type="button" class="primary full" data-review-finish>
+                  Cerrar
+                </Button>
+              </section>
+
+              <p
+                class="text text-style-main product-reviews_form-error radius-small"
+                data-review-error
+                role="alert"
+                hidden
+              />
+            </Form>
+          </div>
+          <footer
+            class="product-reviews_dialog-actions justify-content-between align-items-center width-full"
+            data-review-actions
+          >
+            <Button emphasis="secondary" type="button" data-prev hidden>
+              Volver
+            </Button>
+            <Button emphasis="dark" type="button" data-next disabled>
+              Continuar
+            </Button>
+            <Button emphasis="dark" type="button" data-submit-review hidden>
+              Enviar reseña
+            </Button>
+          </footer>
+        </Modal>
+
+        <Modal
+          id="productreviews-2"
+          label="Imagen de la reseña"
+          variant="custom"
+          class="product-reviews_media-dialog padding-0"
+          data-media-dialog
+        >
+          <Button type="button" data-media-close aria-label="Cerrar">
+            ×
+          </Button>
+          <Img
+            unoptimized
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E"
+            width={900}
+            height={900}
+            data-media-preview
+            alt="Foto de una reseña"
+          />
+        </Modal>
+      </div>
+    </div>
+  )
+}
+<script>
+  const initReviews = (root: Element) => {
+    if (!(root instanceof HTMLElement) || root.dataset.ready === "1") return;
+    root.dataset.ready = "1";
+
+    const dialog = root.querySelector<HTMLDialogElement>(
+      "[data-review-dialog]",
+    );
+    const form = root.querySelector<HTMLFormElement>("[data-review-form]");
+    const steps = [...(form?.querySelectorAll<HTMLElement>("[data-step]") || [])];
+    const progress = root.querySelector<HTMLElement>("[data-progress]");
+    const stepCounter = root.querySelector<HTMLElement>("[data-step-counter]");
+    const ratingInput = form?.querySelector('input[name="rating"]');
+    const starButtons = [
+      ...root.querySelectorAll<HTMLElement>("[data-rating]"),
+    ];
+    const imageInput =
+      root.querySelector<HTMLInputElement>("[data-image-input]");
+    const videoInput =
+      root.querySelector<HTMLInputElement>("[data-video-input]");
+    const selectedMedia = root.querySelector<HTMLElement>(
+      "[data-selected-media]",
+    );
+    const textarea = form?.querySelector('textarea[name="content"]');
+    const characterCount = root.querySelector<HTMLElement>(
+      "[data-character-count]",
+    );
+    const errorBox = root.querySelector<HTMLElement>("[data-review-error]");
+    const productId = Number(root.dataset.productId || 0);
+    let currentStep = 1;
+
+    const setError = (message = "") => {
+      if (!(errorBox instanceof HTMLElement)) return;
+      errorBox.textContent = message;
+      errorBox.hidden = !message;
+    };
+
+    const renderStep = (step: number) => {
+      currentStep = Math.max(1, Math.min(4, Number(step) || 1));
+      steps.forEach((item) => {
+        const active = Number(item.getAttribute("data-step")) === currentStep;
+        item.hidden = !active;
+        item.classList.toggle("is-active", active);
+      });
+      if (stepCounter instanceof HTMLElement)
+        stepCounter.textContent = `Paso ${currentStep} de 4`;
+      if (progress instanceof HTMLElement)
+        progress.style.width = `${currentStep * 25}%`;
+      const previous = root.querySelector<HTMLElement>("[data-prev]");
+      const next = root.querySelector<HTMLButtonElement>("[data-next]");
+      const submit = root.querySelector<HTMLElement>("[data-submit-review]");
+      const actions = root.querySelector<HTMLElement>("[data-review-actions]");
+      if (previous) previous.hidden = currentStep === 1;
+      if (next) {
+        next.hidden = currentStep >= 3;
+        next.disabled =
+          currentStep === 1 &&
+          !(ratingInput instanceof HTMLInputElement && ratingInput.value);
+      }
+      if (submit) submit.hidden = currentStep !== 3;
+      if (actions) actions.hidden = currentStep === 4;
+      setError("");
+    };
+
+    const open = () => {
+      if (root.dataset.loggedIn !== "1") {
+        const loginUrl = root.dataset.loginUrl || "/login";
+        location.assign(loginUrl);
+        return;
+      }
+      if (dialog instanceof HTMLDialogElement) {
+        form?.reset();
+        if (characterCount) characterCount.textContent = "0 / 280";
+        const next = root.querySelector<HTMLButtonElement>("[data-next]");
+        if (next) next.disabled = true;
+        starButtons.forEach((button, index) => {
+          button.tabIndex = index === 0 ? 0 : -1;
+          button.setAttribute("aria-checked", "false");
+          button.classList.remove("selected");
+        });
+        if (selectedMedia instanceof HTMLElement) {
+          selectedMedia.hidden = true;
+          selectedMedia.textContent = "";
+        }
+        renderStep(1);
+        dialog.showModal();
+        dialog.querySelector<HTMLElement>("[data-rating]")?.focus();
+      }
+    };
+
+    root
+      .querySelector<HTMLElement>("[data-review-open]")
+      ?.addEventListener("click", open);
+    root
+      .querySelector<HTMLElement>("[data-review-close]")
+      ?.addEventListener("click", () => dialog?.close());
+    root
+      .querySelector<HTMLElement>("[data-review-finish]")
+      ?.addEventListener("click", () => dialog?.close());
+
+    dialog?.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    const paintStars = (rating: number, commit = false) => {
+      const value = Math.max(0, Math.min(5, Number(rating) || 0));
+
+      starButtons.forEach((star) => {
+        const starValue = Number(star.getAttribute("data-rating"));
+        star.classList.toggle("selected", starValue <= value);
+
+        if (commit) {
+          star.tabIndex = starValue === value ? 0 : -1;
+          star.setAttribute(
+            "aria-checked",
+            starValue === value ? "true" : "false",
+          );
+        }
+      });
+    };
+
+    starButtons.forEach((button, index) => {
+      button.addEventListener("keydown", (event) => {
+        if (
+          ![
+            "ArrowRight",
+            "ArrowUp",
+            "ArrowLeft",
+            "ArrowDown",
+            "Home",
+            "End",
+          ].includes(event.key)
+        )
+          return;
+        event.preventDefault();
+        const next =
+          event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? 4
+              : (index +
+                  (["ArrowRight", "ArrowUp"].includes(event.key) ? 1 : 4)) %
+                5;
+        starButtons[next].focus();
+        starButtons[next].click();
+      });
+      const rating = Number(button.getAttribute("data-rating"));
+
+      // Desktop: al pasar por una estrella, se iluminan todas hasta esa posición.
+      button.addEventListener("pointerenter", () => {
+        paintStars(rating);
+      });
+
+      // Teclado: al enfocar una estrella, también mostramos el rango completo.
+      button.addEventListener("focus", () => {
+        paintStars(rating);
+      });
+
+      button.addEventListener("click", () => {
+        if (ratingInput instanceof HTMLInputElement)
+          ratingInput.value = String(rating);
+        paintStars(rating, true);
+
+        const next = root.querySelector("[data-next]");
+        if (next instanceof HTMLButtonElement) next.disabled = false;
+      });
+    });
+
+    const starPicker = root.querySelector<HTMLElement>("[data-star-picker]");
+
+    starPicker?.addEventListener("pointerleave", () => {
+      const selectedRating =
+        ratingInput instanceof HTMLInputElement
+          ? Number(ratingInput.value || 0)
+          : 0;
+
+      paintStars(selectedRating);
+    });
+
+    starPicker?.addEventListener("focusout", (event) => {
+      if (
+        event.relatedTarget instanceof Element &&
+        starPicker.contains(event.relatedTarget)
+      )
+        return;
+
+      const selectedRating =
+        ratingInput instanceof HTMLInputElement
+          ? Number(ratingInput.value || 0)
+          : 0;
+
+      paintStars(selectedRating);
+    });
+
+    root
+      .querySelectorAll<HTMLElement>("[data-next]")
+      .forEach((button) =>
+        button.addEventListener("click", () => renderStep(currentStep + 1)),
+      );
+    root
+      .querySelectorAll<HTMLElement>("[data-prev]")
+      .forEach((button) =>
+        button.addEventListener("click", () => renderStep(currentStep - 1)),
+      );
+
+    const chooseMedia = (input: Element | null, otherInput: Element | null) => {
+      if (!(input instanceof HTMLInputElement)) return;
+      input.addEventListener("change", () => {
+        if (input.files?.length && otherInput instanceof HTMLInputElement)
+          otherInput.value = "";
+        if (selectedMedia instanceof HTMLElement) {
+          const file = input.files?.[0];
+          selectedMedia.hidden = !file;
+          selectedMedia.textContent = file ? `Seleccionado: ${file.name}` : "";
+        }
+      });
+    };
+    chooseMedia(imageInput, videoInput);
+    chooseMedia(videoInput, imageInput);
+
+    textarea?.addEventListener("input", () => {
+      if (
+        characterCount instanceof HTMLElement &&
+        textarea instanceof HTMLTextAreaElement
+      ) {
+        characterCount.textContent = `${textarea.value.length} / 280`;
+      }
+    });
+
+    root
+      .querySelector<HTMLElement>("[data-submit-review]")
+      ?.addEventListener("click", async (event) => {
+        const button = event.currentTarget;
+        if (
+          !(button instanceof HTMLButtonElement) ||
+          !(form instanceof HTMLFormElement)
+        )
+          return;
+
+        const rating = Number(
+          (ratingInput instanceof HTMLInputElement ? ratingInput.value : "") ||
+            0,
+        );
+        const content =
+          textarea instanceof HTMLTextAreaElement ? textarea.value.trim() : "";
+        if (rating < 1 || rating > 5)
+          return setError("Selecciona una evaluación de 1 a 5 estrellas.");
+        if (content.length < 10)
+          return setError("Cuéntanos un poco más antes de enviar tu reseña.");
+
+        const data = new FormData();
+        data.set("product_id", String(productId));
+        data.set("rating", String(rating));
+        data.set("content", content);
+
+        const image =
+          imageInput instanceof HTMLInputElement ? imageInput.files?.[0] : null;
+        const video =
+          videoInput instanceof HTMLInputElement ? videoInput.files?.[0] : null;
+        if (image) data.set("media", image);
+        if (video) data.set("media", video);
+
+        button.disabled = true;
+        button.textContent = "Enviando…";
+        setError("");
+
+        try {
+          const response = await fetch("/api/reviews", {
+            method: "POST",
+            body: data,
+            headers: { Accept: "application/json" },
+          });
+          const result = await response.json();
+          if (!response.ok || !result.ok)
+            throw new Error(result.error || "No fue posible enviar la reseña.");
+
+          const confirmation = root.querySelector<HTMLElement>(
+            "[data-review-confirmation]",
+          );
+          if (confirmation instanceof HTMLElement) {
+            confirmation.textContent = result.pending
+              ? "Recibimos tu reseña. Se publicará después de la moderación."
+              : "Tu reseña fue publicada correctamente.";
+          }
+          renderStep(4);
+        } catch (error) {
+          setError(
+            error instanceof Error
+              ? error.message
+              : "No fue posible enviar la reseña.",
+          );
+        } finally {
+          button.disabled = false;
+          button.textContent = "Enviar reseña";
+        }
+      });
+
+    const mediaDialog = root.querySelector<HTMLDialogElement>(
+      "[data-media-dialog]",
+    );
+    const mediaPreview = root.querySelector<HTMLElement>(
+      "[data-media-preview]",
+    );
+    root
+      .querySelectorAll<HTMLElement>("[data-review-media]")
+      .forEach((button) => {
+        button.addEventListener("click", () => {
+          if (mediaPreview instanceof HTMLImageElement)
+            mediaPreview.src = button.getAttribute("data-review-media") || "";
+          mediaDialog?.showModal();
+        });
+      });
+    root
+      .querySelector<HTMLElement>("[data-media-close]")
+      ?.addEventListener("click", () => mediaDialog?.close());
+  };
+
+  document
+    .querySelectorAll<HTMLElement>("[data-product-reviews]")
+    .forEach(initReviews);
+</script>
+<style is:global>
+  @layer components {
+    .product-reviews_wrap {
+      .product-reviews_product-reviews {
+        margin: 0;
+      }
+      .product-reviews_overview {
+        display: grid;
+        grid-template-columns: minmax(200px, 240px) minmax(0, 1fr);
+        align-items: start;
+        gap: clamp(32px, 5vw, 64px);
+      }
+      .product-reviews_reviews-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        margin: 0;
+        padding-block: 16px;
+        text-align: center;
+      }
+      .product-reviews_reviews-heading .heading {
+        margin: 0;
+        font-size: 1.25rem;
+      }
+      .product-reviews_rating-summary {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .product-reviews_rating-stars {
+        position: relative;
+        display: block;
+        width: max-content;
+        font-size: 2rem;
+        line-height: 1;
+        letter-spacing: 0.08em;
+        color: #fff;
+      }
+      .product-reviews_rating-stars-fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        color: var(--text);
+      }
+      .product-reviews_reviews-carousel {
+        min-width: 0;
+        gap: 20px;
+      }
+      .product-reviews_reviews-carousel .slider_steps {
+        margin-inline: auto 0;
+      }
+      .product-reviews_reviews-carousel .slider_list > article {
+        min-height: 260px;
+        padding: clamp(24px, 3vw, 36px);
+      }
+      .product-reviews_step-kicker {
+        margin: 0 0 0.4rem;
+        letter-spacing: 0.12em;
+        font-size: var(--text-small);
+        color: var(--text-2);
+      }
+      .product-reviews_rating-number {
+        font-size: clamp(3.5rem, 6vw, 4.5rem);
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+      .product-reviews_stars {
+        display: inline-flex;
+        gap: 0.12rem;
+        color: var(--border);
+      }
+      .product-reviews_stars .filled {
+        color: var(--text);
+      }
+      .product-reviews_stars.small {
+        font-size: var(--text-small);
+      }
+      .product-reviews_review-count {
+        color: var(--text-2);
+        font-size: 0.8125rem;
+      }
+      .product-reviews_review-card {
+        border: 0.0625rem solid var(--border);
+        background: var(--background);
+      }
+      .product-reviews_review-top {
+        display: flex;
+        gap: var(--space-4);
+        align-items: start;
+      }
+      .product-reviews_review-top > div {
+        display: grid;
+        gap: 0.3rem;
+      }
+      .product-reviews_review-top time {
+        color: var(--text-2);
+        font-size: var(--text-small);
+      }
+      .product-reviews_verified {
+        font-size: var(--text-small);
+        color: var(--store-success);
+        background: var(--background-2);
+        padding: 0.25rem 0.5rem;
+        width: max-content;
+      }
+      .product-reviews_review-content {
+        line-height: 1.6;
+        margin-top: 0.8rem;
+      }
+      .product-reviews_review-content p {
+        margin: 0.3rem 0;
+      }
+      .product-reviews_review-media-button {
+        display: block;
+        width: 7.5rem;
+        border: 0;
+        border-radius: var(--radius-small);
+        background: transparent;
+        cursor: zoom-in;
+        &:focus-visible {
+          outline: 0.125rem solid var(--text);
+          outline-offset: 0.25rem;
+        }
+      }
+      .product-reviews_review-media-button .image {
+        display: block;
+        border-radius: inherit;
+        width: 7.5rem;
+        height: 7.5rem;
+        object-fit: cover;
+      }
+      .product-reviews_review-video {
+        width: min(100%, 22.5rem);
+        max-height: 16.25rem;
+        background: var(--text);
+      }
+      .product-reviews_empty-reviews {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border: 2px solid #ffffff80;
+        text-align: center;
+        color: var(--text);
+      }
+      .product-reviews_empty-reviews strong {
+        color: var(--text);
+        margin-bottom: 0;
+      }
+      .product-reviews_empty-reviews .text {
+        margin-block: 0;
+      }
+      .product-reviews_review-dialog {
+        width: min(38.75rem, calc(100vw - var(--space-6)));
+        border: 0;
+        height: fit-content;
+        max-height: calc(100dvh - var(--space-6));
+        inset: 0;
+        margin: auto;
+        background: transparent;
+        overflow: visible;
+        box-shadow: none;
+        flex-direction: column;
+        gap: var(--space-3);
+        &[open] {
+          display: flex;
+        }
+      }
+      .product-reviews_review-dialog::backdrop,
+      .product-reviews_media-dialog::backdrop {
+        background: var(--store-backdrop);
+        backdrop-filter: blur(var(--space-2));
+      }
+      .product-reviews_review-shell {
+        min-height: 0;
+        max-height: calc(100dvh - 9rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--background);
+        box-shadow: var(--store-shadow);
+      }
+      .product-reviews_dialog-header {
+        display: flex;
+        padding: 1.1rem var(--space-5);
+        border-bottom: 0.0625rem solid var(--background-2);
+      }
+      .product-reviews_dialog-header > div {
+        flex: 1;
+      }
+      .product-reviews_step-counter {
+        font-size: var(--text-small);
+        color: var(--text-2);
+      }
+      .product-reviews_progress {
+        height: var(--space-1);
+        background: var(--background-2);
+        overflow: hidden;
+        margin-top: 0.5rem;
+        max-width: 15rem;
+      }
+      .product-reviews_progress span {
+        display: block;
+        height: 100%;
+        width: 25%;
+        background: var(--text);
+        transition: width 0.25s;
+      }
+      .product-reviews_close-dialog {
+        border: 0;
+        background: var(--background-2);
+        width: 2.375rem;
+        height: 2.375rem;
+        font-size: var(--h5);
+        cursor: pointer;
+      }
+      .product-reviews_review-step {
+        padding: clamp(var(--space-6), 5vw, 2.4rem);
+      }
+      .product-reviews_step-copy {
+        color: var(--text-2);
+        line-height: 1.55;
+        margin: 0 0 var(--space-6);
+      }
+      .product-reviews_star-picker {
+        display: flex;
+        gap: 0.35rem;
+        margin: var(--space-7) 0;
+      }
+      .product-reviews_star-picker .button_wrap {
+        --button-background: transparent;
+        --button-background-hover: transparent;
+        --button-text: var(--text-2);
+        --button-text-hover: var(--store-action-background);
+        --button-border: transparent;
+        --button-border-hover: transparent;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        width: 3rem;
+        height: 3rem;
+        min-height: 3rem;
+        color: var(--text-2);
+        cursor: pointer;
+        transition:
+          transform 0.15s,
+          color 0.15s;
+      }
+      .product-reviews_star-picker .button_text {
+        font-size: 2.5rem;
+        line-height: 1;
+      }
+      .product-reviews_star-picker .button_wrap.selected {
+        --button-text: var(--store-action-background);
+        color: var(--store-action-background);
+      }
+      .product-reviews_star-picker button:hover,
+      .product-reviews_star-picker button.selected {
+        transform: translateY(-0.125rem);
+      }
+      .product-reviews_star-picker button:focus-visible {
+        outline: 0.125rem solid var(--text);
+        outline-offset: var(--space-1);
+      }
+      .product-reviews_dialog-actions {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: 0;
+        flex-shrink: 0;
+        [data-next],
+        [data-submit-review] {
+          margin-left: auto;
+        }
+      }
+      .primary,
+      .secondary {
+        min-height: var(--space-8);
+        padding: 0 1.2rem;
+        border-radius: var(--radius-small);
+        font: inherit;
+        font-weight: var(--primary-bold);
+        cursor: pointer;
+      }
+      .primary {
+        border: 0.0625rem solid var(--text);
+        background: var(--text);
+        color: var(--background);
+      }
+      .secondary {
+        border: 0.0625rem solid var(--border);
+        background: var(--background);
+        color: var(--text);
+      }
+      .primary:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .primary.full {
+        width: 100%;
+      }
+      .product-reviews_media-options {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.8rem;
+      }
+      .product-reviews_media-option {
+        position: relative;
+        display: grid;
+        gap: 0.4rem;
+        padding: 1.1rem;
+        border: 0.0625rem solid var(--border);
+        cursor: pointer;
+      }
+      .product-reviews_media-option:hover {
+        border-color: var(--text-2);
+      }
+      .product-reviews_media-option input {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+      }
+      .product-reviews_media-icon {
+        font-size: var(--text-main);
+      }
+      .product-reviews_reward {
+        position: absolute;
+        top: 0.8rem;
+        right: 0.8rem;
+        background: var(--text);
+        color: var(--background);
+        padding: 0.25rem 0.5rem;
+        font-size: var(--text-small);
+      }
+      .product-reviews_media-option small {
+        color: var(--text-2);
+        line-height: 1.35;
+      }
+      .product-reviews_selected-media {
+        margin-top: 0.8rem;
+        padding: 0.8rem;
+        background: var(--background-2);
+        font-size: var(--text-small);
+      }
+      .product-reviews_review-text-label {
+        display: grid;
+        gap: 0.55rem;
+      }
+      .product-reviews_review-text-label textarea {
+        resize: vertical;
+        width: 100%;
+      }
+      .product-reviews_character-count {
+        text-align: right;
+        color: var(--text-2);
+        font-size: var(--text-small);
+      }
+      .product-reviews_form-error {
+        margin: 0 2.4rem var(--space-7);
+        padding: 0.8rem var(--space-4);
+        background: var(--background-2);
+        color: var(--store-danger);
+      }
+      .product-reviews_success-step {
+        text-align: center;
+      }
+      .product-reviews_success-mark {
+        width: var(--space-8);
+        height: var(--space-8);
+        display: grid;
+        place-items: center;
+        margin: 0 auto 1.3rem;
+        background: var(--text);
+        color: var(--background);
+        font-size: var(--h5);
+      }
+      .product-reviews_media-dialog {
+        border: 0;
+        background: transparent;
+        max-width: min(56.25rem, 95vw);
+      }
+      .product-reviews_media-dialog img {
+        max-width: 90vw;
+        max-height: 85vh;
+        border-radius: var(--radius-small);
+      }
+      .product-reviews_media-dialog button {
+        position: fixed;
+        top: 1.125rem;
+        right: 1.125rem;
+        width: 2.75rem;
+        height: 2.75rem;
+      }
+      @media (max-width: 48rem) {
+        .product-reviews_overview {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 24px;
+        }
+        .product-reviews_reviews-heading {
+          padding-block: 0;
+        }
+        .product-reviews_reviews-carousel .slider_list > article {
+          min-height: 220px;
+        }
+        .product-reviews_write-review {
+          width: 100%;
+        }
+        .product-reviews_media-options {
+          grid-template-columns: 1fr;
+        }
+
+        .product-reviews_review-step {
+          padding: 1.4rem;
+        }
+        .product-reviews_form-error {
+          margin: 0 1.4rem 1.4rem;
+        }
+      }
+    }
+  }
+</style>

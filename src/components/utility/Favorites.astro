@@ -1,0 +1,172 @@
+<p
+  class="favorites-status sr-only"
+  data-favorites-status
+  role="status"
+  aria-live="polite"
+>
+</p>
+<script>
+  const KEY = "pixelografo_favorites_v1";
+  type Favorite = { id: string; name: string; url: string; image: string };
+  const read = (): Favorite[] => {
+    try {
+      const items = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(items)
+        ? items
+            .filter(
+              (item) =>
+                item &&
+                /^\d+$/.test(String(item.id)) &&
+                typeof item.name === "string" &&
+                typeof item.url === "string" &&
+                /^\/producto\/[\w%-]+$/.test(item.url),
+            )
+            .slice(0, 200)
+        : [];
+    } catch {
+      return [];
+    }
+  };
+  const update = () => {
+    const favorites = read();
+    document
+      .querySelectorAll<HTMLButtonElement>("[data-favorite-id]")
+      .forEach((button) => {
+        const saved = favorites.some(
+          (item) => item.id === button.dataset.favoriteId,
+        );
+        button.setAttribute("aria-pressed", String(saved));
+        button.setAttribute(
+          "aria-label",
+          `${saved ? "Quitar" : "Guardar"} ${button.dataset.favoriteName} ${saved ? "de" : "en"} favoritos`,
+        );
+      });
+  };
+  let currentRequest: AbortController | undefined;
+  const renderPage = async () => {
+    const grid = document.querySelector<HTMLElement>("[data-favorites-grid]");
+    if (!grid) return;
+    currentRequest?.abort();
+    const controller = new AbortController();
+    currentRequest = controller;
+    const items = read();
+    const empty = document.querySelector<HTMLElement>("[data-favorites-empty]");
+    const status = document.querySelector<HTMLElement>(
+      "[data-favorites-load-status]",
+    );
+    const retry = document.querySelector<HTMLButtonElement>(
+      "[data-favorites-retry]",
+    );
+    if (empty) empty.hidden = items.length > 0;
+    if (retry) retry.hidden = true;
+    if (!items.length) {
+      grid.replaceChildren();
+      grid.removeAttribute("aria-busy");
+      if (status) status.hidden = true;
+      return;
+    }
+    grid.querySelectorAll<HTMLElement>(".card_wrap.product").forEach((card) => {
+      const id =
+        card.querySelector<HTMLElement>("[data-favorite-id]")?.dataset
+          .favoriteId;
+      if (!items.some((item) => item.id === id)) card.remove();
+    });
+    grid.setAttribute("aria-busy", "true");
+    if (status) {
+      status.hidden = false;
+      status.textContent = "Cargando tus favoritos…";
+    }
+    try {
+      const response = await fetch(
+        `/api/products/favorites?ids=${items.map((item) => item.id).join(",")}`,
+        { signal: controller.signal },
+      );
+      if (!response.ok || response.headers.get("X-Favorites-Cards") !== "1")
+        throw new Error("load");
+      const markup = await response.text();
+      if (controller.signal.aborted) return;
+      const template = document.createElement("template");
+      template.innerHTML = markup;
+      const cards = Array.from(
+        template.content.querySelectorAll("article.card_wrap.product"),
+      );
+      grid.replaceChildren(...cards);
+      if (status) {
+        status.textContent =
+          cards.length < items.length
+            ? "Algunos productos guardados ya no están disponibles."
+            : "";
+        status.hidden = cards.length === items.length;
+      }
+      update();
+    } catch {
+      if (controller.signal.aborted) return;
+      if (status) {
+        status.hidden = false;
+        status.textContent =
+          "No pudimos cargar tus favoritos. Tus productos siguen guardados.";
+      }
+      if (retry) retry.hidden = false;
+    } finally {
+      if (!controller.signal.aborted) grid.removeAttribute("aria-busy");
+    }
+  };
+  document
+    .querySelector("[data-favorites-retry]")
+    ?.addEventListener("click", () => renderPage());
+  document.addEventListener("click", (event) => {
+    const target =
+      event.target instanceof Element
+        ? event.target.closest<HTMLButtonElement>("[data-favorite-id]")
+        : null;
+    if (!target) return;
+    event.preventDefault();
+    const items = read();
+    const id = target.dataset.favoriteId!;
+    const saved = items.some((item) => item.id === id);
+    const next = saved
+      ? items.filter((item) => item.id !== id)
+      : [
+          ...items,
+          {
+            id,
+            name: target.dataset.favoriteName || "Producto",
+            url: target.dataset.favoriteUrl!,
+            image: target.dataset.favoriteImage || "",
+          },
+        ];
+    const status = document.querySelector<HTMLElement>(
+      "[data-favorites-status]",
+    );
+    try {
+      if (!saved && items.length >= 200) throw new Error("limit");
+      if (next.length) localStorage.setItem(KEY, JSON.stringify(next));
+      else localStorage.removeItem(KEY);
+      if (status)
+        status.textContent = saved
+          ? "Producto eliminado de favoritos."
+          : "Producto guardado en favoritos en este navegador.";
+      update();
+      renderPage();
+    } catch {
+      if (status)
+        status.textContent =
+          "No pudimos guardar el cambio. Revisa el almacenamiento de tu navegador o libera espacio en favoritos.";
+    }
+  });
+  window.addEventListener("storage", (event) => {
+    if (event.key === KEY || event.key === null) {
+      update();
+      renderPage();
+    }
+  });
+  new MutationObserver((records) => {
+    if (records.some((record) => record.addedNodes.length)) update();
+  }).observe(document.body, { childList: true, subtree: true });
+  update();
+  renderPage();
+  document.addEventListener("astro:page-load", () => {
+    update();
+    renderPage();
+  });
+</script>

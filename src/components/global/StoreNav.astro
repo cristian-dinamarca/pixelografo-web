@@ -1,0 +1,170 @@
+---
+import { getProductCategories } from "@/lib/woocommerce/products";
+import ProductSearch from "@/components/content/ProductSearch.astro";
+import Icon from "@/components/media/Icon.astro";
+import CartIcon from "@/assets/icons/cart.svg";
+import SearchIcon from "@/assets/icons/search.svg";
+import AccountIcon from "@/assets/icons/account.svg";
+interface Props {
+  announcement?: string;
+  render?: boolean;
+  loggedIn?: boolean;
+  cartCount?: number;
+  class?: string;
+}
+const {
+  render = true,
+  loggedIn = false,
+  cartCount = 0,
+  announcement = "Materiales de arte para tus ideas",
+} = Astro.props;
+const categories = await getProductCategories(Astro).catch(() => []);
+const current = Astro.url.pathname + Astro.url.search;
+const isCurrentLink = (href: string) => {
+  if (!href.startsWith("/tienda") || Astro.url.pathname !== "/tienda")
+    return current === href;
+  const target = new URL(href, Astro.url);
+  const category = Astro.url.searchParams.get("category");
+  if (category) return target.searchParams.get("category") === category;
+  if (target.searchParams.has("category")) return false;
+  const newest = Astro.url.searchParams.get("sort") === "newest";
+  return newest ? target.searchParams.get("sort") === "newest" : !target.search;
+};
+const links = [
+  ["Todo el catálogo", "/tienda"],
+  ["Novedades", "/tienda?sort=newest"],
+  ...categories
+    .filter((category) => category.parent === 0)
+    .slice(0, 5)
+    .map((category) => [
+      category.name,
+      `/tienda?category=${encodeURIComponent(category.slug)}`,
+    ]),
+  ["Inspiración", "/#inspiracion"],
+  ["Ayuda", "/ayuda"],
+];
+---
+
+{
+  render && (
+    <>
+      <div class="shop-notice">{announcement}</div>
+      <header class="shop-header">
+        <div class="shop-header-top">
+          <button
+            type="button"
+            class="shop-search-toggle"
+            aria-label="Abrir búsqueda"
+            aria-expanded="false"
+            aria-controls="shop-search-panel"
+          >
+            <Icon src={SearchIcon} />
+          </button>
+          <a class="shop-wordmark" href="/" aria-label="Pixelógrafo, inicio">
+            PIXELÓGRAFO
+          </a>
+          <div class="shop-search" id="shop-search-panel" hidden>
+            <ProductSearch />
+          </div>
+          <div class="shop-actions">
+            <a href="/favoritos" aria-label="Mis favoritos">
+              <svg
+                class="icon"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z" />
+              </svg>
+            </a>
+            <a href={loggedIn ? "/mi-cuenta" : "/login"} aria-label="Mi cuenta">
+              <>
+                <Icon src={AccountIcon} />
+              </>
+            </a>
+            <a href="/carrito" aria-label="Carrito">
+              <>
+                <Icon src={CartIcon} />
+                <span
+                  class="shop-cart-count"
+                  data-cart-count
+                  aria-live="polite"
+                >
+                  {cartCount}
+                </span>
+              </>
+            </a>
+          </div>
+        </div>
+        <div class="shop-navigation-shell">
+          <nav
+            id="shop-navigation"
+            class="shop-navigation"
+            aria-label="Navegación principal"
+          >
+            <ul role="list">
+              {links.map(([label, href]) => (
+                <li>
+                  <a
+                    href={href}
+                    aria-current={isCurrentLink(href) ? "page" : undefined}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </header>
+    </>
+  )
+}
+
+<script>
+  const navigation = document.querySelector<HTMLElement>("#shop-navigation");
+  const navigationShell = document.querySelector<HTMLElement>(
+    ".shop-navigation-shell",
+  );
+  const updateOverflow = () => {
+    if (!navigation || !navigationShell) return;
+    const remaining =
+      navigation.scrollWidth - navigation.clientWidth - navigation.scrollLeft;
+    navigationShell.classList.toggle("has-more", remaining > 2);
+  };
+  if (navigation) {
+    new ResizeObserver(updateOverflow).observe(navigation);
+    navigation.addEventListener("scroll", updateOverflow, { passive: true });
+    document.fonts.ready.then(updateOverflow);
+    updateOverflow();
+  }
+  const toggle = document.querySelector<HTMLButtonElement>(
+    ".shop-search-toggle",
+  );
+  const panel = document.querySelector<HTMLElement>("#shop-search-panel");
+  const setOpen = (open: boolean) => {
+    if (!toggle || !panel) return;
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute(
+      "aria-label",
+      open ? "Cerrar búsqueda" : "Abrir búsqueda",
+    );
+    if (open) panel.querySelector("input")?.focus();
+  };
+  toggle?.addEventListener("click", () =>
+    setOpen(toggle.getAttribute("aria-expanded") !== "true"),
+  );
+  panel?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      setOpen(false);
+      toggle?.focus();
+    }
+  });
+</script>

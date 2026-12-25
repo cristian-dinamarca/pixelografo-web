@@ -1,0 +1,496 @@
+---
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+import Form from "@/components/form/Form.astro";
+import Input from "@/components/form/Input.astro";
+import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+import Icon from "@/components/media/Icon.astro";
+import searchIcon from "@/assets/icons/search.svg";
+const { render = true, class: className, ...rest } = Astro.props;
+---
+
+{
+  render && (
+    <div class:list={["product-search_wrap", className]} {...rest}>
+      <div class="product-search_product-search" data-product-search>
+        <template data-search-image-template>
+          <Img
+            unoptimized
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E"
+            width={96}
+            height={96}
+            alt=""
+          />
+        </template>
+        <Form
+          submission="custom"
+          class="product-search_product-search-form align-items-stretch"
+          action="/tienda"
+          method="get"
+          role="search"
+        >
+          <label class="sr-only" for="product-search-input">
+            Buscar productos
+          </label>
+          <Input
+            externalLabel
+            id="product-search-input"
+            class="product-search_product-search-input width-full"
+            variant="search"
+            name="search"
+            placeholder="Buscar materiales"
+            value={Astro.url.searchParams.get("search") ?? ""}
+            autocomplete="off"
+            enterkeyhint="search"
+            aria-controls="product-search-panel"
+            data-product-search-input
+          />
+          <Button
+            class="product-search_product-search-submit padding-inline-4"
+            type="submit"
+            aria-label="Buscar productos"
+          >
+            <Icon src={searchIcon} />
+          </Button>
+        </Form>
+
+        <div
+          id="product-search-panel"
+          class="product-search_product-search-panel radius-small"
+          hidden
+          data-product-search-panel
+          data-lenis-prevent
+        >
+          <div
+            class="product-search_product-search-status padding-3"
+            role="status"
+            aria-live="polite"
+            data-product-search-status
+          />
+          <div
+            class="product-search_product-search-results"
+            role="region"
+            aria-label="Resultados de búsqueda"
+            data-product-search-results
+          />
+          <Button
+            element="link"
+            variant="link"
+            class="product-search_product-search-all padding-4"
+            href="/tienda"
+            hidden
+            data-product-search-all
+          >
+            Ver todos los resultados
+          </Button>
+        </div>
+      </div>
+    </div>
+  )
+}
+<script>
+  const root = document.querySelector<HTMLElement>("[data-product-search]");
+
+  if (root instanceof HTMLElement) {
+    const input = root.querySelector<HTMLInputElement>(
+      "[data-product-search-input]",
+    );
+    const panel = root.querySelector<HTMLElement>(
+      "[data-product-search-panel]",
+    );
+    const results = root.querySelector<HTMLElement>(
+      "[data-product-search-results]",
+    );
+    const status = root.querySelector<HTMLElement>(
+      "[data-product-search-status]",
+    );
+    const allLink = root.querySelector<HTMLElement>(
+      "[data-product-search-all]",
+    );
+
+    let timer: number;
+    let controller: AbortController | null = null;
+    let requestId = 0;
+
+    const CLIENT_CACHE_TTL = 60 * 1000;
+    type SearchProduct = {
+      name: string;
+      slug: string;
+      image?: string;
+      price?: string;
+      [key: string]: any;
+    };
+    type CacheEntry = {
+      products: SearchProduct[];
+      total: number;
+      createdAt: number;
+    };
+    const clientCache = new Map<string, CacheEntry>();
+
+    const normalizeSearchText = (value: unknown) =>
+      String(value ?? "")
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+
+    const readClientCache = (query: string) => {
+      const key = normalizeSearchText(query);
+      const entry = clientCache.get(key);
+
+      if (!entry) return null;
+
+      if (Date.now() - entry.createdAt > CLIENT_CACHE_TTL) {
+        clientCache.delete(key);
+        return null;
+      }
+
+      return entry;
+    };
+
+    const saveClientCache = (
+      query: string,
+      products: SearchProduct[],
+      total: number,
+    ) => {
+      const key = normalizeSearchText(query);
+
+      clientCache.set(key, {
+        products,
+        total,
+        createdAt: Date.now(),
+      });
+
+      // El autocomplete no necesita una caché ilimitada.
+      if (clientCache.size > 50) {
+        const oldestKey = clientCache.keys().next().value;
+        if (oldestKey) clientCache.delete(oldestKey);
+      }
+    };
+
+    const readProgressiveCache = (query: string) => {
+      const normalizedQuery = normalizeSearchText(query);
+      let best: { query: string; entry: CacheEntry } | null = null;
+
+      for (const [cachedQuery, entry] of clientCache.entries()) {
+        if (Date.now() - entry.createdAt > CLIENT_CACHE_TTL) {
+          clientCache.delete(cachedQuery);
+          continue;
+        }
+
+        // Solo es seguro derivar una búsqueda más específica cuando la
+        // consulta anterior contenía TODOS sus resultados (total <= lista).
+        if (
+          normalizedQuery.startsWith(cachedQuery) &&
+          cachedQuery !== normalizedQuery &&
+          entry.total <= entry.products.length &&
+          (!best || cachedQuery.length > best.query.length)
+        ) {
+          best = { query: cachedQuery, entry };
+        }
+      }
+
+      if (!best) return null;
+
+      const products = best.entry.products.filter((product) =>
+        normalizeSearchText(product?.name).includes(normalizedQuery),
+      );
+
+      return {
+        products,
+        total: products.length,
+        createdAt: Date.now(),
+      };
+    };
+
+    const escapeHtml = (value: unknown) =>
+      String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+
+    const close = () => {
+      if (
+        !(panel instanceof HTMLElement) ||
+        !(input instanceof HTMLInputElement)
+      )
+        return;
+      panel.hidden = true;
+    };
+
+    const open = () => {
+      if (
+        !(panel instanceof HTMLElement) ||
+        !(input instanceof HTMLInputElement)
+      )
+        return;
+      panel.hidden = false;
+      const available =
+        window.innerHeight - panel.getBoundingClientRect().top - 16;
+      panel.style.maxHeight = `${Math.min(480, Math.max(96, available))}px`;
+    };
+
+    const render = (
+      products: SearchProduct[],
+      total: number,
+      query: string,
+    ) => {
+      if (
+        !(results instanceof HTMLElement) ||
+        !(status instanceof HTMLElement) ||
+        !(allLink instanceof HTMLAnchorElement)
+      )
+        return;
+
+      if (!products.length) {
+        results.innerHTML = "";
+        status.textContent = `No encontramos productos para “${query}”.`;
+        allLink.hidden = true;
+        open();
+        return;
+      }
+
+      status.textContent =
+        total === 1
+          ? "1 producto encontrado"
+          : `${total} productos encontrados`;
+
+      results.innerHTML = products
+        .map((product) => {
+          const imageTemplate = root.querySelector<HTMLTemplateElement>(
+            "[data-search-image-template]",
+          );
+          const imageNode = imageTemplate?.content
+            .querySelector("img")
+            ?.cloneNode(true) as HTMLImageElement | undefined;
+          if (imageNode && product.image) imageNode.src = product.image;
+          const image =
+            product.image && imageNode
+              ? imageNode.outerHTML
+              : '<span class="product-search_product-search-placeholder" aria-hidden="true"></span>';
+
+          const stock =
+            product.is_in_stock === false
+              ? '<span class="product-search_product-search-stock product-search_is-out">Sin existencias</span>'
+              : "";
+
+          return `
+          <a class="button_wrap link product-search_product-search-item padding-3" href="/producto/${encodeURIComponent(product.slug)}">
+            <span class="product-search_product-search-thumb ratio-1-1 radius-small">${image}</span>
+            <span class="product-search_product-search-content">
+              <strong>${escapeHtml(product.name)}</strong>
+              <span class="product-search_product-search-meta">
+                <span>${escapeHtml(product.price)}</span>
+                ${stock}
+              </span>
+            </span>
+          </a>
+        `;
+        })
+        .join("");
+
+      const hasMore = Number(total) > products.length;
+      allLink.hidden = !hasMore;
+      allLink.href = `/tienda?search=${encodeURIComponent(query)}`;
+      allLink.textContent = hasMore
+        ? `Ver todos los resultados (${total})`
+        : "Ver todos los resultados";
+
+      open();
+    };
+
+    const search = async (query: string) => {
+      const clean = String(query || "").trim();
+
+      if (clean.length < 2) {
+        controller?.abort();
+        if (results instanceof HTMLElement) results.innerHTML = "";
+        if (status instanceof HTMLElement) status.textContent = "";
+        if (allLink instanceof HTMLAnchorElement) allLink.hidden = true;
+        close();
+        return;
+      }
+
+      const cached = readClientCache(clean);
+      if (cached) {
+        controller?.abort();
+        render(cached.products, cached.total, clean);
+        return;
+      }
+
+      // Si ya conocemos el conjunto completo de un prefijo anterior,
+      // filtramos localmente y evitamos otra llamada a WordPress.
+      const progressive = readProgressiveCache(clean);
+      if (progressive) {
+        saveClientCache(clean, progressive.products, progressive.total);
+        controller?.abort();
+        render(progressive.products, progressive.total, clean);
+        return;
+      }
+
+      controller?.abort();
+      controller = new AbortController();
+      const currentRequest = ++requestId;
+
+      if (status instanceof HTMLElement) status.textContent = "Buscando…";
+      if (results instanceof HTMLElement) results.innerHTML = "";
+      if (allLink instanceof HTMLAnchorElement) allLink.hidden = true;
+      open();
+
+      try {
+        const response = await fetch(
+          `/api/products/search?q=${encodeURIComponent(clean)}`,
+          {
+            headers: { Accept: "application/json" },
+            signal: controller.signal,
+          },
+        );
+
+        const data = await response.json();
+        if (currentRequest !== requestId) return;
+
+        if (!response.ok || !data?.ok) {
+          throw new Error(data?.error || "No pudimos buscar productos.");
+        }
+
+        const products = Array.isArray(data.products) ? data.products : [];
+        const total = Number(data.total || 0);
+
+        saveClientCache(clean, products, total);
+        render(products, total, clean);
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError")
+          return;
+        if (currentRequest !== requestId) return;
+
+        if (results instanceof HTMLElement) results.innerHTML = "";
+        if (status instanceof HTMLElement)
+          status.textContent = "No pudimos cargar los resultados.";
+        if (allLink instanceof HTMLAnchorElement) allLink.hidden = true;
+        open();
+      }
+    };
+
+    input?.addEventListener("input", (event) => {
+      clearTimeout(timer);
+      const value =
+        event.target instanceof HTMLInputElement ? event.target.value : "";
+      timer = window.setTimeout(() => search(value), 150);
+    });
+
+    input?.addEventListener("focus", () => {
+      if (input instanceof HTMLInputElement && input.value.trim().length >= 2) {
+        search(input.value);
+      }
+    });
+
+    input?.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") close();
+    });
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (target instanceof Node && !root.contains(target)) close();
+    });
+  }
+</script>
+<style is:global>
+  @layer components {
+    .product-search_wrap {
+      flex: 1;
+      min-width: min(100%, 14rem);
+      max-width: 28rem;
+      .product-search_product-search {
+        position: relative;
+      }
+      .product-search_product-search-form {
+        display: flex;
+        flex-direction: row;
+        gap: var(--space-2);
+      }
+      .product-search_product-search-input {
+        min-width: 0;
+      }
+      .product-search_product-search-submit .icon {
+        width: 24px;
+        height: 24px;
+      }
+      .product-search_product-search-submit {
+        --button-background-hover: color-mix(
+          in srgb,
+          var(--store-warm),
+          black 10%
+        );
+        --button-border-hover: var(--button-background-hover);
+        flex: none;
+        background-color: var(--store-warm);
+        border-color: var(--store-warm);
+      }
+      .product-search_product-search-panel {
+        position: absolute;
+        z-index: 120;
+        top: calc(100% + var(--space-2));
+        inset-inline: 0;
+        background: var(--background-3);
+        border: var(--border-width) solid var(--border);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        max-height: calc(100dvh - var(--store-header-height, 8rem) - 2rem);
+      }
+      .product-search_product-search-status {
+        font-size: var(--text-small);
+        color: var(--text-2);
+      }
+      .product-search_product-search-results {
+        max-height: none;
+        overscroll-behavior: contain;
+      }
+      .product-search_product-search-item {
+        display: grid;
+        grid-template-columns: 3.5rem minmax(0, 1fr);
+        gap: var(--space-3);
+        text-align: start;
+      }
+      .product-search_product-search-thumb {
+        display: block;
+        overflow: hidden;
+        background: var(--background-2);
+      }
+      .product-search_product-search-thumb .image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .product-search_product-search-content {
+        display: grid;
+        gap: var(--space-1);
+        min-width: 0;
+      }
+      .product-search_product-search-content strong {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .product-search_product-search-meta {
+        font-size: var(--text-small);
+      }
+      .product-search_product-search-stock {
+        color: var(--store-danger);
+      }
+      .product-search_product-search-all {
+        display: block;
+      }
+      @media (width < 48rem) {
+        max-width: none;
+        width: 100%;
+        order: 3;
+      }
+    }
+  }
+</style>

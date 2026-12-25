@@ -1,0 +1,843 @@
+---
+import StoreAccountNav from "@/components/content/StoreAccountNav.astro";
+import Img from "@/components/media/Img.astro";
+import Modal from "@/components/interactive/Modal.astro";
+
+import Section from "@/components/wrapper/Section.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  view?: "summary" | "orders";
+  user: any;
+  billing: any;
+  currentPage: any;
+  userOrders: any;
+  latestOrder: any;
+  pagination: any;
+  fullName: any;
+  addressSummary: any;
+  regionName: any;
+  orderMoney: any;
+  humanOrderStatus: any;
+}
+const {
+  render = true,
+  view = "summary",
+  user,
+  billing,
+  currentPage,
+  userOrders,
+  latestOrder,
+  pagination,
+  fullName,
+  addressSummary,
+  regionName,
+  orderMoney,
+  humanOrderStatus,
+} = Astro.props;
+
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+const firstName = String(user.first_name || billing.first_name || "").trim();
+const formatDate = (value: string | null) => {
+  if (!value || Number.isNaN(Date.parse(value))) return "";
+  return new Intl.DateTimeFormat("es-CL", { dateStyle: "medium" }).format(
+    new Date(value),
+  );
+};
+const statusLabel = (status: string) =>
+  ({
+    pending: "Pendiente de pago",
+    processing: "En preparación",
+    "on-hold": "En espera",
+    completed: "Completado",
+    cancelled: "Cancelado",
+    failed: "Pago no completado",
+    refunded: "Reembolsado",
+  })[status] || humanOrderStatus(status);
+const latestMessage =
+  latestOrder &&
+  ({
+    pending: "Tu pedido está pendiente de pago.",
+    processing: "Recibimos tu pago y estamos preparando tu pedido.",
+    "on-hold": "Tu pedido está en espera de confirmación.",
+    completed: "Tu pedido está completado. Puedes consultar aquí sus detalles.",
+    cancelled: "Este pedido fue cancelado.",
+    failed: "El pago no se completó.",
+    refunded: "Este pedido figura como reembolsado.",
+  }[String(latestOrder.status)] ||
+    "Consulta el detalle para conocer el estado de tu compra.");
+---
+
+{
+  render && (
+    <Section class="store-account_wrap" paddingTop="7">
+      <header class="store-account_account-heading width-full">
+        <Heading tag="h1" variant="h2">
+          {view === "orders"
+            ? "Mis pedidos"
+            : firstName
+              ? `Hola, ${firstName}`
+              : "Mi cuenta"}
+        </Heading>
+      </header>
+      <StoreAccountNav active={view}>
+        <section class="store-account_account width-full">
+          {view === "summary" && latestOrder && (
+            <section
+              data-scroll-reveal
+              class="store-account_latest padding-5 radius-small"
+              aria-labelledby="latest-order-heading"
+            >
+              <div class="store-account_latest-heading align-items-center justify-content-between">
+                <Heading tag="h2" variant="h4" id="latest-order-heading">
+                  Tu pedido más reciente
+                </Heading>
+                <span
+                  class="store-account_status align-self-start radius-round"
+                  data-status={latestOrder.status}
+                >
+                  {statusLabel(latestOrder.status)}
+                </span>
+              </div>
+              <Paragraph>{latestMessage}</Paragraph>
+              <dl class="store-account_latest-facts">
+                <div>
+                  <dt>Pedido</dt>
+                  <dd>#{latestOrder.number}</dd>
+                </div>
+                {formatDate(latestOrder.date) && (
+                  <div>
+                    <dt>Fecha</dt>
+                    <dd>
+                      <time datetime={latestOrder.date}>
+                        {formatDate(latestOrder.date)}
+                      </time>
+                    </dd>
+                  </div>
+                )}
+                <div>
+                  <dt>Total</dt>
+                  <dd>{orderMoney(latestOrder)}</dd>
+                </div>
+              </dl>
+              <div class="store-account_latest-actions align-items-center">
+                {latestOrder.can_pay && (
+                  <Button
+                    element="link"
+                    emphasis="dark"
+                    href={`/checkout?pay_order=${encodeURIComponent(latestOrder.id)}`}
+                  >
+                    Pagar pedido
+                  </Button>
+                )}
+                <Button
+                  emphasis={latestOrder.can_pay ? "secondary" : "dark"}
+                  data-order-id={latestOrder.id}
+                >
+                  Ver detalle
+                </Button>
+                <Button element="link" variant="link" href="/mi-cuenta/pedidos">
+                  Ver todos mis pedidos →
+                </Button>
+              </div>
+            </section>
+          )}
+          {view === "summary" && (
+            <div class="store-account_settings-grid">
+              <a
+                data-scroll-reveal
+                class="store-account_settings-card padding-5 radius-small"
+                href="/mi-cuenta/datos-personales"
+                aria-labelledby="account-personal-title"
+              >
+                <Heading tag="h2" variant="h5" id="account-personal-title">
+                  Datos personales
+                </Heading>
+                <Paragraph>{fullName || "Completa tu nombre"}</Paragraph>
+                <Paragraph>{billing.email || user.email}</Paragraph>
+                <span
+                  class="store-account_settings-link margin-top-auto padding-top-3"
+                  aria-hidden="true"
+                >
+                  Editar ↗
+                </span>
+              </a>
+              <a
+                data-scroll-reveal
+                class="store-account_settings-card padding-5 radius-small"
+                href="/mi-cuenta/direccion"
+                aria-labelledby="account-address-title"
+              >
+                <Heading tag="h2" variant="h5" id="account-address-title">
+                  Dirección
+                </Heading>
+                <Paragraph>
+                  {addressSummary ||
+                    "Agrega tu dirección para agilizar tus próximas compras."}
+                </Paragraph>
+                {regionName && <Paragraph>{regionName}</Paragraph>}
+                <span
+                  class="store-account_settings-link margin-top-auto padding-top-3"
+                  aria-hidden="true"
+                >
+                  {addressSummary ? "Editar ↗" : "Agregar dirección ↗"}
+                </span>
+              </a>
+            </div>
+          )}
+
+          {view === "orders" && (
+            <section
+              class="store-account_panel orders-panel radius-small"
+              id="mis-pedidos"
+            >
+              <div class="store-account_orders-heading justify-content-between align-items-center">
+                <Heading tag="h2" variant="h4">
+                  Mis pedidos
+                </Heading>
+                {pagination.total > 0 && (
+                  <span>{pagination.total} pedidos</span>
+                )}
+              </div>
+              {userOrders.length ? (
+                <>
+                  <ul class="store-account_orders" data-order-list>
+                    {userOrders.map((order: any, index: number) => (
+                      <li>
+                        <article
+                          data-scroll-reveal
+                          class:list={[
+                            "store-account_order-card",
+                            {
+                              "is-recent":
+                                Number(currentPage) === 1 && index === 0,
+                            },
+                          ]}
+                        >
+                          <div class="store-account_order-card-heading align-items-center justify-content-between">
+                            <strong>Pedido #{order.number}</strong>
+                            <span
+                              class="store-account_order-state store-account_status align-self-start radius-round"
+                              data-status={order.status}
+                            >
+                              {statusLabel(order.status)}
+                            </span>
+                          </div>
+                          {formatDate(order.date) && (
+                            <time
+                              class="store-account_order-date"
+                              datetime={order.date}
+                            >
+                              {formatDate(order.date)}
+                            </time>
+                          )}
+                          <span class="store-account_order-total margin-top-auto padding-top-2 weight-bold">
+                            {orderMoney(order)}
+                          </span>
+                          <Button
+                            emphasis="secondary"
+                            type="button"
+                            class="store-account_order-detail width-full"
+                            data-order-id={order.id}
+                            aria-label={`Ver pedido #${order.number}`}
+                          >
+                            Ver pedido
+                          </Button>
+                        </article>
+                      </li>
+                    ))}
+                  </ul>
+                  {pagination.total_pages > 1 && (
+                    <nav
+                      class="store-account_pagination justify-content-center align-items-center margin-top-5"
+                      aria-label="Paginación de pedidos"
+                    >
+                      <ul class="store-account_pagination-list">
+                        <li>
+                          <Button
+                            element="link"
+                            variant="link"
+                            class:list={[
+                              "store-account_page-button",
+                              { "store-account_disabled": currentPage <= 1 },
+                            ]}
+                            href={
+                              currentPage > 1
+                                ? `/mi-cuenta/pedidos?page=${currentPage - 1}`
+                                : "#"
+                            }
+                            aria-disabled={currentPage <= 1}
+                          >
+                            ←
+                          </Button>
+                        </li>
+                        <li>
+                          <span>
+                            Página {currentPage} de {pagination.total_pages}
+                          </span>
+                        </li>
+                        <li>
+                          <Button
+                            element="link"
+                            variant="link"
+                            class:list={[
+                              "store-account_page-button",
+                              {
+                                "store-account_disabled":
+                                  currentPage >= pagination.total_pages,
+                              },
+                            ]}
+                            href={
+                              currentPage < pagination.total_pages
+                                ? `/mi-cuenta/pedidos?page=${currentPage + 1}`
+                                : "#"
+                            }
+                            aria-disabled={
+                              currentPage >= pagination.total_pages
+                            }
+                          >
+                            →
+                          </Button>
+                        </li>
+                      </ul>
+                    </nav>
+                  )}
+                </>
+              ) : (
+                <Paragraph>
+                  Aún no tienes pedidos asociados a tu cuenta.
+                </Paragraph>
+              )}
+            </section>
+          )}
+
+          <template id="account-order-image-template">
+            <Img
+              unoptimized
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E"
+              alt=""
+              width={96}
+              height={96}
+            />
+          </template>
+          <Modal
+            variant="custom"
+            id="order-dialog"
+            class="store-account_order-dialog radius-small padding-0"
+            label="Detalle del pedido"
+          >
+            <div
+              class="store-account_order-dialog-shell width-full padding-5 radius-small"
+              data-lenis-prevent
+            >
+              <header>
+                <div>
+                  <small data-order-date />
+                  <Heading tag="h2" variant="h4" data-order-title>
+                    Pedido
+                  </Heading>
+                </div>
+                <Button type="button" data-order-close aria-label="Cerrar">
+                  ×
+                </Button>
+              </header>
+              <div data-order-content>
+                <Paragraph>Cargando…</Paragraph>
+              </div>
+            </div>
+            <footer aria-label="Navegar entre pedidos">
+              <Button type="button" data-order-prev>
+                ← Pedido anterior
+              </Button>
+              <Button type="button" data-order-next>
+                Pedido siguiente →
+              </Button>
+            </footer>
+          </Modal>
+        </section>
+      </StoreAccountNav>
+    </Section>
+  )
+}
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#order-dialog");
+  const buttons = [
+    ...document.querySelectorAll<HTMLElement>("[data-order-id]"),
+  ];
+  const ids = [
+    ...new Set(
+      buttons
+        .map((button) => Number(button.getAttribute("data-order-id")))
+        .filter(Boolean),
+    ),
+  ];
+  let currentIndex = -1;
+
+  const money = (value: string | number, currency = "CLP") =>
+    `${currency === "CLP" ? "$" : `${currency} `}${new Intl.NumberFormat("es-CL", { maximumFractionDigits: currency === "CLP" ? 0 : 2 }).format(Number(value || 0))}`;
+
+  const humanStatus = (status: string) => {
+    const labels: Record<string, string> = {
+      pending: "Pendiente de pago",
+      processing: "Pago recibido · En preparación",
+      "on-hold": "En espera",
+      completed: "Completado",
+      cancelled: "Pedido cancelado",
+      failed: "Pago no completado",
+      refunded: "Reembolsado",
+    };
+    return (
+      labels[String(status || "").toLowerCase()] ||
+      String(status || "Estado no disponible")
+    );
+  };
+
+  const statusMessage = (status: string) => {
+    const value = String(status || "").toLowerCase();
+
+    if (value === "cancelled") {
+      return "Este pedido fue cancelado y ya no está activo.";
+    }
+
+    if (value === "failed") {
+      return "El pago no se completó. Puedes volver a intentarlo si el pedido sigue disponible.";
+    }
+
+    if (value === "pending") {
+      return "Este pedido todavía está pendiente de pago.";
+    }
+
+    return "";
+  };
+  const escapeHtml = (v: unknown) =>
+    String(v ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+
+  const orderImage = (src: string, name: string) => {
+    const template = document.querySelector<HTMLTemplateElement>(
+      "#account-order-image-template",
+    );
+    const img = template?.content.firstElementChild?.cloneNode(true);
+    if (!src || !(img instanceof HTMLImageElement))
+      return '<span class="store-account_order-image-placeholder" aria-hidden="true"></span>';
+    img.src = src;
+    img.alt = name;
+    return img.outerHTML;
+  };
+  async function openOrder(id: string | number) {
+    if (!(dialog instanceof HTMLDialogElement)) return;
+    currentIndex = ids.indexOf(Number(id));
+    dialog.showModal();
+    const content = dialog.querySelector<HTMLElement>("[data-order-content]");
+    if (content)
+      content.innerHTML = '<p class="text text-style-main">Cargando…</p>';
+
+    const response = await fetch(
+      `/api/account/order?id=${encodeURIComponent(id)}`,
+      { headers: { Accept: "application/json" }, cache: "no-store" },
+    );
+    const result = await response.json();
+    if (!result.ok) {
+      if (content)
+        content.innerHTML = `<p class="text text-style-main">${escapeHtml(result.error || "No se pudo cargar el pedido.")}</p>`;
+      return;
+    }
+
+    const order = result.data;
+    const title = dialog.querySelector<HTMLElement>("[data-order-title]");
+    const date = dialog.querySelector<HTMLElement>("[data-order-date]");
+    if (title) title.textContent = `Pedido #${order.number}`;
+    if (date)
+      date.textContent = order.date
+        ? new Intl.DateTimeFormat("es-CL", { dateStyle: "long" }).format(
+            new Date(order.date),
+          )
+        : "";
+
+    if (content)
+      content.innerHTML = `
+      <div class="store-account_order-meta padding-4 radius-small">
+        <span><b>Estado</b><br>${escapeHtml(humanStatus(order.status))}</span>
+        <span><b>Total</b><br>${money(order.total, order.currency)}</span>
+        <span><b>Pago</b><br>${escapeHtml(order.payment_method || "—")}</span>
+      </div>
+      ${statusMessage(order.status) ? `<p class="text text-style-main store-account_order-status-message radius-small">${escapeHtml(statusMessage(order.status))}</p>` : ""}
+      <ul class="store-account_order-items">
+        ${(order.items || []).map((item: { name: string; quantity: number; total: string; subtotal: string; image: string }) => `<li>${orderImage(item.image, item.name)}<div><strong>${escapeHtml(item.name)}</strong><span class="store-account_order-item-note">Cantidad: ${Number(item.quantity || 1)} · ${money(Number(item.subtotal) / Math.max(1, Number(item.quantity)), order.currency)} c/u</span></div><b>${money(item.total, order.currency)}</b></li>`).join("")}
+      </ul>
+      <dl class="store-account_order-totals">
+        <div><dt>Subtotal</dt><dd>${money(order.subtotal, order.currency)}</dd></div>
+        ${Number(order.discount_total) > 0 ? `<div><dt>Descuento</dt><dd>−${money(order.discount_total, order.currency)}</dd></div>` : ""}
+        <div><dt>Despacho</dt><dd>${money(order.shipping_total, order.currency)}</dd></div>
+        ${Number(order.tax_total) > 0 ? `<div><dt>Impuestos</dt><dd>${money(order.tax_total, order.currency)}</dd></div>` : ""}
+        <div><dt>Total</dt><dd><strong>${money(order.total, order.currency)}</strong></dd></div>
+      </dl>
+      ${order.can_pay ? `<a class="button_wrap link store-account_pay-order margin-top-4 radius-small weight-bold" href="/checkout?pay_order=${encodeURIComponent(order.id)}">Pagar pedido</a>` : ""}
+    `;
+
+    const prev = dialog.querySelector<HTMLElement>("[data-order-prev]");
+    const next = dialog.querySelector<HTMLElement>("[data-order-next]");
+    if (prev instanceof HTMLButtonElement) prev.disabled = currentIndex <= 0;
+    if (next instanceof HTMLButtonElement)
+      next.disabled = currentIndex < 0 || currentIndex >= ids.length - 1;
+  }
+
+  buttons.forEach((button) =>
+    button.addEventListener("click", () =>
+      openOrder(button.getAttribute("data-order-id") || ""),
+    ),
+  );
+  dialog
+    ?.querySelector<HTMLElement>("[data-order-close]")
+    ?.addEventListener("click", () => dialog.close());
+  dialog
+    ?.querySelector<HTMLElement>("[data-order-prev]")
+    ?.addEventListener("click", () => {
+      if (currentIndex > 0) openOrder(ids[currentIndex - 1]);
+    });
+  dialog
+    ?.querySelector<HTMLElement>("[data-order-next]")
+    ?.addEventListener("click", () => {
+      if (currentIndex >= 0 && currentIndex < ids.length - 1)
+        openOrder(ids[currentIndex + 1]);
+    });
+  dialog?.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>
+<style is:global>
+  @layer components {
+    .store-account_wrap {
+      #mis-pedidos {
+        scroll-margin-top: 8rem;
+      }
+      .store-account_account {
+        min-width: 0;
+      }
+      .store-account_account-heading {
+        text-align: left;
+        margin-bottom: 0;
+      }
+      .store-account_account-heading p {
+        margin: 0;
+        color: var(--text-2);
+      }
+      .store-account_latest {
+        margin-bottom: var(--space-5);
+        background: var(--store-warm);
+      }
+      .store-account_latest-heading {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+      }
+      .store-account_latest .heading {
+        margin: 0;
+      }
+      .store-account_latest > .text {
+        margin-block: var(--space-3);
+      }
+      .store-account_latest-facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-4) var(--space-6);
+        margin: var(--space-4) 0;
+      }
+      .store-account_latest-facts dt {
+        font-size: var(--text-small);
+        color: var(--text-2);
+      }
+      .store-account_latest-facts dd {
+        margin: 0;
+        font-weight: var(--primary-bold);
+      }
+      .store-account_latest-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+      }
+      .store-account_status {
+        width: fit-content;
+        display: inline-flex;
+        padding: 0.25rem 0.65rem;
+        font-size: var(--text-small);
+        background: var(--background);
+        color: var(--text);
+      }
+      .store-account_status[data-status="processing"],
+      .store-account_status[data-status="completed"] {
+        background: var(--store-support);
+      }
+      .store-account_status[data-status="pending"],
+      .store-account_status[data-status="failed"] {
+        border: var(--border-width) solid var(--store-action-background);
+      }
+      .store-account_order-date {
+        color: var(--text-2);
+        font-size: var(--text-small);
+      }
+      .store-account_settings-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4);
+      }
+      .store-account_settings-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-2);
+        border: 0;
+        background: var(--brand-500);
+        color: var(--text);
+        text-align: left;
+        text-decoration: none;
+        transition: background 450ms ease;
+      }
+      .store-account_settings-card:hover {
+        background: var(--light-100);
+        color: var(--text);
+        box-shadow: none;
+      }
+      .store-account_settings-card .heading {
+        margin: 0 0 var(--space-2);
+      }
+      .store-account_settings-card p {
+        line-height: var(--text-main-line-height);
+        margin: 0.2rem 0;
+        color: var(--text-2);
+      }
+      .store-account_settings-card > .button_text {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: var(--space-4);
+        width: 100%;
+        text-align: left;
+      }
+      .store-account_panel {
+        border: none;
+      }
+      .store-account_orders {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-4);
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .store-account_orders li {
+        display: block;
+        padding: 0;
+        min-width: 0;
+      }
+      @media (max-width: 48rem) {
+        .store-account_settings-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .store-account_orders-heading {
+        display: flex;
+        gap: var(--space-4);
+      }
+      .store-account_orders-heading span {
+        color: var(--text-2);
+      }
+      .store-account_orders li {
+        padding: 0;
+      }
+      .store-account_account-heading .heading,
+      .store-account_orders-heading .heading {
+        margin-top: 0;
+      }
+      .store-account_order-card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-3);
+        height: 100%;
+        padding: var(--space-4);
+        border-radius: var(--radius-small);
+        background: var(--light-100);
+        text-align: left;
+        &.is-recent {
+          background: var(--store-warm);
+        }
+      }
+      .store-account_order-card-heading {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+      }
+      .store-account_order-state {
+        color: var(--text-2);
+      }
+      .store-account_order-total {
+        font-size: var(--h5-size, 1.5rem);
+        white-space: nowrap;
+      }
+      .store-account_order-detail {
+        --button-2-background: transparent;
+        --button-2-text: var(--store-action-background);
+        --button-2-border: var(--store-action-background);
+        --button-2-background-hover: var(--store-action-background);
+        --button-2-border-hover: var(--store-action-background);
+        --button-2-text-hover: var(--store-action-text);
+      }
+      @media (width >= 48rem) {
+        .store-account_orders {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (width >= 90rem) {
+        .store-account_orders {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+      .store-account_pagination {
+        display: block;
+      }
+      .store-account_pagination-list {
+        display: flex;
+        align-items: center;
+        gap: var(--space-4);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .store-account_page-button {
+        display: grid;
+        place-items: center;
+        width: 2.375rem;
+        height: 2.375rem;
+      }
+      .store-account_page-button.store-account_disabled {
+        opacity: 0.35;
+        pointer-events: none;
+      }
+      .store-account_order-dialog {
+        width: min(42.5rem, calc(100vw - var(--space-6)));
+        height: fit-content;
+        inset: 0;
+        max-height: calc(100dvh - var(--space-6));
+        margin: auto;
+        flex-direction: column;
+        gap: var(--space-3);
+        overflow: visible;
+        background: transparent;
+        border: 0;
+      }
+      .store-account_order-dialog[open] {
+        display: flex;
+      }
+      .store-account_order-dialog::backdrop {
+        background: var(--store-backdrop);
+      }
+      .store-account_order-dialog-shell {
+        min-height: 0;
+        max-height: calc(100dvh - 10rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        background: var(--background);
+        text-align: left;
+      }
+      .store-account_order-dialog header {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-4);
+        align-items: flex-start;
+      }
+      .store-account_order-dialog header > button {
+        cursor: pointer;
+      }
+      .store-account_order-meta {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        margin: var(--space-4) 0;
+        border: 0.0625rem solid var(--background-2);
+      }
+      .store-account_order-status-message {
+        margin: 0 0 var(--space-4);
+        padding: 0.8rem var(--space-4);
+        background: var(--background-2);
+        color: var(--text);
+      }
+      .store-account_order-items {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .store-account_order-items li {
+        display: grid;
+        grid-template-columns: 3rem minmax(0, 1fr) auto;
+        gap: var(--space-3);
+        align-items: center;
+        padding-block: var(--space-3);
+        border-bottom: var(--border-width) solid var(--border);
+      }
+      .store-account_order-items .image,
+      .store-account_order-image-placeholder {
+        width: 3rem;
+        height: 3rem;
+        object-fit: contain;
+        background: var(--background-2);
+        border-radius: var(--radius-small);
+      }
+      .store-account_order-item-note {
+        display: block;
+        color: var(--text-2);
+        font-size: var(--text-small);
+      }
+      .store-account_order-totals {
+        display: grid;
+        gap: var(--space-2);
+        margin-block: var(--space-4);
+      }
+      .store-account_order-totals > div {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-3);
+      }
+      .store-account_order-totals dd {
+        margin: 0;
+      }
+      .store-account_pay-order {
+        display: block;
+        padding: 0.9rem var(--space-4);
+        background: var(--text);
+        color: var(--background);
+        text-align: center;
+      }
+      .store-account_order-dialog footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin: 0;
+        width: 100%;
+        flex: none;
+      }
+      .store-account_order-dialog footer button {
+        cursor: pointer;
+      }
+      .store-account_order-dialog footer button:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+      @media (max-width: 48rem) {
+        .store-account_order-meta {
+          grid-template-columns: 1fr;
+        }
+        .store-account_order-dialog footer {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    }
+  }
+</style>

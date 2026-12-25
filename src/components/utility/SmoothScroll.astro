@@ -1,0 +1,43 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+const { render = true } = Astro.props;
+---
+
+{render && <span class="smooth-scroll_wrap" data-smooth-scroll hidden />}
+<script>
+  import Lenis from "lenis";
+  import "lenis/dist/lenis.css";
+
+  const initSmoothScroll = () => {
+    if (!document.querySelector("[data-smooth-scroll]")) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const previous = (window as any).__siteLenis;
+    previous?.destroy?.();
+
+    const lenis = new Lenis({
+      autoRaf: true,
+      smoothWheel: true,
+      syncTouch: false,
+      lerp: 0.09,
+      wheelMultiplier: 1,
+      anchors: true,
+      prevent: (node) =>
+        node instanceof HTMLElement &&
+        Boolean(
+          node.closest(
+            "[data-lenis-prevent], .store-catalog_filter-group .accordion_body",
+          ),
+        ),
+    });
+
+    (window as any).__siteLenis = lenis;
+  };
+
+  initSmoothScroll();
+
+  document.addEventListener("astro:page-load", initSmoothScroll);
+</script>

@@ -1,0 +1,356 @@
+[
+    {
+        "id": 87,
+        "name": "Cuaderno de bocetos Horizonte",
+        "sku": "PP-DEMO-20260929-01",
+        "type": "simple",
+        "attributes": {
+            "Formato": [
+                "A5"
+            ],
+            "Papel": [
+                "120 g/m²"
+            ]
+        },
+        "variations": [],
+        "image_id": 88,
+        "image_bytes": 68120,
+        "photo_source": "https://www.pexels.com/photo/6192327/",
+        "slug": ""
+    },
+    {
+        "id": 89,
+        "name": "Lápices de colores Jardín · 12 tonos",
+        "sku": "PP-DEMO-20260929-02",
+        "type": "simple",
+        "attributes": {
+            "Contenido": [
+                "12 lápices"
+            ],
+            "Trazo": [
+                "Seco"
+            ]
+        },
+        "variations": [],
+        "image_id": 90,
+        "image_bytes": 78684,
+        "photo_source": "https://www.pexels.com/photo/6193654/",
+        "slug": ""
+    },
+    {
+        "id": 91,
+        "name": "Acuarelas Viaje · estuche de 12 colores",
+        "sku": "PP-DEMO-20260929-03",
+        "type": "simple",
+        "attributes": {
+            "Técnica": [
+                "Acuarela"
+            ],
+            "Contenido": [
+                "12 colores"
+            ]
+        },
+        "variations": [],
+        "image_id": 92,
+        "image_bytes": 182649,
+        "photo_source": "https://www.pexels.com/photo/29279365/",
+        "slug": ""
+    },
+    {
+        "id": 93,
+        "name": "Óleos Taller · selección inicial",
+        "sku": "PP-DEMO-20260929-04",
+        "type": "simple",
+        "attributes": {
+            "Técnica": [
+                "Óleo"
+            ],
+            "Contenido": [
+                "6 tubos"
+            ]
+        },
+        "variations": [],
+        "image_id": 94,
+        "image_bytes": 109446,
+        "photo_source": "https://www.pexels.com/photo/30851773/",
+        "slug": ""
+    },
+    {
+        "id": 95,
+        "name": "Pinceles Trazo · set de estudio",
+        "sku": "PP-DEMO-20260929-05",
+        "type": "simple",
+        "attributes": {
+            "Contenido": [
+                "5 pinceles"
+            ],
+            "Uso": [
+                "Pintura"
+            ]
+        },
+        "variations": [],
+        "image_id": 96,
+        "image_bytes": 55449,
+        "photo_source": "https://www.pexels.com/photo/5641958/",
+        "slug": ""
+    },
+    {
+        "id": 97,
+        "name": "Cuaderno Azul de ideas",
+        "sku": "PP-DEMO-20260929-06",
+        "type": "simple",
+        "attributes": {
+            "Formato": [
+                "A5"
+            ],
+            "Interior": [
+                "Liso"
+            ]
+        },
+        "variations": [],
+        "image_id": 98,
+        "image_bytes": 56549,
+        "photo_source": "https://www.pexels.com/photo/6192767/",
+        "slug": ""
+    },
+    {
+        "id": 99,
+        "name": "Goma blanca para dibujo",
+        "sku": "PP-DEMO-20260929-07",
+        "type": "simple",
+        "attributes": [],
+        "variations": [],
+        "image_id": 100,
+        "image_bytes": 17501,
+        "photo_source": "https://www.pexels.com/photo/6192335/",
+        "slug": ""
+    },
+    {
+        "id": 101,
+        "name": "Kit de escritorio creativo",
+        "sku": "PP-DEMO-20260929-08",
+        "type": "simple",
+        "attributes": [],
+        "variations": [],
+        "image_id": 102,
+        "image_bytes": 97595,
+        "photo_source": "https://www.pexels.com/photo/5088025/",
+        "slug": ""
+    },
+    {
+        "id": 103,
+        "name": "Cuaderno de práctica diaria",
+        "sku": "PP-DEMO-20260929-09",
+        "type": "simple",
+        "attributes": [],
+        "variations": [],
+        "image_id": 104,
+        "image_bytes": 30639,
+        "photo_source": "https://www.pexels.com/photo/8250918/",
+        "slug": ""
+    },
+    {
+        "id": 105,
+        "name": "Selección de materiales para collage",
+        "sku": "PP-DEMO-20260929-10",
+        "type": "simple",
+        "attributes": [],
+        "variations": [],
+        "image_id": 106,
+        "image_bytes": 24262,
+        "photo_source": "https://www.pexels.com/photo/5208682/",
+        "slug": ""
+    },
+    {
+        "id": 107,
+        "name": "Bitácora de color y bocetos",
+        "sku": "PP-DEMO-20260929-11",
+        "type": "simple",
+        "attributes": [],
+        "variations": [],
+        "image_id": 108,
+        "image_bytes": 88817,
+        "photo_source": "https://www.pexels.com/photo/30345419/",
+        "slug": ""
+    },
+    {
+        "id": 109,
+        "name": "Set de exploración artística",
+        "sku": "PP-DEMO-20260929-12",
+        "type": "simple",
+        "attributes": [],
+        "variations": [],
+        "image_id": 110,
+        "image_bytes": 169350,
+        "photo_source": "https://www.pexels.com/photo/29168401/",
+        "slug": ""
+    },
+    {
+        "id": 111,
+        "name": "Cuaderno Espiral para ilustración",
+        "sku": "PP-DEMO-20260929-13",
+        "type": "variable",
+        "attributes": {
+            "Formato": [
+                "A5",
+                "A4"
+            ]
+        },
+        "variations": [
+            112,
+            113
+        ],
+        "image_id": 88,
+        "image_bytes": 68120,
+        "photo_source": "https://www.pexels.com/photo/6192327/",
+        "slug": ""
+    },
+    {
+        "id": 114,
+        "name": "Lápices de colores Estudio",
+        "sku": "PP-DEMO-20260929-14",
+        "type": "variable",
+        "attributes": {
+            "Presentación": [
+                "12 colores",
+                "24 colores",
+                "36 colores"
+            ]
+        },
+        "variations": [
+            115,
+            116,
+            117
+        ],
+        "image_id": 90,
+        "image_bytes": 78684,
+        "photo_source": "https://www.pexels.com/photo/6193654/",
+        "slug": ""
+    },
+    {
+        "id": 118,
+        "name": "Acuarelas Paisaje",
+        "sku": "PP-DEMO-20260929-15",
+        "type": "variable",
+        "attributes": {
+            "Presentación": [
+                "12 colores",
+                "24 colores"
+            ]
+        },
+        "variations": [
+            119,
+            120
+        ],
+        "image_id": 92,
+        "image_bytes": 182649,
+        "photo_source": "https://www.pexels.com/photo/29279365/",
+        "slug": ""
+    },
+    {
+        "id": 121,
+        "name": "Óleo para estudio de color",
+        "sku": "PP-DEMO-20260929-16",
+        "type": "variable",
+        "attributes": {
+            "Color": [
+                "Azul ultramar",
+                "Amarillo ocre",
+                "Rojo carmín"
+            ]
+        },
+        "variations": [
+            122,
+            123,
+            124
+        ],
+        "image_id": 94,
+        "image_bytes": 109446,
+        "photo_source": "https://www.pexels.com/photo/30851773/",
+        "slug": ""
+    },
+    {
+        "id": 125,
+        "name": "Pincel redondo para acuarela",
+        "sku": "PP-DEMO-20260929-17",
+        "type": "variable",
+        "attributes": {
+            "Número": [
+                "4",
+                "8",
+                "12"
+            ]
+        },
+        "variations": [
+            126,
+            127,
+            128
+        ],
+        "image_id": 96,
+        "image_bytes": 55449,
+        "photo_source": "https://www.pexels.com/photo/5641958/",
+        "slug": ""
+    },
+    {
+        "id": 129,
+        "name": "Cuaderno de tapa de color",
+        "sku": "PP-DEMO-20260929-18",
+        "type": "variable",
+        "attributes": {
+            "Color": [
+                "Azul",
+                "Marfil"
+            ]
+        },
+        "variations": [
+            130,
+            131
+        ],
+        "image_id": 98,
+        "image_bytes": 56549,
+        "photo_source": "https://www.pexels.com/photo/6192767/",
+        "slug": ""
+    },
+    {
+        "id": 132,
+        "name": "Block para acuarela de estudio",
+        "sku": "PP-DEMO-20260929-19",
+        "type": "variable",
+        "attributes": {
+            "Formato": [
+                "A5",
+                "A4",
+                "A3"
+            ]
+        },
+        "variations": [
+            133,
+            134,
+            135
+        ],
+        "image_id": 108,
+        "image_bytes": 88817,
+        "photo_source": "https://www.pexels.com/photo/30345419/",
+        "slug": ""
+    },
+    {
+        "id": 136,
+        "name": "Set de pinceles para óleo",
+        "sku": "PP-DEMO-20260929-20",
+        "type": "variable",
+        "attributes": {
+            "Presentación": [
+                "3 pinceles",
+                "6 pinceles"
+            ]
+        },
+        "variations": [
+            138,
+            139
+        ],
+        "image_id": 137,
+        "image_bytes": 119162,
+        "photo_source": "https://www.pexels.com/photo/35521682/",
+        "slug": ""
+    }
+]

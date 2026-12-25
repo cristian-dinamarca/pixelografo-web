@@ -1,0 +1,60 @@
+<link rel="expect" href="#main" blocking="render" />
+
+<style is:inline>
+  @view-transition {
+    navigation: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+      navigation: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    main#main {
+      view-transition-name: page-content;
+    }
+
+    ::view-transition-group(root),
+    ::view-transition-group(page-content),
+    ::view-transition-new(root) {
+      animation: none;
+    }
+
+    ::view-transition-old(root) {
+      display: none;
+    }
+
+    ::view-transition-old(page-content),
+    ::view-transition-new(page-content) {
+      mix-blend-mode: normal;
+    }
+
+    ::view-transition-old(page-content) {
+      animation: page-content-out 360ms ease-in-out both;
+    }
+
+    ::view-transition-new(page-content) {
+      animation: page-content-in 360ms ease-in-out both;
+    }
+  }
+
+  @keyframes page-content-out {
+    0% {
+      opacity: 1;
+    }
+    50%, 100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes page-content-in {
+    0%, 50% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+export const prerender = false;
+import Layout from "@/layouts/StoreLayout.astro";
+
+import { getCategoryBySlug } from "@/lib/woocommerce/categories";
+import {
+  getProductCategories,
+  getProductPage,
+} from "@/lib/woocommerce/products";
+
+const { slug } = Astro.params;
+const [category, categories] = await Promise.all([
+  getCategoryBySlug(Astro, slug!),
+  getProductCategories(Astro).catch(() => []),
+]);
+if (!category) Astro.response.status = 404;
+const requestedPage = Number(Astro.url.searchParams.get("page") || 1);
+const page = Number.isSafeInteger(requestedPage) && requestedPage > 0
+  ? requestedPage
+  : 1;
+let products: any[] = [];
+let totalPages = 0;
+if (category) {
+  const params = new URLSearchParams({
+    category: String(category.id),
+    per_page: "12",
+    page: String(page),
+  });
+  try {
+    const result = await getProductPage(Astro, params);
+    products = result.products;
+    totalPages = result.totalPages;
+  } catch (error: any) {
+    if (page > 1 && error?.code === "rest_post_invalid_page_number") {
+      return Astro.redirect(`/categoria/${slug}`, 302);
+    }
+    Astro.response.status = 503;
+  }
+  if (totalPages > 0 && page > totalPages) {
+    const lastPage = new URL(Astro.url);
+    lastPage.searchParams.set("page", String(totalPages));
+    return Astro.redirect(lastPage.pathname + lastPage.search, 302);
+  }
+}
+
+import StoreCategory from "@/components/section/StoreCategory.astro";
+---
+
+<Layout title={category?.name || "Categoría"}>
+  <StoreCategory
+    category={category}
+    categories={categories}
+    products={products}
+    page={page}
+    totalPages={totalPages}
+  />
+</Layout>

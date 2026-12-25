@@ -1,0 +1,410 @@
+---
+export const prerender = false;
+import Layout from "@/layouts/StoreLayout.astro";
+import {
+  getProductBySlug,
+  getVariations,
+  getRelatedProducts,
+} from "@/lib/woocommerce/products";
+
+import { me } from "@/lib/auth/session";
+
+import { getStoreSettings } from "@/lib/store-settings";
+
+const { slug } = Astro.params;
+const product = await getProductBySlug(Astro, slug!);
+if (!product) Astro.response.status = 404;
+
+const productAttributes = Array.isArray(product?.attributes)
+  ? product.attributes
+  : [];
+
+const attributeValues = (attribute: any): string[] => {
+  if (Array.isArray(attribute?.terms) && attribute.terms.length) {
+    return attribute.terms
+      .map((term: any) => String(term?.name || term?.slug || "").trim())
+      .filter(Boolean);
+  }
+
+  return Array.isArray(attribute?.options)
+    ? attribute.options.map((option: unknown) => String(option))
+    : [];
+};
+
+const variationAttributes = productAttributes.filter(
+  (attribute: any) => attribute.has_variations,
+);
+
+const normalizeAttributeName = (value: unknown) =>
+  String(value || "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+const attributeKind = (attribute: any) => {
+  const name = normalizeAttributeName(
+    `${attribute?.name || ""} ${attribute?.taxonomy || ""} ${attribute?.slug || ""}`,
+  );
+
+  if (name.includes("color") || name.includes("colour")) return "color";
+
+  if (name.includes("tamano") || name.includes("size")) return "size";
+
+  return "generic";
+};
+
+const purchaseInfoAttributes = productAttributes.filter(
+  (attribute: any) =>
+    !attribute?.has_variations &&
+    ["color", "size"].includes(attributeKind(attribute)),
+);
+
+const variations =
+  product?.type === "variable" ? await getVariations(Astro, product.id) : [];
+const categories = Array.isArray(product?.categories) ? product.categories : [];
+
+const shortDescription = String(product?.short_description || "").trim();
+const sku = String(product?.sku || "").trim();
+const attributeRows = productAttributes.map((attribute: any) => ({
+  name: String(attribute?.name || "Atributo"),
+  values: attributeValues(attribute),
+}));
+
+const variationAttributeLabels = Object.fromEntries(
+  variationAttributes.map((attribute: any) => [
+    attribute.taxonomy || attribute.slug || attribute.name,
+    String(attribute.name || "Opción"),
+  ]),
+);
+
+const staticAttributeSummary = productAttributes
+  .filter((attribute: any) => !attribute?.has_variations)
+  .map((attribute: any) => {
+    const values = attributeValues(attribute).join(", ");
+    return values ? `${attribute.name}: ${values}` : "";
+  })
+  .filter(Boolean)
+  .join(" · ");
+
+const colorAttributeKeys = variationAttributes
+  .filter((attribute: any) => attributeKind(attribute) === "color")
+  .map(
+    (attribute: any) => attribute.taxonomy || attribute.slug || attribute.name,
+  );
+
+const variationAttributeMeta = variationAttributes.map((attribute: any) => {
+  const taxonomy = String(attribute?.taxonomy || "").trim();
+  const slug = String(attribute?.slug || "").trim();
+  const name = String(attribute?.name || "").trim();
+  const key = taxonomy || slug || name;
+
+  const aliases = [
+    key,
+    taxonomy,
+    slug,
+    name,
+    taxonomy ? `attribute_${taxonomy}` : "",
+    slug ? `attribute_${slug}` : "",
+  ].filter(Boolean);
+
+  const terms = Array.isArray(attribute?.terms)
+    ? attribute.terms.map((term: any) => ({
+        name: String(term?.name || ""),
+        slug: String(term?.slug || ""),
+      }))
+    : attributeValues(attribute).map((value: string) => ({
+        name: value,
+        slug: value,
+      }));
+
+  return {
+    key,
+    label: name || key || "Opción",
+    aliases,
+    terms,
+  };
+});
+
+const colorMap: Record<string, string> = {
+  negro: "#111111",
+  black: "#111111",
+  blanco: "#ffffff",
+  white: "#ffffff",
+  rojo: "#d92d20",
+  red: "#d92d20",
+  azul: "#2563eb",
+  blue: "#2563eb",
+  verde: "#16a34a",
+  green: "#16a34a",
+  amarillo: "#facc15",
+  yellow: "#facc15",
+  gris: "#9ca3af",
+  gray: "#9ca3af",
+  grey: "#9ca3af",
+  plateado: "#c0c0c0",
+  silver: "#c0c0c0",
+  dorado: "#d4af37",
+  gold: "#d4af37",
+  rosado: "#ec4899",
+  rosa: "#ec4899",
+  pink: "#ec4899",
+  morado: "#7c3aed",
+  violeta: "#7c3aed",
+  purple: "#7c3aed",
+  naranja: "#f97316",
+  orange: "#f97316",
+  cafe: "#8b5e3c",
+  marron: "#8b5e3c",
+  brown: "#8b5e3c",
+  beige: "#d6c6a5",
+  marfil: "#fffff0",
+  "azul ultramar": "#243b9f",
+  "amarillo ocre": "#c99724",
+  "rojo carmin": "#960f35",
+};
+
+const colorValue = (option: string) => {
+  const normalized = normalizeAttributeName(option);
+
+  if (/^#[0-9a-f]{3,8}$/i.test(option.trim())) {
+    return option.trim();
+  }
+
+  return colorMap[normalized] || "";
+};
+const lowStock = product?.low_stock_remaining;
+const stockText =
+  product?.is_in_stock === false
+    ? "Sin existencias"
+    : lowStock !== null && lowStock !== undefined
+      ? `Pocas unidades${Number(lowStock) >= 0 ? ` · quedan ${lowStock}` : ""}`
+      : "Hay existencias";
+const stockClass =
+  product?.is_in_stock === false
+    ? "out"
+    : lowStock !== null && lowStock !== undefined
+      ? "low"
+      : "in";
+const minQty = Number(product?.add_to_cart?.minimum || 1);
+const maxQty = Number(product?.add_to_cart?.maximum || 999999);
+const currentPrice = product?.prices?.price;
+const regularPrice = product?.prices?.regular_price;
+const isOnSale = Number(regularPrice) > Number(currentPrice);
+const [user, storeSettings, relatedProducts] = product
+  ? await Promise.all([
+      me(Astro),
+      getStoreSettings(),
+      getRelatedProducts(Astro, product, 12),
+    ])
+  : [null, await getStoreSettings(), []];
+
+const shippingText = String(storeSettings?.shipping_text || "").trim();
+const recommendedProducts = (
+  storeSettings.recommendations_enabled ? relatedProducts : []
+)
+  .filter((recommended: any) => recommended?.is_in_stock !== false)
+  .slice(0, 3);
+
+// Configuración simple de la página:
+// cambia este número para definir cuántas reseñas se muestran como máximo.
+const MAX_REVIEWS_TO_SHOW = 6;
+
+let reviewData: any = {
+  reviews: [],
+  count: Number(product?.review_count || 0),
+  average_rating: Number(product?.average_rating || 0),
+};
+if (product) {
+  try {
+    const base = (import.meta.env.PUBLIC_WOOCOMMERCE_URL || "").replace(
+      /\/$/,
+      "",
+    );
+    const response = await fetch(
+      `${base}/wp-json/astro/v1/reviews/product/${product.id}`,
+      {
+        headers: { Accept: "application/json" },
+        cache: "no-store",
+      },
+    );
+    if (response.ok) reviewData = await response.json();
+  } catch {}
+}
+
+const returnedReviews = Array.isArray(reviewData?.reviews)
+  ? reviewData.reviews
+  : [];
+const returnedRatings = returnedReviews
+  .map((review: any) => Number(review?.rating || 0))
+  .filter((rating: number) => rating >= 1 && rating <= 5);
+
+const returnedAverageRating = returnedRatings.length
+  ? returnedRatings.reduce((sum: number, rating: number) => sum + rating, 0) /
+    returnedRatings.length
+  : 0;
+
+const reviewCount = Math.max(
+  Number(reviewData?.count || 0),
+  Number(product?.review_count || 0),
+  returnedReviews.length,
+);
+
+const endpointAverageRating = Number(reviewData?.average_rating || 0);
+const productAverageRating = Number(product?.average_rating || 0);
+
+const averageRating =
+  endpointAverageRating > 0
+    ? endpointAverageRating
+    : productAverageRating > 0
+      ? productAverageRating
+      : returnedAverageRating;
+
+const ratingPercent = Math.max(0, Math.min(100, (averageRating / 5) * 100));
+
+const stripHtml = (value: unknown) =>
+  String(value || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#039;/gi, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const schemaPrice = product
+  ? Number(product?.prices?.price || 0) /
+    10 ** Number(product?.prices?.currency_minor_unit || 0)
+  : 0;
+
+const productUrl = product
+  ? new URL(`/producto/${product.slug}`, Astro.url.origin).href
+  : Astro.url.href;
+
+const schemaReviews = Array.isArray(reviewData?.reviews)
+  ? reviewData.reviews
+      .filter((review: any) => Number(review?.rating || 0) > 0)
+      .slice(0, MAX_REVIEWS_TO_SHOW)
+      .map((review: any) => ({
+        "@type": "Review",
+        reviewRating: {
+          "@type": "Rating",
+          ratingValue: Number(review.rating || 0),
+          bestRating: 5,
+          worstRating: 1,
+        },
+        author: {
+          "@type": "Person",
+          name: String(review.author || "Cliente"),
+        },
+        ...(review.date ? { datePublished: String(review.date) } : {}),
+        ...(stripHtml(review.content)
+          ? { reviewBody: stripHtml(review.content) }
+          : {}),
+      }))
+  : [];
+
+const productSchema = product
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "@id": `${productUrl}#product`,
+      name: product.name,
+      url: productUrl,
+      ...(sku ? { sku } : {}),
+      ...(product.images?.length
+        ? {
+            image: product.images
+              .map((image: any) => image.src)
+              .filter(Boolean),
+          }
+        : {}),
+      description: stripHtml(
+        shortDescription || product.description || product.name,
+      ),
+      ...(categories.length
+        ? {
+            category: categories
+              .map((category: any) => category.name)
+              .join(" > "),
+          }
+        : {}),
+      ...(attributeRows.length
+        ? {
+            additionalProperty: attributeRows.map((attribute: any) => ({
+              "@type": "PropertyValue",
+              name: attribute.name,
+              value: attribute.values.join(", "),
+            })),
+          }
+        : {}),
+      offers: {
+        "@type": "Offer",
+        url: productUrl,
+        priceCurrency: product?.prices?.currency_code || "CLP",
+        price: schemaPrice.toFixed(
+          Math.max(0, Number(product?.prices?.currency_minor_unit || 0)),
+        ),
+        availability:
+          product.is_in_stock === false
+            ? "https://schema.org/OutOfStock"
+            : "https://schema.org/InStock",
+        itemCondition: "https://schema.org/NewCondition",
+      },
+      ...(reviewCount > 0 && averageRating > 0
+        ? {
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: Number(averageRating.toFixed(2)),
+              reviewCount,
+              bestRating: 5,
+              worstRating: 1,
+            },
+          }
+        : {}),
+      ...(schemaReviews.length ? { review: schemaReviews } : {}),
+    }
+  : null;
+
+const productSchemaJson = productSchema
+  ? JSON.stringify(productSchema).replace(/</g, "\\u003c")
+  : "";
+
+import StoreProduct from "@/components/section/StoreProduct.astro";
+---
+
+<Layout title={product?.name || "Producto no encontrado"}>
+  <StoreProduct
+    variations={variations}
+    variationAttributeLabels={variationAttributeLabels}
+    colorAttributeKeys={colorAttributeKeys}
+    variationAttributeMeta={variationAttributeMeta}
+    product={product}
+    attributeValues={attributeValues}
+    variationAttributes={variationAttributes}
+    attributeKind={attributeKind}
+    purchaseInfoAttributes={purchaseInfoAttributes}
+    categories={categories}
+    shortDescription={shortDescription}
+    attributeRows={attributeRows}
+    staticAttributeSummary={staticAttributeSummary}
+    colorValue={colorValue}
+    stockText={stockText}
+    stockClass={stockClass}
+    minQty={minQty}
+    maxQty={maxQty}
+    currentPrice={currentPrice}
+    regularPrice={regularPrice}
+    isOnSale={isOnSale}
+    user={user}
+    relatedProducts={relatedProducts}
+    shippingText={shippingText}
+    recommendedProducts={recommendedProducts}
+    MAX_REVIEWS_TO_SHOW={MAX_REVIEWS_TO_SHOW}
+    reviewData={reviewData}
+    reviewCount={reviewCount}
+    averageRating={averageRating}
+    ratingPercent={ratingPercent}
+    productSchemaJson={productSchemaJson}
+  />
+</Layout>

@@ -1,0 +1,81 @@
+---
+import Section from "@/components/wrapper/Section.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  status: any;
+  messages: any;
+}
+const { render = true, status, messages } = Astro.props;
+
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+
+import Button from "@/components/Button.astro";
+---
+
+{
+  render && (
+    <Section class="store-payment-error_wrap" paddingTop="small">
+      <section class="payment-result">
+        <div
+          class="payment-result-icon payment-result-icon--error"
+          aria-hidden="true"
+        >
+          !
+        </div>
+        <p class="payment-result-eyebrow">Revisa tu pago</p>
+        <Heading tag="h1" variant="h2">
+          Pago no completado
+        </Heading>
+        <Paragraph>
+          {messages[status || ""] || "La transacción no pudo completarse."}
+        </Paragraph>
+        <Paragraph>
+          Tu carrito sigue guardado para que puedas intentarlo nuevamente.
+        </Paragraph>
+        <div class="payment-result-details">
+          <>
+            <h2>Inténtalo nuevamente</h2>
+            <p>
+              Puedes volver al pago y elegir otro medio disponible.
+              Conservaremos los datos para que puedas continuar.
+            </p>
+            <a href="/carrito">Revisar mi carrito</a>
+          </>
+        </div>
+        <div class="payment-result-actions">
+          <a href="/ayuda#pago">Ayuda con el pago</a>
+          <Button
+            element="link"
+            emphasis="dark"
+            id="retry-checkout-link"
+            href="/checkout?payment_retry=1"
+          >
+            Intentar pagar de nuevo
+          </Button>
+        </div>
+      </section>
+    </Section>
+  )
+}
+<script>
+  const retryLink = document.querySelector<HTMLElement>("#retry-checkout-link");
+
+  if (retryLink instanceof HTMLAnchorElement) {
+    try {
+      const raw = sessionStorage.getItem("astro_checkout_pending_order_v1");
+      const data = raw ? JSON.parse(raw) : null;
+      const orderId = Number(data?.order_id || 0);
+      const orderKey = String(data?.order_key || "").trim();
+
+      if (orderId && orderKey) {
+        retryLink.href =
+          `/checkout?pay_order=${encodeURIComponent(orderId)}` +
+          `&order_key=${encodeURIComponent(orderKey)}`;
+      } else if (orderId) {
+        retryLink.href = `/checkout?pay_order=${encodeURIComponent(orderId)}`;
+      }
+    } catch {}
+  }
+</script>

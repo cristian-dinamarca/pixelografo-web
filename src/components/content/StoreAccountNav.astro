@@ -1,0 +1,124 @@
+---
+import Button from "@/components/Button.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Current account page. */
+  active?: "summary" | "orders" | "personal" | "address";
+}
+const { render = true, active = "summary" } = Astro.props;
+---
+
+{
+  render && (
+    <div class="store-account-nav_wrap margin-top-6">
+      <aside class="store-account-nav_sidebar radius-small">
+        <nav aria-label="Páginas de mi cuenta">
+          <ul data-scroll-reveal-group class="store-account-nav_navigation">
+            <li>
+              <Button
+                element="link"
+                variant="link"
+                href="/mi-cuenta"
+                aria-current={active === "summary" ? "page" : undefined}
+              >
+                Resumen
+              </Button>
+            </li>
+            <li>
+              <Button
+                element="link"
+                variant="link"
+                href="/mi-cuenta/pedidos"
+                aria-current={active === "orders" ? "page" : undefined}
+              >
+                Mis pedidos
+              </Button>
+            </li>
+            <li>
+              <Button
+                element="link"
+                variant="link"
+                href="/mi-cuenta/datos-personales"
+                aria-current={active === "personal" ? "page" : undefined}
+              >
+                Datos personales
+              </Button>
+            </li>
+            <li>
+              <Button
+                element="link"
+                variant="link"
+                href="/mi-cuenta/direccion"
+                aria-current={active === "address" ? "page" : undefined}
+              >
+                Dirección
+              </Button>
+            </li>
+          </ul>
+        </nav>
+        <Button
+          emphasis="dark"
+          class="store-account-nav_logout width-full margin-top-4"
+          data-store-logout
+          data-scroll-reveal
+        >
+          Cerrar sesión
+        </Button>
+      </aside>
+      <div class="store-account-nav_content">
+        <slot />
+      </div>
+    </div>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .store-account-nav_wrap {
+      display: grid;
+      grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-6);
+      width: 100%;
+      .store-account-nav_content {
+        min-width: 0;
+      }
+      .store-account-nav_sidebar {
+        border: var(--border-width) solid var(--border);
+        padding: var(--space-5);
+        background: var(--background);
+      }
+      .store-account-nav_sidebar .heading {
+        margin-top: 0;
+      }
+      .store-account-nav_navigation {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .store-account-nav_navigation li + li {
+        border-top: var(--border-width) solid var(--border);
+      }
+      .store-account-nav_navigation .button_wrap {
+        width: 100%;
+        justify-content: flex-start;
+        text-align: left;
+        border: 0;
+        padding-block: var(--space-3);
+      }
+      .store-account-nav_navigation [aria-current="page"] {
+        font-weight: var(--primary-bold);
+        color: var(--store-action-background);
+      }
+      @media (max-width: 48rem) {
+        .store-account-nav_sidebar {
+          padding: var(--space-5) var(--space-4) !important;
+        }
+      }
+      @media (width < 64rem) {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+export const prerender = false;
+import Layout from "@/layouts/StoreLayout.astro";
+import { clearCartNonce, clearCartToken } from "@/lib/woocommerce/client";
+
+const orderId = Astro.url.searchParams.get("order_id");
+
+// Solo al llegar al estado de éxito iniciamos una nueva sesión de carrito.
+// Así Layout y SideCart ya renderizan el contador en 0.
+clearCartToken(Astro.cookies);
+clearCartNonce(Astro.cookies);
+// SideCart hydrates from locals, not just the cookies/header count. Replace
+// the previous request snapshot so it cannot restore the purchased items.
+Astro.locals.cart = { items: [], items_count: 0, coupons: [], totals: {} };
+Astro.locals.cartAttempted = true;
+if (Astro.locals.store) Astro.locals.store.cartCount = 0;
+
+import StorePaymentSuccess from "@/components/section/StorePaymentSuccess.astro";
+---
+
+<Layout checkoutShell title="Pago exitoso">
+  <StorePaymentSuccess orderId={orderId} />
+</Layout>

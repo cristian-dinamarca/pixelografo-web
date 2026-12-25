@@ -1,0 +1,251 @@
+---
+import PrivacyNotice from "@/components/content/PrivacyNotice.astro";
+import StoreAccountNav from "@/components/content/StoreAccountNav.astro";
+import Section from "@/components/wrapper/Section.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  user: any;
+  billing: any;
+}
+const { render = true, user, billing } = Astro.props;
+
+import Heading from "@/components/typography/Heading.astro";
+import Form from "@/components/form/Form.astro";
+import Input from "@/components/form/Input.astro";
+import Button from "@/components/Button.astro";
+---
+
+{
+  render && (
+    <Section class="store-personal-details_wrap" paddingTop="7">
+      <section class="store-personal-details_account-page width-full">
+        <header>
+          <Heading tag="h1" variant="h2">
+            Datos personales
+          </Heading>
+        </header>
+
+        <StoreAccountNav active="personal">
+          <Form
+            submission="custom"
+            id="personal-form"
+            data-scroll-reveal-group
+            class="store-personal-details_panel radius-small"
+          >
+            <div data-scroll-reveal-group class="store-personal-details_fields">
+              <label>
+                Nombre
+                <Input
+                  externalLabel
+                  name="first_name"
+                  autocomplete="given-name"
+                  value={billing.first_name || user.first_name || ""}
+                  required
+                />
+              </label>
+
+              <label>
+                Apellido
+                <Input
+                  externalLabel
+                  name="last_name"
+                  autocomplete="family-name"
+                  value={billing.last_name || user.last_name || ""}
+                  required
+                />
+              </label>
+
+              <label>
+                Correo electrónico
+                <Input
+                  externalLabel
+                  name="email"
+                  variant="email"
+                  autocomplete="email"
+                  value={billing.email || user.email || ""}
+                  required
+                />
+              </label>
+
+              <label>
+                <span>
+                  Teléfono <small class="store-form_optional">(opcional)</small>
+                </span>
+                <Input
+                  externalLabel
+                  name="phone"
+                  variant="phone"
+                  autocomplete="tel"
+                  value={billing.phone || ""}
+                />
+              </label>
+            </div>
+
+            <PrivacyNotice purpose="actualizar los datos de tu cuenta" />
+            <div
+              data-scroll-reveal-group
+              class="store-personal-details_actions align-items-center"
+            >
+              <Button
+                id="save-personal"
+                class="padding-left-4 padding-right-4"
+                type="submit"
+                emphasis="dark"
+              >
+                Guardar cambios
+              </Button>
+              <p
+                class="text text-style-main"
+                id="personal-status"
+                role="status"
+                aria-live="polite"
+              />
+            </div>
+          </Form>
+        </StoreAccountNav>
+      </section>
+    </Section>
+  )
+}
+<script>
+  const form = document.querySelector<HTMLElement>("#personal-form");
+  const button = document.querySelector<HTMLElement>("#save-personal");
+  const status = document.querySelector<HTMLElement>("#personal-status");
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (
+      !(form instanceof HTMLFormElement) ||
+      !(button instanceof HTMLButtonElement) ||
+      !(status instanceof HTMLElement)
+    )
+      return;
+
+    button.disabled = true;
+    status.textContent = "Guardando…";
+    status.className = "";
+
+    try {
+      const values = Object.fromEntries(new FormData(form).entries());
+      const response = await fetch("/api/auth/customer-data", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          section: "personal",
+          personal: {
+            first_name: String(values.first_name || ""),
+            last_name: String(values.last_name || ""),
+            email: String(values.email || ""),
+            phone: String(values.phone || ""),
+          },
+        }),
+      });
+
+      const result = await response.json();
+      if (!response.ok || !result.ok)
+        throw new Error(result.error || "No fue posible guardar los datos.");
+
+      status.textContent = "Datos personales actualizados.";
+      status.className = "store-personal-details_success";
+    } catch (error) {
+      status.textContent =
+        error instanceof Error
+          ? error.message
+          : "No fue posible guardar los datos.";
+      status.className = "error";
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+<style is:global>
+  @layer components {
+    .store-personal-details_wrap {
+      #save-personal {
+        --store-action-background: var(--store-warm);
+        --store-action-text: var(--text);
+      }
+      p {
+        line-height: var(--text-main-line-height);
+      }
+      .heading {
+        margin-top: 0;
+      }
+      .form_fields {
+        row-gap: var(--space-4);
+      }
+      .store-personal-details_account-page {
+        min-width: 0;
+      }
+      .store-personal-details_back {
+        display: inline-block;
+        margin-bottom: var(--space-5);
+        color: inherit;
+      }
+      .store-personal-details_account-page header {
+        margin-bottom: var(--space-5);
+      }
+      .store-personal-details_account-page header p {
+        margin: 0;
+        color: var(--text-2);
+      }
+      .store-personal-details_panel {
+        border: 0.0625rem solid var(--border);
+        padding: var(--space-5);
+      }
+      .store-personal-details_fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4);
+      }
+      .store-personal-details_fields label {
+        display: grid;
+        gap: 0.4rem;
+        font-weight: var(--primary-bold);
+      }
+      .store-personal-details_optional {
+        font-weight: var(--primary-regular);
+        color: var(--text-2);
+        font-size: var(--text-small);
+      }
+      .store-personal-details_fields input {
+        width: 100%;
+        min-height: var(--control-height);
+      }
+      .store-personal-details_actions {
+        display: flex;
+        gap: var(--space-4);
+        flex-wrap: wrap;
+        margin-top: 0;
+      }
+      .store-personal-details_actions button {
+        min-height: var(--control-height);
+        cursor: pointer;
+      }
+      .store-personal-details_actions button:disabled {
+        opacity: 0.55;
+      }
+      .store-personal-details_actions p {
+        margin: 0;
+      }
+      .store-personal-details_success {
+        color: var(--store-success);
+      }
+      .error {
+        color: var(--store-danger);
+      }
+      @media (max-width: 48rem) {
+        .store-personal-details_fields {
+          grid-template-columns: 1fr;
+        }
+        .store-personal-details_panel {
+          padding: var(--space-5) var(--space-4) !important;
+        }
+      }
+    }
+  }
+</style>

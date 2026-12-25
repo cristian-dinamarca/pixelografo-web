@@ -1,0 +1,41 @@
+---
+import Layout from "@/layouts/StoreLayout.astro";
+import { getStoreSettings } from "@/lib/store-settings";
+const { shipping_text } = await getStoreSettings();
+---
+
+<Layout title="Ayuda con tu compra">
+  <section class="store-utility-page">
+    <h1>Ayuda con tu compra</h1>
+    <div class="store-help-topics">
+      <details open id="despacho">
+        <summary>¿Cómo se calcula el despacho?</summary>
+        <p>{shipping_text}</p>
+      </details>
+      <details>
+        <summary>¿Dónde veo mis pedidos?</summary>
+        <p>
+          Ingresa con el correo con el que compraste para consultar el estado y
+          el detalle de tus pedidos.
+        </p>
+        <a href="/mi-cuenta/pedidos">Ver mis pedidos</a>
+      </details>
+      <details id="cuenta" open>
+        <summary>¿Necesito una cuenta para comprar?</summary>
+        <p>
+          Puedes comprar sin crear una cuenta. Te pediremos un correo para
+          enviarte la información del pedido.
+        </p>
+        <a href="/carrito">Ir al carrito</a>
+      </details>
+      <details id="pago" open>
+        <summary>¿Qué hago si mi pago no se completó?</summary>
+        <p>
+          Revisa el estado del pedido antes de intentar pagar de nuevo. Si el
+          pedido aparece pendiente, puedes abrirlo para continuar con el pago.
+        </p>
+        <a href="/mi-cuenta/pedidos">Consultar mis pedidos</a>
+      </details>
+    </div>
+  </section>
+</Layout>

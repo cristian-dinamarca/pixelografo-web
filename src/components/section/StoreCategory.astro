@@ -1,0 +1,215 @@
+---
+import ProductGrid from "@/components/content/ProductGrid.astro";
+import Choice from "@/components/form/Choice.astro";
+
+import Section from "@/components/wrapper/Section.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  category: any;
+  categories?: { id: number; name: string; slug: string; count: number }[];
+  products: any;
+  page?: number;
+  totalPages?: number;
+}
+const {
+  render = true,
+  category,
+  categories = [],
+  products,
+  page = 1,
+  totalPages = 0,
+} = Astro.props;
+
+import Heading from "@/components/typography/Heading.astro";
+import Button from "@/components/Button.astro";
+const pages = Array.from(new Set([1, page - 1, page, page + 1, totalPages]))
+  .filter((value) => value > 0 && value <= totalPages)
+  .sort((a, b) => a - b);
+const pageHref = (value: number) => {
+  const params = new URLSearchParams({ page: String(value) });
+  return `/categoria/${category.slug}?${params}`;
+};
+---
+
+{
+  render && (
+    <Section class="store-category_wrap padding-top-7" paddingTop="none">
+      <div class="store-category_layout">
+        <aside class="store-category_filters" aria-label="Filtrar por categoría">
+          <fieldset>
+            <legend class="text-style-h6">Categorías</legend>
+            <form data-category-radio-form>
+              <Choice
+                type="radio"
+                name="category"
+                value=""
+                checked={false}
+                class="store-category_category-choice"
+              >
+                Ver todo
+              </Choice>
+              {categories.map((item) => (
+                <Choice
+                  type="radio"
+                  name="category"
+                  value={item.slug}
+                  checked={item.slug === category?.slug}
+                  class="store-category_category-choice"
+                >
+                  {`${item.name} (${item.count})`}
+                </Choice>
+              ))}
+            </form>
+          </fieldset>
+        </aside>
+        <div class="store-category_content">
+          <Heading tag="h1" class="margin-bottom-6" variant="h2">
+            {category?.name || "Categoría no encontrada"}
+          </Heading>
+          <ProductGrid products={products} />
+          {totalPages > 1 && (
+            <nav
+              class="store-category_pagination justify-content-center align-items-center margin-top-5"
+              aria-label="Páginas de la categoría"
+            >
+              <ul>
+                {page > 1 && (
+                  <li>
+                    <Button
+                      element="link"
+                      emphasis="secondary"
+                      href={pageHref(page - 1)}
+                      rel="prev"
+                      aria-label="Página anterior"
+                    >
+                      ←
+                    </Button>
+                  </li>
+                )}
+                {pages.map((value, index) => (
+                  <li>
+                    {index > 0 && value - pages[index - 1] > 1 && (
+                      <span aria-hidden="true">…</span>
+                    )}
+                    <Button
+                      element="link"
+                      emphasis={value === page ? "dark" : "secondary"}
+                      href={pageHref(value)}
+                      aria-current={value === page ? "page" : undefined}
+                      aria-label={`Página ${value}`}
+                    >
+                      {value}
+                    </Button>
+                  </li>
+                ))}
+                {page < totalPages && (
+                  <li>
+                    <Button
+                      element="link"
+                      emphasis="secondary"
+                      href={pageHref(page + 1)}
+                      rel="next"
+                      aria-label="Página siguiente"
+                    >
+                      →
+                    </Button>
+                  </li>
+                )}
+              </ul>
+            </nav>
+          )}
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+<script>
+  document.addEventListener("change", (event) => {
+    const input = event.target;
+    if (
+      !(input instanceof HTMLInputElement) ||
+      input.name !== "category" ||
+      !input.closest("[data-category-radio-form]")
+    ) {
+      return;
+    }
+
+    location.assign(
+      input.value ? `/categoria/${encodeURIComponent(input.value)}` : "/tienda",
+    );
+  });
+</script>
+
+<style is:global>
+  @layer components {
+    .store-category_layout {
+      display: grid;
+      grid-template-columns: 17rem minmax(0, 1fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
+    .store-category_filters {
+      border: var(--border-width) solid var(--border);
+      border-radius: var(--radius-small);
+      padding: var(--space-3) var(--space-5);
+    }
+    .store-category_filters fieldset {
+      display: grid;
+      gap: var(--space-3);
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    .store-category_filters legend {
+      margin-bottom: var(--space-4);
+    }
+    .store-category_filters form {
+      display: grid;
+      gap: var(--space-2);
+    }
+    .store-category_category-choice {
+      min-width: 0;
+      font-size: var(--text-small);
+      font-family: var(--primary-family);
+      font-weight: var(--primary-regular);
+      line-height: 1.4;
+    }
+    .store-category_category-choice .form-choice_text {
+      font-family: var(--primary-family);
+      font-weight: var(--primary-regular);
+    }
+    @media (max-width: 64rem) {
+      .store-category_layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .store-category_pagination {
+      display: block;
+    }
+    .store-category_pagination ul {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .store-category_pagination .button_wrap {
+      box-sizing: border-box;
+      flex: 0 0 2.5rem;
+      width: 2.5rem !important;
+      min-width: 2.5rem !important;
+      height: 2.5rem !important;
+      min-height: 2.5rem !important;
+      aspect-ratio: 1;
+      padding: 0 !important;
+      border-radius: 50% !important;
+      font-size: 0.875rem;
+    }
+  }
+</style>

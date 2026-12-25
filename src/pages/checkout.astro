@@ -1,0 +1,246 @@
+---
+export const prerender = false;
+import Layout from "@/layouts/StoreLayout.astro";
+
+import {
+  getCheckout,
+  recoverCheckoutSession,
+} from "@/lib/woocommerce/checkout";
+import { getCart } from "@/lib/woocommerce/cart";
+import {
+  me,
+  order as getAccountOrder,
+  guestOrder as getGuestOrder,
+} from "@/lib/auth/session";
+import { formatMoney } from "@/lib/money";
+import { getStoreSettings } from "@/lib/store-settings";
+
+let checkout: any = null;
+let cart: any = null;
+let checkoutError: any = null;
+let user: any = null;
+let existingOrder: any = null;
+let storeSettings: any = { fiscal_document_mode: "boleta_factura" };
+
+const recoverPayment = Astro.url.searchParams.get("payment_retry") === "1";
+const existingOrderId = Math.max(
+  0,
+  Number(Astro.url.searchParams.get("pay_order") || 0),
+);
+const guestOrderKey = String(
+  Astro.url.searchParams.get("order_key") || "",
+).trim();
+const isExistingOrderPayment = existingOrderId > 0;
+const isGuestOrderPayment = isExistingOrderPayment && Boolean(guestOrderKey);
+
+try {
+  if (isExistingOrderPayment) {
+    user = await me(Astro);
+
+    // Un order_key puede existir también cuando el pedido fue creado mientras
+    // el cliente ya estaba autenticado. La sesión autenticada siempre tiene
+    // prioridad; el acceso guest por order_key se usa únicamente si NO hay
+    // usuario conectado.
+    const useGuestOrderAccess = !user && isGuestOrderPayment;
+
+    if (!user && !useGuestOrderAccess) {
+      return Astro.redirect(
+        `/login?redirect=${encodeURIComponent(Astro.url.pathname + Astro.url.search)}`,
+      );
+    }
+
+    [existingOrder, storeSettings] = await Promise.all([
+      useGuestOrderAccess
+        ? getGuestOrder(existingOrderId, guestOrderKey)
+        : getAccountOrder(Astro, existingOrderId),
+      getStoreSettings(),
+    ]);
+
+    if (!existingOrder?.can_pay) {
+      const status = String(existingOrder?.status || "");
+
+      // Si el pago terminó mientras el usuario estaba fuera del sitio,
+      // no mostramos un error técnico de checkout.
+      if (status === "processing" || status === "completed") {
+        return Astro.redirect("/mi-cuenta");
+      }
+
+      checkoutError = new Error("Este pedido ya no está disponible para pago.");
+    }
+  } else if (recoverPayment) {
+    // Después de volver desde un pago cancelado/rechazado conservamos el
+    // Cart-Token y renovamos únicamente el estado técnico (Nonce).
+    const recovered = await recoverCheckoutSession(Astro);
+    checkout = recovered.checkout;
+    cart = recovered.cart;
+
+    [user, storeSettings] = await Promise.all([me(Astro), getStoreSettings()]);
+  } else {
+    // Initialize/read the cart before checkout so both use the same credentials.
+    cart = await getCart(Astro);
+    checkout = await getCheckout(Astro);
+    [user, storeSettings] = await Promise.all([me(Astro), getStoreSettings()]);
+  }
+} catch (error) {
+  console.error("Checkout load error:", error);
+  checkoutError = error;
+}
+
+// Para un pedido existente usamos el medio de pago que ya pertenece a esa
+// orden. Para una compra nueva, los gateways vienen del Cart response.
+const payments = isExistingOrderPayment
+  ? existingOrder?.payment_method_id
+    ? [existingOrder.payment_method_id]
+    : []
+  : (Array.isArray(cart?.payment_methods) && cart.payment_methods.length
+      ? cart.payment_methods
+      : null) ||
+    (Array.isArray(checkout?.__experimentalCart?.payment_methods)
+      ? checkout.__experimentalCart.payment_methods
+      : null) ||
+    (Array.isArray(checkout?.payment_methods) ? checkout.payment_methods : []);
+
+const billing = isExistingOrderPayment
+  ? existingOrder?.billing || {}
+  : user?.billing || checkout?.billing_address || {};
+
+const delivery = isExistingOrderPayment
+  ? existingOrder?.shipping || existingOrder?.billing || {}
+  : billing;
+
+const fiscalFromOrder = existingOrder?.fiscal_document || null;
+
+const paymentLabel = (method: string) => {
+  if (
+    isExistingOrderPayment &&
+    method === existingOrder?.payment_method_id &&
+    existingOrder?.payment_method
+  ) {
+    return existingOrder.payment_method;
+  }
+
+  const id = method.toLowerCase();
+  if (id === "transbank_webpay_plus_rest") return "Webpay Plus";
+  if (id.includes("mercado") || id.includes("mp-")) return "Mercado Pago";
+  return method.replace(/[_-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+};
+
+const orderMoney = (value: string | number = "0") => {
+  const number = Number(value || 0);
+  const currency = existingOrder?.currency || "CLP";
+
+  return `${currency === "CLP" ? "$" : `${currency} `}${new Intl.NumberFormat(
+    "es-CL",
+    {
+      minimumFractionDigits: currency === "CLP" ? 0 : 2,
+      maximumFractionDigits: currency === "CLP" ? 0 : 2,
+    },
+  ).format(number)}`;
+};
+
+const money = (value: string | number = "0") =>
+  isExistingOrderPayment
+    ? orderMoney(value)
+    : formatMoney(value, cart?.totals || {});
+
+const cartItems = isExistingOrderPayment
+  ? Array.isArray(existingOrder?.items)
+    ? existingOrder.items
+    : []
+  : Array.isArray(cart?.items)
+    ? cart.items
+    : [];
+
+const hasShipping = isExistingOrderPayment
+  ? Number(existingOrder?.shipping_total || 0) > 0
+  : Number(cart?.totals?.total_shipping || 0) > 0;
+
+const hasTax = isExistingOrderPayment
+  ? Number(existingOrder?.tax_total || 0) > 0
+  : Number(cart?.totals?.total_tax || 0) > 0;
+
+const discountTotal = isExistingOrderPayment
+  ? Number(existingOrder?.discount_total || 0)
+  : Number(cart?.totals?.total_discount || 0);
+
+const hasDiscount = discountTotal > 0;
+
+const fiscalDocumentMode =
+  storeSettings?.fiscal_document_mode === "boleta" ||
+  storeSettings?.fiscal_document_mode === "factura" ||
+  storeSettings?.fiscal_document_mode === "boleta_factura"
+    ? storeSettings.fiscal_document_mode
+    : "boleta_factura";
+
+const existingFiscalType =
+  fiscalFromOrder?.type === "factura"
+    ? "factura"
+    : fiscalFromOrder?.type === "boleta"
+      ? "boleta"
+      : null;
+
+const selectedFiscalType =
+  existingFiscalType ||
+  (fiscalDocumentMode === "factura" ? "factura" : "boleta");
+
+// En un pedido ya creado no cambiamos el tipo de documento accidentalmente:
+// se confirma el que pertenece a la orden. Sus datos sí pueden corregirse.
+const canChooseFiscalDocument =
+  !isExistingOrderPayment && fiscalDocumentMode === "boleta_factura";
+
+const checkoutFiscalMode = isExistingOrderPayment
+  ? selectedFiscalType
+  : fiscalDocumentMode;
+
+const sameAddress = (a: any = {}, b: any = {}) =>
+  ["address_1", "address_2", "city", "state", "country"].every(
+    (key) => String(a?.[key] || "") === String(b?.[key] || ""),
+  );
+
+const invoiceUsesDeliveryByDefault = isExistingOrderPayment
+  ? typeof fiscalFromOrder?.use_shipping_as_billing === "boolean"
+    ? fiscalFromOrder.use_shipping_as_billing
+    : typeof fiscalFromOrder?.use_shipping_address === "boolean"
+      ? fiscalFromOrder.use_shipping_address
+      : sameAddress(existingOrder?.billing || {}, existingOrder?.shipping || {})
+  : true;
+
+const invoiceAddressValues =
+  isExistingOrderPayment && !invoiceUsesDeliveryByDefault
+    ? existingOrder?.billing || {}
+    : {};
+
+const showFiscalPanel =
+  canChooseFiscalDocument || selectedFiscalType === "factura";
+
+import StoreCheckout from "@/components/section/StoreCheckout.astro";
+---
+
+<Layout checkoutShell title="Checkout">
+  <StoreCheckout
+    cart={cart}
+    checkoutError={checkoutError}
+    user={user}
+    existingOrder={existingOrder}
+    existingOrderId={existingOrderId}
+    guestOrderKey={guestOrderKey}
+    isExistingOrderPayment={isExistingOrderPayment}
+    payments={payments}
+    billing={billing}
+    delivery={delivery}
+    fiscalFromOrder={fiscalFromOrder}
+    paymentLabel={paymentLabel}
+    money={money}
+    cartItems={cartItems}
+    hasShipping={hasShipping}
+    hasTax={hasTax}
+    discountTotal={discountTotal}
+    hasDiscount={hasDiscount}
+    selectedFiscalType={selectedFiscalType}
+    canChooseFiscalDocument={canChooseFiscalDocument}
+    checkoutFiscalMode={checkoutFiscalMode}
+    invoiceUsesDeliveryByDefault={invoiceUsesDeliveryByDefault}
+    invoiceAddressValues={invoiceAddressValues}
+    showFiscalPanel={showFiscalPanel}
+  />
+</Layout>

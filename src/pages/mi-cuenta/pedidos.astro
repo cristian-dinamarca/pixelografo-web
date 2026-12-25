@@ -1,0 +1,93 @@
+---
+export const prerender = false;
+import Layout from "@/layouts/StoreLayout.astro";
+import { me, orders } from "@/lib/auth/session";
+import { CHILE_REGIONS } from "@/lib/chile";
+
+Astro.response.headers.set(
+  "Cache-Control",
+  "no-store, no-cache, must-revalidate, max-age=0",
+);
+Astro.response.headers.set("Pragma", "no-cache");
+Astro.response.headers.set("Expires", "0");
+
+const user = await me(Astro);
+if (!user) return Astro.redirect("/login?redirect=/mi-cuenta/pedidos");
+
+const billing = user.billing || {};
+const currentPage = Math.max(
+  1,
+  Number.parseInt(Astro.url.searchParams.get("page") || "1", 10) || 1,
+);
+const perPage = 9;
+let orderResult: any = {
+  orders: [],
+  pagination: { page: 1, per_page: perPage, total: 0, total_pages: 1 },
+};
+try {
+  orderResult = await orders(Astro, currentPage, perPage);
+} catch {}
+const userOrders: any[] = Array.isArray(orderResult?.orders)
+  ? orderResult.orders
+  : [];
+const pagination = orderResult?.pagination || {
+  page: 1,
+  total_pages: 1,
+  total: userOrders.length,
+};
+
+const latestOrder = null;
+
+const fullName = [
+  billing.first_name || user.first_name,
+  billing.last_name || user.last_name,
+]
+  .filter(Boolean)
+  .join(" ");
+const addressSummary = [billing.address_1, billing.address_2, billing.city]
+  .filter(Boolean)
+  .join(", ");
+const regionName =
+  CHILE_REGIONS.find((region) => region.code === billing.state)?.name ||
+  billing.state ||
+  "";
+const orderMoney = (order: any) => {
+  const number = Number(order?.total || 0);
+  return `${order?.currency === "CLP" ? "$" : `${order?.currency || ""} `}${new Intl.NumberFormat("es-CL", { maximumFractionDigits: order?.currency === "CLP" ? 0 : 2 }).format(number)}`;
+};
+
+const humanOrderStatus = (status: string) => {
+  const value = String(status || "").toLowerCase();
+
+  const labels: Record<string, string> = {
+    pending: "Pendiente de pago",
+    processing: "Pago recibido · En preparación",
+    "on-hold": "En espera",
+    completed: "Completado",
+    cancelled: "Pedido cancelado",
+    failed: "Pago no completado",
+    refunded: "Reembolsado",
+  };
+
+  return labels[value] || status || "Estado no disponible";
+};
+
+import StoreAccount from "@/components/section/StoreAccount.astro";
+---
+
+<Layout title="Mis pedidos">
+  <StoreAccount
+    view="orders"
+    user={user}
+    billing={billing}
+    currentPage={currentPage}
+    userOrders={userOrders}
+    latestOrder={latestOrder}
+    pagination={pagination}
+    fullName={fullName}
+    addressSummary={addressSummary}
+    regionName={regionName}
+    orderMoney={orderMoney}
+    humanOrderStatus={humanOrderStatus}
+  />
+</Layout>

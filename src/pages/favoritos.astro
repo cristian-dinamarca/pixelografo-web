@@ -1,0 +1,30 @@
+---
+import Card from "@/components/item/Card.astro";
+import Layout from "@/layouts/StoreLayout.astro";
+---
+
+<Layout title="Mis favoritos">
+  <section class="favorites-page">
+    <h1>Mis favoritos</h1>
+    <p>
+      Guarda materiales para tu próxima idea. Tus favoritos quedan en este
+      navegador.
+    </p>
+    <p class="favorites-empty" data-favorites-empty>
+      ¿Algo te gustó? Toca el corazón de un producto para guardarlo aquí. <a
+        href="/tienda">Explorar el catálogo</a
+      >
+    </p>
+    <!-- Include the shared card styles for the cards loaded after reading local favorites. -->
+    <Card render={false} />
+    <p data-favorites-load-status role="status" hidden></p>
+    <button type="button" class="button_wrap" data-favorites-retry hidden
+      >Volver a intentar</button
+    >
+    <div class="favorites-grid" data-favorites-grid></div>
+    <noscript
+      >Activa JavaScript para consultar los favoritos guardados en este
+      navegador.</noscript
+    >
+  </section>
+</Layout>

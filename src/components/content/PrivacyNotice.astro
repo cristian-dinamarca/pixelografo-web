@@ -1,0 +1,77 @@
+---
+import { dataController } from "@/lib/privacy";
+interface Props {
+  purpose: string;
+  compact?: boolean;
+}
+const { purpose, compact = false } = Astro.props;
+---
+
+<p class="privacy-notice">
+  {
+    compact ? (
+      <>
+        Los datos se usarán para gestionar tu compra y entrega. No te suscribiremos
+        a publicidad. <a href="/privacidad">Cómo cuidamos tus datos</a>.
+      </>
+    ) : (
+      <>
+        {dataController.name} usará tus datos para {purpose}.{" "}
+        <a href="/privacidad">
+          Consulta finalidades, conservación y tus derechos
+        </a>
+        . No te suscribimos a publicidad por completar este formulario.
+      </>
+    )
+  }
+</p>
+<style is:global>
+  .store-layout_wrap .privacy-notice {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    font-weight: 400;
+    margin-block: 1rem;
+    color: var(--muted);
+  }
+  .store-layout_wrap .privacy-notice a,
+  .store-layout_wrap .legal-page a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .legal-page {
+    max-width: 72ch;
+  }
+  .legal-page section {
+    margin-block: 1.5rem;
+  }
+  .legal-page h2 {
+    font-size: 1.375rem;
+    margin-block: 1.5rem 0.75rem;
+  }
+  .legal-page p,
+  .legal-page li {
+    line-height: 1.65;
+  }
+  .legal-page dl {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .legal-page dd {
+    margin: 0 0 0.75rem;
+    overflow-wrap: anywhere;
+  }
+  .legal-table-wrap {
+    overflow-x: auto;
+  }
+  .legal-page table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+  }
+  .legal-page :is(th, td) {
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+</style>

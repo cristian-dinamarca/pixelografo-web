@@ -1,0 +1,83 @@
+---
+import { getProductCategories } from "@/lib/woocommerce/products";
+interface Props {
+  render?: boolean;
+  text?: string;
+  title: string;
+  intro: string;
+  button: string;
+  url: string;
+}
+const {
+  render = true,
+  title,
+  intro,
+  button,
+  url,
+  text = "El arte empieza con una idea. Encuentra con qué darle forma.",
+} = Astro.props;
+const categories = render
+  ? await getProductCategories(Astro).catch(() => [])
+  : [];
+---
+
+{
+  render && (
+    <footer class="shop-footer">
+      <div class="shop-footer-top">
+        <div class="shop-footer-brand">
+          <h2>{title}</h2>
+          <p class="shop-footer-description">{intro}</p>
+          <a class="reference-button" href={url}>
+            {button}
+          </a>
+        </div>
+        <nav aria-label="Categorías">
+          <h2>Categorías</h2>
+          <a href="/tienda">Todo el catálogo</a>
+          {categories
+            .filter((category) => !category.parent)
+            .slice(0, 5)
+            .map((category) => (
+              <a href={`/tienda?category=${encodeURIComponent(category.slug)}`}>
+                {category.name}
+              </a>
+            ))}
+        </nav>
+        <nav aria-label="Mi cuenta">
+          <>
+            <h2>Mi cuenta</h2>
+            <a href="/mi-cuenta/pedidos">Estado de mis pedidos</a>
+            <a href="/mi-cuenta/datos-personales">Mis datos</a>
+            <a href="/mi-cuenta/direccion">Mis direcciones</a>
+            <a href="/login">Acceder a mi cuenta</a>
+          </>
+        </nav>
+        <nav aria-label="Información y ayuda">
+          <>
+            <h2>Te orientamos</h2>
+            <a href="/ayuda#despacho">Despachos</a>
+            <a href="/privacidad">Privacidad y tus derechos</a>
+            <a href="/cookies">Cookies y datos guardados</a>
+            <a href="/ayuda#cuenta">Comprar sin cuenta</a>
+            <a href="/ayuda#pago">Ayuda con el pago</a>
+          </>
+        </nav>
+      </div>
+      <a
+        class="shop-footer-signature"
+        href="/"
+        aria-label="Pixelógrafo, volver al inicio"
+      >
+        pixelógrafo
+      </a>
+      <div class="shop-footer-bottom">
+        <>
+          <span>© {new Date().getFullYear()} Pixelógrafo</span>
+          <span>{text}</span>
+          <a href="#main">Volver arriba ↑</a>
+        </>
+      </div>
+    </footer>
+  )
+}

@@ -1,0 +1,179 @@
+---
+import type { HTMLAttributes } from "astro/types";
+interface Props extends HTMLAttributes<"div"> {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Initial address values. */
+  values?: { state?: string; city?: string };
+  /** Prefix for submitted field names. */
+  namePrefix?: string;
+  /** Address group identifier. */
+  scope?: string;
+  /** Start without a selected region. */
+  allowEmpty?: boolean;
+}
+import {
+  CHILE_REGIONS,
+  STORE_COUNTRY,
+  STORE_COUNTRY_NAME,
+  communesForRegion,
+} from "@/lib/chile";
+
+const {
+  render = true,
+  values = {},
+  namePrefix = "",
+  scope = "default",
+  allowEmpty = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const selectedState =
+  values.state && CHILE_REGIONS.some((r) => r.code === values.state)
+    ? values.state
+    : allowEmpty
+      ? ""
+      : "CL-RM";
+
+const communes = selectedState ? communesForRegion(selectedState) : [];
+const selectedCity = communes.includes(values.city || "") ? values.city : "";
+
+const fieldName = (name: string) => `${namePrefix}${name}`;
+
+import Input from "@/components/form/Input.astro";
+import Select from "@/components/form/Select.astro";
+---
+
+{
+  render && (
+    <div class:list={["chile-address-fields_wrap", className]} {...rest}>
+      <div
+        class="chile-address-fields_chile-address-fields"
+        data-chile-address={scope}
+      >
+        <label>
+          País
+          <Input
+            externalLabel
+            value={STORE_COUNTRY_NAME}
+            readonly
+            aria-readonly="true"
+          />
+          <input
+            type="hidden"
+            name={fieldName("country")}
+            value={STORE_COUNTRY}
+          />
+        </label>
+
+        <label>
+          Región
+          <Select
+            variant="custom"
+            externalLabel
+            name={fieldName("state")}
+            data-chile-region
+            data-selected={selectedState}
+            required
+          >
+            {allowEmpty && (
+              <option value="" selected={!selectedState}>
+                Selecciona una región
+              </option>
+            )}
+            {CHILE_REGIONS.map((region) => (
+              <option
+                value={region.code}
+                selected={region.code === selectedState}
+              >
+                {region.name}
+              </option>
+            ))}
+          </Select>
+        </label>
+
+        <label>
+          Comuna
+          <Select
+            variant="custom"
+            externalLabel
+            name={fieldName("city")}
+            data-chile-commune
+            data-selected={selectedCity}
+            required
+          >
+            <option value="">Selecciona una comuna</option>
+            {communes.map((commune) => (
+              <option value={commune} selected={commune === selectedCity}>
+                {commune}
+              </option>
+            ))}
+          </Select>
+        </label>
+      </div>
+    </div>
+  )
+}
+<script>
+  import { CHILE_REGIONS as regions } from "@/lib/chile";
+  {
+    const initChileAddress = (container: Element) => {
+      if (
+        !(container instanceof HTMLElement) ||
+        container.dataset.ready === "1"
+      )
+        return;
+
+      const regionSelect = container.querySelector("[data-chile-region]");
+      const communeSelect = container.querySelector("[data-chile-commune]");
+
+      if (
+        !(regionSelect instanceof HTMLSelectElement) ||
+        !(communeSelect instanceof HTMLSelectElement)
+      ) {
+        return;
+      }
+
+      container.dataset.ready = "1";
+
+      const renderCommunes = (preserve = true) => {
+        const region = regions.find(
+          (entry) => entry.code === regionSelect.value,
+        );
+        const previous = preserve
+          ? communeSelect.value || communeSelect.dataset.selected || ""
+          : "";
+
+        communeSelect.innerHTML =
+          '<option value="">Selecciona una comuna</option>';
+
+        (region?.communes || []).forEach((commune) => {
+          const option = document.createElement("option");
+          option.value = commune;
+          option.textContent = commune;
+          option.selected = commune === previous;
+          communeSelect.append(option);
+        });
+
+        communeSelect.dataset.selected = communeSelect.value;
+      };
+
+      regionSelect.addEventListener("change", () => renderCommunes(false));
+      renderCommunes(true);
+    };
+
+    document.querySelectorAll("[data-chile-address]").forEach(initChileAddress);
+  }
+</script>
+<style is:global>
+  @layer components {
+    .chile-address-fields_wrap {
+      display: contents;
+
+      .chile-address-fields_chile-address-fields {
+        display: contents;
+      }
+    }
+  }
+</style>

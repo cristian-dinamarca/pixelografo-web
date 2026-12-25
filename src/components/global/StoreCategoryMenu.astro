@@ -1,0 +1,492 @@
+---
+import Button from "@/components/Button.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Img from "@/components/media/Img.astro";
+import type { ProductCategory } from "@/lib/woocommerce/products";
+import Icon from "@/components/media/Icon.astro";
+import arrow from "@/assets/icons/arrow.svg";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Product categories. */
+  categories: ProductCategory[];
+  /** Display inside the mobile drawer. */
+  mobile?: boolean;
+}
+const { render = true, categories, mobile = false } = Astro.props;
+const parentOf = (category: ProductCategory) =>
+  categories.some((item) => item.id === category.parent) ? category.parent : 0;
+const roots = categories.filter((category) => !parentOf(category));
+---
+
+{
+  render && (
+    <details class:list={["store-category-menu_wrap", mobile && "mobile"]}>
+      <summary class="store-category-menu_toggle align-items-center">
+        Categorías <Icon src={arrow} variant="small" />
+      </summary>
+      <div class="store-category-menu_panel" data-lenis-prevent>
+        <div class="store-category-menu_toolbar align-items-center">
+          <Button emphasis="secondary" data-category-back hidden>
+            ← Volver
+          </Button>
+          <Heading tag="h2" variant="h5" data-category-heading>
+            Encuentra lo que buscas
+          </Heading>
+          <Button
+            variant="close"
+            label="Cerrar categorías"
+            class="store-category-menu_close"
+            data-category-close
+          />
+        </div>
+        <ul class="store-category-menu_list">
+          {categories.map((category) => (
+            <li
+              class="store-category-menu_card radius-small"
+              data-category-card
+              data-category-id={category.id}
+              data-parent={parentOf(category)}
+              data-name={category.name}
+              hidden={!roots.slice(0, 4).includes(category)}
+            >
+              <div class="store-category-menu_card-content">
+                <a
+                  class:list={[
+                    "store-category-menu_link text-transform-uppercase",
+                    !!category.image?.src && "has-image",
+                  ]}
+                  href={`/tienda?category=${encodeURIComponent(category.slug)}`}
+                >
+                  {category.image?.src && (
+                    <Img unoptimized src={category.image.src} alt="" />
+                  )}
+                  <span class="store-category-menu_title">
+                    {category.name.trim().split(/\s+/)[0]}
+                    {category.name.trim().split(/\s+/).length > 1 && (
+                      <>
+                        <br />
+                        {category.name.trim().split(/\s+/).slice(1).join(" ")}
+                      </>
+                    )}
+                    <span aria-hidden="true"> ↗</span>
+                  </span>
+                </a>
+                {categories.some((child) => child.parent === category.id) && (
+                  <Button
+                    emphasis="secondary"
+                    data-category-enter={category.id}
+                    aria-label={`Explorar subcategorías de ${category.name}`}
+                  >
+                    Explorar subcategorías →
+                  </Button>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div
+          class="store-category-menu_pagination align-items-center justify-content-center margin-bottom-3"
+          hidden={roots.length <= 4}
+        >
+          <Button
+            emphasis="secondary"
+            data-category-prev
+            disabled
+            aria-label="Categorías anteriores"
+          >
+            ←
+          </Button>
+          <span data-category-status aria-live="polite">
+            1 / {Math.ceil(roots.length / 4)}
+          </span>
+          <Button
+            emphasis="secondary"
+            data-category-next
+            aria-label="Más categorías"
+          >
+            →
+          </Button>
+        </div>
+      </div>
+    </details>
+  )
+}
+<script>
+  document
+    .querySelectorAll<HTMLDetailsElement>(".store-category-menu_wrap")
+    .forEach((menu) => {
+      const toggle = menu.querySelector<HTMLElement>("summary")!;
+      const cards = Array.from(
+        menu.querySelectorAll<HTMLElement>("[data-category-card]"),
+      );
+      const back = menu.querySelector<HTMLButtonElement>(
+        "[data-category-back]",
+      )!;
+      const heading = menu.querySelector<HTMLElement>(
+        "[data-category-heading]",
+      )!;
+      const previous = menu.querySelector<HTMLButtonElement>(
+        "[data-category-prev]",
+      )!;
+      const next = menu.querySelector<HTMLButtonElement>(
+        "[data-category-next]",
+      )!;
+      const pagination = menu.querySelector<HTMLElement>(
+        ".store-category-menu_pagination",
+      )!;
+      const history: { parent: string; page: number }[] = [];
+      let parent = "0",
+        page = 0;
+      const mobileViewport = matchMedia("(max-width: 767px)");
+      const update = (moveFocus = true) => {
+        const siblings = cards.filter((card) => card.dataset.parent === parent);
+        const pages = Math.max(1, Math.ceil(siblings.length / 4));
+        page = Math.min(page, pages - 1);
+        const visible = mobileViewport.matches
+          ? siblings
+          : siblings.slice(page * 4, page * 4 + 4);
+        cards.forEach((card) => {
+          card.hidden = !visible.includes(card);
+        });
+        back.hidden = !history.length;
+        heading.textContent =
+          cards.find((card) => card.dataset.categoryId === parent)?.dataset
+            .name || "Explora por categoría";
+        previous.disabled = page === 0;
+        next.disabled = page >= pages - 1;
+        pagination.hidden = mobileViewport.matches || pages <= 1;
+        menu.querySelector("[data-category-status]")!.textContent =
+          `${page + 1} / ${pages}`;
+        if (moveFocus)
+          menu
+            .querySelector<HTMLButtonElement>(
+              "button:not([hidden]):not(:disabled)",
+            )
+            ?.focus({ preventScroll: true });
+      };
+      menu
+        .querySelectorAll<HTMLElement>("[data-category-enter]")
+        .forEach((button) =>
+          button.addEventListener("click", () => {
+            history.push({ parent, page });
+            parent = button.dataset.categoryEnter!;
+            page = 0;
+            update();
+          }),
+        );
+      back.addEventListener("click", () => {
+        const state = history.pop();
+        if (state) {
+          parent = state.parent;
+          page = state.page;
+          update();
+        }
+      });
+      previous.addEventListener("click", () => {
+        page--;
+        update();
+      });
+      next.addEventListener("click", () => {
+        page++;
+        update();
+      });
+      const close = (restoreFocus = false) => {
+        if (!menu.open) return;
+        if (restoreFocus) toggle.focus({ preventScroll: true });
+        menu.open = false;
+      };
+      menu
+        .querySelector("[data-category-close]")!
+        .addEventListener("click", () => close(true));
+      menu.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && menu.open) {
+          close(true);
+          event.stopPropagation();
+        }
+      });
+      document.addEventListener("click", (event) => {
+        if (event.target instanceof Node && !menu.contains(event.target))
+          close();
+      });
+      menu.addEventListener("focusout", () => {
+        requestAnimationFrame(() => {
+          if (!menu.contains(document.activeElement)) close();
+        });
+      });
+      menu.querySelectorAll("a").forEach((link) =>
+        link.addEventListener("click", () => {
+          close();
+        }),
+      );
+      mobileViewport.addEventListener("change", () => {
+        menu.open = false;
+        update(false);
+      });
+      update(false);
+    });
+</script>
+<style is:global>
+  @layer components {
+    .store-category-menu_wrap {
+      .store-category-menu_toggle {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        gap: 0.5rem;
+        cursor: pointer;
+        list-style: none;
+        padding-block: 0.4em;
+      }
+      .store-category-menu_toggle::-webkit-details-marker {
+        display: none;
+      }
+      .store-category-menu_toggle .icon {
+        rotate: 90deg;
+        transition: rotate 250ms ease;
+        position: relative;
+        top: 1px;
+      }
+      &[open] .store-category-menu_toggle .icon {
+        rotate: -90deg;
+      }
+      .store-category-menu_toggle:focus-visible {
+        outline: 0.125rem solid var(--text);
+        outline-offset: 0.25rem;
+      }
+      &::details-content {
+        transition: content-visibility 460ms allow-discrete;
+      }
+      .store-category-menu_panel {
+        transform: translateY(0rem);
+        clip-path: inset(0 0 100% 0);
+        transition:
+          transform 460ms ease,
+          clip-path 460ms ease;
+
+        position: absolute;
+        inset-inline: var(--site-margin);
+        top: 100%;
+        z-index: 3;
+        max-width: var(--max-width-main);
+        margin-inline: auto;
+        max-height: calc(100dvh - var(--store-header-height, 8rem) - 1rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: var(--space-5);
+        background: var(--background);
+        border: var(--border-width) solid var(--border);
+        border-radius: 0 0 var(--radius-small) var(--radius-small);
+        box-shadow: 0 1rem 2rem rgb(0 0 0 / 10%);
+      }
+      &[open] .store-category-menu_panel {
+        transform: translateY(0);
+        clip-path: inset(-2rem -2rem -3rem);
+      }
+      .store-category-menu_card {
+        --category-delay: 0ms;
+      }
+      .store-category-menu_card:nth-child(2 of :not([hidden])) {
+        --category-delay: 90ms;
+      }
+      .store-category-menu_card:nth-child(3 of :not([hidden])) {
+        --category-delay: 180ms;
+      }
+      .store-category-menu_card:nth-child(4 of :not([hidden])) {
+        --category-delay: 270ms;
+      }
+      @starting-style {
+        &[open] .store-category-menu_panel {
+          transform: translateY(1rem);
+          clip-path: inset(0 0 100% 0);
+        }
+      }
+      .store-category-menu_card {
+        overflow: clip;
+      }
+      .store-category-menu_card-content {
+        display: grid;
+        gap: var(--space-2);
+        min-width: 0;
+      }
+      &[open]
+        .store-category-menu_card:not([hidden])
+        .store-category-menu_card-content {
+        animation: store-category-card-enter 600ms ease both;
+        animation-delay: var(--category-delay);
+      }
+      .store-category-menu_panel .heading {
+        margin: 0 0 var(--space-4);
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .store-category-menu_toolbar {
+        display: flex;
+        gap: var(--space-3);
+        margin-bottom: var(--space-3);
+      }
+      .store-category-menu_close.button_wrap {
+        margin-left: auto;
+        flex: 0 0 auto;
+        width: 2.75rem;
+        height: 2.75rem;
+        min-height: 2.75rem;
+      }
+      .store-category-menu_toolbar .heading {
+        margin: 0;
+        font-weight: 400;
+      }
+      .store-category-menu_list {
+        display: grid;
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(min(100%, 14rem), 1fr)
+        );
+        gap: var(--space-3);
+        margin: 0 0 var(--space-4);
+        padding: 0;
+        list-style: none;
+      }
+      .store-category-menu_card {
+        min-width: 0;
+        display: grid;
+        gap: var(--space-2);
+        align-content: start;
+      }
+      .store-category-menu_link {
+        font-family: var(--heading-family);
+        font-weight: 400;
+        display: block;
+        position: relative;
+        min-height: 14rem;
+        height: 100%;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: var(--radius-small);
+        background: var(--brand-500);
+        color: var(--text);
+        text-decoration: none;
+      }
+      .store-category-menu_link .image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 350ms ease;
+      }
+      .store-category-menu_link.has-image::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 25%, rgb(0 0 0 / 75%));
+      }
+      .store-category-menu_title {
+        position: absolute;
+        inset: auto 0 0;
+        padding: 2.5rem;
+        z-index: 1;
+        font-size: var(--text-large);
+        line-height: 1.2;
+      }
+      .has-image .store-category-menu_title {
+        color: #fff;
+      }
+      .store-category-menu_link:hover .image {
+        transform: scale(1.04);
+      }
+      .store-category-menu_link:focus-visible {
+        outline: 0.125rem solid var(--text);
+        outline-offset: -0.25rem;
+      }
+      .store-category-menu_pagination {
+        display: flex;
+        gap: var(--space-3);
+      }
+      &.mobile {
+        .store-category-menu_panel {
+          position: static;
+          max-height: none;
+          padding: var(--space-3) 0;
+          border: 0;
+          box-shadow: none;
+        }
+        .store-category-menu_list {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 767px) {
+        &.mobile {
+          &::details-content {
+            transition: none;
+          }
+          .store-category-menu_panel {
+            max-height: none;
+            overflow: visible;
+            transform: none;
+            clip-path: none;
+            transition: none;
+          }
+          .store-category-menu_list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem;
+          }
+          .store-category-menu_link {
+            min-height: 0;
+          }
+          .store-category-menu_title {
+            padding: 0.75rem;
+            font-size: 0.875rem;
+            overflow-wrap: anywhere;
+          }
+          .store-category-menu_card-content > .button_wrap {
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            white-space: normal;
+          }
+          &[open]
+            .store-category-menu_card:not([hidden])
+            .store-category-menu_card-content {
+            animation: store-category-mobile-enter 180ms ease both;
+          }
+          @starting-style {
+            &[open] .store-category-menu_panel {
+              transform: none;
+              clip-path: none;
+            }
+          }
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        &::details-content,
+        .store-category-menu_panel,
+        .store-category-menu_card-content {
+          transition: none !important;
+          animation: none !important;
+        }
+
+        .store-category-menu_link .image,
+        .store-category-menu_toggle .icon {
+          transition: none;
+        }
+      }
+    }
+    @keyframes store-category-mobile-enter {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    @keyframes store-category-card-enter {
+      from {
+        transform: translateY(100%);
+      }
+      to {
+        transform: translateY(0);
+      }
+    }
+  }
+</style>

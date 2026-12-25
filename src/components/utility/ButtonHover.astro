@@ -1,0 +1,107 @@
+<script>
+  // Animate text only: icons, dimensions, colors and click handlers stay intact.
+  const segmenter = new Intl.Segmenter("es", { granularity: "grapheme" });
+  function prepare(label: Element) {
+    if (label.querySelector("h1,h2,h3,h4,h5,h6,p,div,img,input")) return;
+    const walker = document.createTreeWalker(label, NodeFilter.SHOW_TEXT);
+    const nodes: Text[] = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode as Text;
+      if (
+        !node.parentElement?.closest(
+          '.button_roll, svg, .sr-only, [aria-hidden="true"], [data-button-static]',
+        ) &&
+        node.textContent?.trim()
+      )
+        nodes.push(node);
+    }
+    let index = label.querySelectorAll(".button_roll-char").length;
+    for (const node of nodes) {
+      const wrap = document.createElement("span");
+      wrap.className = "button_roll";
+      const accessible = document.createElement("span");
+      accessible.className = "sr-only";
+      accessible.textContent = node.textContent;
+      wrap.append(accessible);
+      for (const { segment } of segmenter.segment(node.textContent || "")) {
+        if (/\s/.test(segment)) {
+          wrap.append(document.createTextNode(segment));
+          continue;
+        }
+        const cell = document.createElement("span");
+        cell.className = "button_roll-char";
+        cell.setAttribute("aria-hidden", "true");
+        cell.dataset.char = segment;
+        cell.style.setProperty("--roll-delay", `${index++ * 20}ms`);
+        const glyph = document.createElement("span");
+        glyph.textContent = segment;
+        cell.append(glyph);
+        wrap.append(cell);
+      }
+      node.replaceWith(wrap);
+    }
+  }
+  document.querySelectorAll(".button_text").forEach(prepare);
+  // Loading labels and AJAX buttons can replace their text after initial render.
+  new MutationObserver((records) => {
+    const labels = new Set<Element>();
+    for (const record of records) {
+      const target =
+        record.target instanceof Element
+          ? record.target
+          : record.target.parentElement;
+      const label = target?.closest(".button_text");
+      if (label && !target?.closest(".button_roll")) labels.add(label);
+      for (const node of record.addedNodes) {
+        if (!(node instanceof Element) || node.matches(".button_roll"))
+          continue;
+        if (node.matches(".button_text")) labels.add(node);
+        node.querySelectorAll(".button_text").forEach((el) => labels.add(el));
+      }
+    }
+    labels.forEach(prepare);
+  }).observe(document.body, {
+    childList: true,
+    subtree: true,
+    characterData: true,
+  });
+</script>
+<style is:global>
+  @layer components {
+    .button_roll-char {
+      display: inline-block;
+      position: relative;
+      overflow: clip;
+      vertical-align: bottom;
+    }
+    .button_roll-char > span,
+    .button_roll-char::after {
+      display: block;
+      transition: transform 350ms cubic-bezier(0.455, 0.03, 0.515, 0.955);
+      transition-delay: var(--roll-delay, 0ms);
+    }
+    .button_roll-char::after {
+      content: attr(data-char);
+      position: absolute;
+      inset: 0;
+      transform: translateY(100%);
+    }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .button_wrap:hover:not(:disabled):not([aria-disabled="true"])
+        .button_roll-char
+        > span {
+        transform: translateY(-100%);
+      }
+      .button_wrap:hover:not(:disabled):not([aria-disabled="true"])
+        .button_roll-char::after {
+        transform: translateY(0);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .button_roll-char > span,
+      .button_roll-char::after {
+        transition: none;
+      }
+    }
+  }
+</style>

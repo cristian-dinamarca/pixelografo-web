@@ -1,0 +1,15 @@
+---
+export const prerender = false;
+
+import { me } from "@/lib/auth/session";
+
+const user = await me(Astro);
+const orderId = Number(Astro.params.id || 0);
+const target = `/checkout?pay_order=${encodeURIComponent(orderId)}`;
+
+if (!user) {
+  return Astro.redirect(`/login?redirect=${encodeURIComponent(target)}`);
+}
+
+return Astro.redirect(target, 302);
+---

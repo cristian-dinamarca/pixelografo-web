@@ -1,0 +1,49 @@
+---
+export const prerender = false;
+
+import Layout from "@/layouts/StoreLayout.astro";
+import { restoreCartSnapshot } from "@/lib/woocommerce/cart";
+
+const { token = "" } = Astro.params;
+const base = (import.meta.env.PUBLIC_WOOCOMMERCE_URL || "").replace(/\/$/, "");
+
+let recovery: any = null;
+let errorMessage = "";
+
+try {
+  const response = await fetch(
+    `${base}/wp-json/astro/v1/checkout-session/recover/${encodeURIComponent(token)}`,
+    { headers: { Accept: "application/json" }, cache: "no-store" },
+  );
+
+  const text = await response.text();
+  let data: any = null;
+  try {
+    data = text ? JSON.parse(text) : null;
+  } catch {}
+
+  if (!response.ok) {
+    throw new Error(
+      "Este enlace de recuperación ya no está disponible. Puedes volver a la tienda para empezar un carrito nuevo.",
+    );
+  }
+
+  recovery = data;
+  await restoreCartSnapshot(
+    Astro,
+    Array.isArray(recovery?.cart) ? recovery.cart : [],
+  );
+} catch (error: any) {
+  errorMessage = error?.message || "No fue posible recuperar el carrito.";
+}
+
+import StoreRecovery from "@/components/section/StoreRecovery.astro";
+---
+
+<Layout title="Recuperando carrito">
+  <StoreRecovery
+    token={token}
+    recovery={recovery}
+    errorMessage={errorMessage}
+  />
+</Layout>

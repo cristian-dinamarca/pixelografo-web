@@ -1,0 +1,527 @@
+---
+import Heading from "@/components/typography/Heading.astro";
+import Img from "@/components/media/Img.astro";
+import type { PromotionSlider } from "@/lib/promotions";
+interface Props {
+  data: PromotionSlider;
+}
+const { data } = Astro.props;
+const uid = `promo-${crypto.randomUUID()}`;
+---
+
+<section
+  class="promotions margin-bottom-5"
+  aria-roledescription="carrusel"
+  aria-label={data.label}
+>
+  <store-promotions class="promotions-controller">
+  <div class="promotions-slides">
+    {
+      data.slides.map((slide, index) => (
+        <article
+          class="promotions-slide"
+          id={`${uid}-${index}`}
+          data-slide
+          role="group"
+          aria-roledescription="diapositiva"
+          aria-label={`${index + 1} de ${data.slides.length}`}
+        >
+          <picture>
+            {slide.mobileSrc && (
+              <source
+                media="(max-width: 40rem)"
+                srcset={slide.mobileSrc}
+              />
+            )}
+            {slide.tabletSrc && (
+              <source
+                media="(min-width: 40.001rem) and (max-width: 64rem)"
+                srcset={slide.tabletSrc}
+              />
+            )}
+            <Img
+              unoptimized
+              width={1920}
+              height={1080}
+              class="promotions-image"
+              src={slide.src}
+              alt={slide.title || slide.text ? "" : slide.alt}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "auto"}
+              decoding="async"
+            />
+          </picture>
+          <div class="promotions-copy">
+            {slide.title && (
+              <Heading tag="h2" variant="h1">
+                {slide.title}
+              </Heading>
+            )}
+            {slide.text && <p>{slide.text}</p>}
+            {slide.link && (
+              <a class="promotions-cta" href={slide.link}>
+                {slide.buttonLabel}
+              </a>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  {
+    data.slides.length > 1 && (
+      <div class="promotions-controls" data-controls hidden>
+        <div
+          class="promotions-numbers"
+          role="group"
+          aria-label="Elegir promoción"
+        >
+          {data.slides.map((slide, index) => (
+            <button
+              type="button"
+              data-go={index}
+              aria-controls={`${uid}-${index}`}
+              aria-label={`Ver promoción ${index + 1}${slide.title ? `: ${slide.title}` : ""}`}
+              aria-current={index === 0 ? "true" : undefined}
+            >
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <span class="promotions-track" aria-hidden="true">
+                <span data-progress />
+              </span>
+            </button>
+          ))}
+        </div>
+        <button class="promotions-pause" type="button" data-pause>
+          Pausar
+        </button>
+      </div>
+    )
+  }
+  <span class="sr-only" data-announcement aria-live="polite" aria-atomic="true"
+  ></span>
+  </store-promotions>
+</section>
+<script>
+  class StorePromotions extends HTMLElement {
+    private cleanup?: () => void;
+    connectedCallback() {
+      this.cleanup?.();
+      const slides = Array.from(
+        this.querySelectorAll<HTMLElement>("[data-slide]"),
+      );
+      if (!slides.length) return;
+      const buttons = Array.from(
+        this.querySelectorAll<HTMLButtonElement>("[data-go]"),
+      );
+      const pause = this.querySelector<HTMLButtonElement>("[data-pause]");
+      const controls = this.querySelector<HTMLElement>("[data-controls]");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      let imageAnimation: Animation | undefined;
+      let buttonAnimation: Animation | undefined;
+      let current = 0,
+        elapsed = 0,
+        previous = 0,
+        frame = 0;
+      let tick: FrameRequestCallback;
+      let paused = reduced.matches,
+        hovered = false,
+        focused = false,
+        visible = false;
+      let waitingForPageTransition =
+        document.documentElement.dataset.pixelTransition === "active";
+      const duration = 6500;
+      const animateCurrentImage = () => {
+        imageAnimation?.cancel();
+        buttonAnimation?.cancel();
+        imageAnimation = undefined;
+        buttonAnimation = undefined;
+        const image =
+          slides[current].querySelector<HTMLImageElement>(".promotions-image");
+        const cta = slides[current].querySelector<HTMLElement>(".promotions-cta");
+        if (waitingForPageTransition) {
+          if (image) image.style.opacity = "0";
+          if (cta) {
+            cta.style.opacity = "0";
+            cta.style.transform = "translateY(12px)";
+          }
+          return;
+        }
+        image?.style.removeProperty("opacity");
+        cta?.style.removeProperty("opacity");
+        cta?.style.removeProperty("transform");
+        if (reduced.matches) return;
+        if (image) {
+          imageAnimation = image.animate(
+            [
+              { opacity: 0, transform: "scale(1.1) rotate(-1deg)" },
+              { opacity: 1, transform: "scale(1) rotate(0deg)" },
+            ],
+            {
+              duration: 1000,
+              easing: "ease-in-out",
+              fill: "both",
+            },
+          );
+        }
+        if (cta) {
+          buttonAnimation = cta.animate(
+            [
+              { opacity: 0, transform: "translateY(12px)" },
+              { opacity: 1, transform: "translateY(0)" },
+            ],
+            {
+              duration: 900,
+              delay: 180,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              fill: "both",
+            },
+          );
+        }
+      };
+      const handlePageLoad = () => {
+        if (imageAnimation?.playState === "finished") animateCurrentImage();
+      };
+      const handlePageShow = (event: PageTransitionEvent) => {
+        if (event.persisted) animateCurrentImage();
+      };
+      const handlePixelTransitionEnd = () => {
+        waitingForPageTransition = false;
+        animateCurrentImage();
+      };
+      document.addEventListener("astro:page-load", handlePageLoad);
+      document.addEventListener(
+        "pixel:transition-end",
+        handlePixelTransitionEnd,
+      );
+      window.addEventListener("pageshow", handlePageShow);
+      const removePageLifecycleListeners = () => {
+        document.removeEventListener("astro:page-load", handlePageLoad);
+        document.removeEventListener(
+          "pixel:transition-end",
+          handlePixelTransitionEnd,
+        );
+        window.removeEventListener("pageshow", handlePageShow);
+      };
+      const updatePause = () => {
+        if (pause) pause.textContent = paused ? "Reproducir" : "Pausar";
+      };
+      const canAdvance = () =>
+        !paused && !hovered && !focused && visible && !document.hidden;
+      const stopTicker = () => {
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        previous = 0;
+      };
+      const scheduleTicker = () => {
+        if (canAdvance() && !frame) frame = requestAnimationFrame(tick);
+      };
+      const show = (index: number, announce = false) => {
+        current = (index + slides.length) % slides.length;
+        elapsed = 0;
+        slides.forEach((slide, i) => {
+          slide.hidden = i !== current;
+        });
+        animateCurrentImage();
+        buttons.forEach((button, i) => {
+          if (i === current) button.setAttribute("aria-current", "true");
+          else button.removeAttribute("aria-current");
+          button.style.setProperty("--progress", "0");
+        });
+        if (announce) {
+          const live = this.querySelector<HTMLElement>("[data-announcement]");
+          if (live)
+            live.textContent = `Promoción ${current + 1} de ${slides.length}`;
+        }
+      };
+      if (slides.length < 2 || !pause || !controls) {
+        show(0);
+        this.cleanup = () => {
+          removePageLifecycleListeners();
+          imageAnimation?.cancel();
+          buttonAnimation?.cancel();
+        };
+        return;
+      }
+      const abort = new AbortController();
+      const options = { signal: abort.signal };
+      buttons.forEach((button, index) =>
+        button.addEventListener("click", () => show(index, true), options),
+      );
+      pause.addEventListener(
+        "click",
+        () => {
+          paused = !paused;
+          updatePause();
+          if (paused) stopTicker();
+          else scheduleTicker();
+        },
+        options,
+      );
+      this.addEventListener(
+        "mouseenter",
+        () => {
+          hovered = true;
+          stopTicker();
+        },
+        options,
+      );
+      this.addEventListener(
+        "mouseleave",
+        () => {
+          hovered = false;
+          scheduleTicker();
+        },
+        options,
+      );
+      this.addEventListener(
+        "focusin",
+        () => {
+          focused = true;
+          stopTicker();
+        },
+        options,
+      );
+      this.addEventListener(
+        "focusout",
+        (event) => {
+          focused = this.contains(event.relatedTarget as Node);
+          if (focused) stopTicker();
+          else scheduleTicker();
+        },
+        options,
+      );
+      this.addEventListener(
+        "keydown",
+        (event) => {
+          if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            show(current + (event.key === "ArrowRight" ? 1 : -1), true);
+            if (buttons.some((button) => button === document.activeElement))
+              buttons[current].focus();
+          }
+        },
+        options,
+      );
+      reduced.addEventListener(
+        "change",
+        () => {
+          paused = reduced.matches;
+          if (paused) {
+            stopTicker();
+            imageAnimation?.cancel();
+            imageAnimation = undefined;
+            buttonAnimation?.cancel();
+            buttonAnimation = undefined;
+          }
+          updatePause();
+          if (!paused) scheduleTicker();
+        },
+        options,
+      );
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) scheduleTicker();
+        else stopTicker();
+      });
+      observer.observe(this);
+      tick = (time: number) => {
+        frame = 0;
+        if (!canAdvance()) {
+          previous = 0;
+          return;
+        }
+        const delta = previous ? Math.min(time - previous, 100) : 0;
+        previous = time;
+        elapsed += delta;
+        if (elapsed >= duration) show(current + 1);
+        buttons[current].style.setProperty(
+          "--progress",
+          String(elapsed / duration),
+        );
+        scheduleTicker();
+      };
+      const onVisibilityChange = () =>
+        document.hidden ? stopTicker() : scheduleTicker();
+      document.addEventListener("visibilitychange", onVisibilityChange, options);
+      controls.hidden = false;
+      show(0);
+      updatePause();
+      this.cleanup = () => {
+        abort.abort();
+        observer.disconnect();
+        stopTicker();
+        removePageLifecycleListeners();
+        imageAnimation?.cancel();
+        buttonAnimation?.cancel();
+      };
+    }
+    disconnectedCallback() {
+      this.cleanup?.();
+    }
+  }
+  if (!customElements.get("store-promotions"))
+    customElements.define("store-promotions", StorePromotions);
+</script>
+<style>
+  .promotions {
+    display: block;
+    width: 95vw;
+    max-width: none;
+    margin-left: calc((100% - 95vw) / 2);
+    overflow: hidden;
+    border-radius: var(--radius-main);
+    background: var(--store-promo-background);
+    color: var(--store-promo-text);
+  }
+  .promotions-controller {
+    display: block;
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  .promotions-slide {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: clamp(25rem, 38vw, 36rem);
+    isolation: isolate;
+  }
+  .promotions-slide[hidden],
+  .promotions-controls[hidden] {
+    display: none;
+  }
+  .promotions-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+  .promotions-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: min(78%, 68rem);
+    z-index: -1;
+    border-radius: 1rem;
+    background: linear-gradient(
+      90deg,
+      var(--store-promo-scrim),
+      var(--store-promo-scrim-end) 100%
+    );
+  }
+  .promotions-copy {
+    margin-left: 0.9rem;
+    padding: clamp(1.5rem, 5vw, 5rem);
+    max-width: 55rem;
+  }
+  .promotions-copy :global(.heading) {
+    color: inherit;
+    max-width: 18ch;
+    font-size: clamp(1.75rem, 4.5vw, 4rem);
+    line-height: 1;
+    overflow-wrap: anywhere;
+    margin-top: 0;
+  }
+  .promotions-copy p {
+    max-width: 48ch;
+    margin-block: 2rem;
+    white-space: pre-line;
+  }
+  .promotions-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--control-height);
+    padding: 0.8rem 1.5rem;
+    border-radius: var(--radius-small);
+    background: var(--store-warm);
+    color: var(--brand-text);
+    font-weight: 600;
+  }
+  .promotions-cta:hover {
+    background: color-mix(in srgb, var(--store-warm), black 10%);
+    color: var(--brand-text);
+  }
+  .promotions-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem clamp(1.5rem, 5vw, 5rem);
+  }
+  .promotions-numbers {
+    display: flex;
+    flex: 1;
+    gap: 1rem;
+    overflow-x: auto;
+  }
+  .promotions-controls button {
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    min-height: 2.75rem;
+  }
+  .promotions-numbers button {
+    flex: 1;
+    min-width: 3rem;
+    display: grid;
+    gap: 0.5rem;
+    text-align: left;
+    padding: 0.25rem 0;
+  }
+  .promotions-numbers button[aria-current] {
+    font-weight: 700;
+  }
+  .promotions-track {
+    display: block;
+    height: 0.1875rem;
+    background: var(--store-promo-track);
+  }
+  .promotions-track > span {
+    display: block;
+    height: 100%;
+    background: var(--store-promo-text);
+    transform-origin: left;
+    transform: scaleX(var(--progress, 0));
+  }
+  .promotions button:focus-visible,
+  .promotions a:focus-visible {
+    outline: var(--focus-width) solid var(--store-promo-text);
+    outline-offset: var(--focus-offset);
+  }
+  @media (width <= 64rem) {
+    .promotions-copy{
+      margin-left: 0px;
+      .heading{
+        font-size: clamp(2.2rem, 4.5vw, 4rem);
+      }
+    }
+  }
+  @media (max-width: 40rem) {
+    .promotions-slide {
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      min-height: 32rem;
+    }
+    .promotions-copy {
+      align-self: stretch;
+      width: 100%;
+      margin: auto 0 0;
+      padding: 1.5rem;
+      box-sizing: border-box;
+    }
+    .promotions-slide::before {
+      width: 100%;
+      background: linear-gradient(
+        180deg,
+        var(--store-promo-scrim),
+        var(--store-promo-scrim-end) 100%
+      );
+    }
+    .promotions-controls {
+      gap: 0.75rem;
+    }
+  }
+</style>

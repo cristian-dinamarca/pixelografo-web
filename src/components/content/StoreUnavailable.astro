@@ -1,0 +1,33 @@
+---
+import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Button from "@/components/Button.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+const { render = true } = Astro.props;
+---
+
+{
+  render && (
+    <section class="store-unavailable_section" role="status">
+      <ContentWrapper>
+        <Heading tag="h2" class="margin-top-4 margin-bottom-2" variant="h4">
+          La tienda no está disponible en este momento
+        </Heading>
+        <Paragraph>
+          No pudimos cargar los productos. Inténtalo nuevamente en unos minutos.
+        </Paragraph>
+        <Button
+          element="link"
+          class="margin-top-4"
+          href={Astro.url.pathname + Astro.url.search}
+        >
+          Volver a intentar
+        </Button>
+      </ContentWrapper>
+    </section>
+  )
+}

@@ -1,0 +1,122 @@
+---
+export const prerender = false;
+import Layout from "@/layouts/StoreLayout.astro";
+
+import {
+  getProductPage,
+  getProductCategories,
+  getCatalogCurrency,
+} from "@/lib/woocommerce/products";
+
+const category = String(Astro.url.searchParams.get("category") || "").trim();
+const search = String(Astro.url.searchParams.get("search") || "").trim();
+const sorting: Record<string, [string, string]> = {
+  newest: ["date", "desc"],
+  "price-asc": ["price", "asc"],
+  "price-desc": ["price", "desc"],
+  name: ["title", "asc"],
+  popularity: ["popularity", "desc"],
+  rating: ["rating", "desc"],
+};
+const requestedSort = Astro.url.searchParams.get("sort") || "newest";
+const sort = Object.hasOwn(sorting, requestedSort) ? requestedSort : "newest";
+const pageNumber = Number(Astro.url.searchParams.get("page") || 1);
+const page =
+  Number.isSafeInteger(pageNumber) && pageNumber > 0 ? pageNumber : 1;
+const [categories, currency] = await Promise.all([
+  getProductCategories(Astro).catch(() => []),
+  getCatalogCurrency(Astro).catch(() => ({
+    code: "CLP",
+    decimals: 0,
+    maxPrice: 100000,
+  })),
+]);
+const cleanPrice = (value: string | null) => {
+  if (!value) return "";
+  const clean = value.replace(/[$.\s]/g, "");
+  if (!/^\d+$/.test(clean)) return "";
+  const price = Number(clean);
+  return Number.isFinite(price) && price <= 1e12
+    ? price.toFixed(currency.decimals)
+    : "";
+};
+let minPrice = cleanPrice(Astro.url.searchParams.get("min_price"));
+let maxPrice = cleanPrice(Astro.url.searchParams.get("max_price"));
+if (minPrice && maxPrice && Number(minPrice) > Number(maxPrice))
+  [minPrice, maxPrice] = [maxPrice, minPrice];
+const params = new URLSearchParams({
+  per_page: "12",
+  page: String(page),
+  orderby: sorting[sort][0],
+  order: sorting[sort][1],
+});
+if (category) params.set("category", category);
+if (search) params.set("search", search);
+if (minPrice)
+  params.set(
+    "min_price",
+    String(Math.round(Number(minPrice) * 10 ** currency.decimals)),
+  );
+if (maxPrice)
+  params.set(
+    "max_price",
+    String(Math.round(Number(maxPrice) * 10 ** currency.decimals)),
+  );
+let loadError = false;
+let result;
+try {
+  result = await getProductPage(Astro, params);
+} catch (error: any) {
+  if (page > 1 && error?.code === "rest_post_invalid_page_number") {
+    const reset = new URL(Astro.url);
+    reset.searchParams.delete("page");
+    return Astro.redirect(reset.pathname + reset.search, 302);
+  }
+  loadError = true;
+  Astro.response.status = 503;
+  result = { products: [], total: 0, totalPages: 0 };
+}
+const { products, total, totalPages } = result;
+if (!loadError && page > Math.max(1, totalPages)) {
+  const lastPage = new URL(Astro.url);
+  lastPage.searchParams.set("page", String(Math.max(1, totalPages)));
+  return Astro.redirect(lastPage.pathname + lastPage.search, 302);
+}
+const readableCategory =
+  categories.find(
+    (item) => item.slug === category || String(item.id) === category,
+  )?.name ||
+  (category
+    ? category
+        .replace(/[-_]+/g, " ")
+        .replace(/\b\w/g, (char) => char.toUpperCase())
+    : "");
+const pageTitle = search
+  ? `Resultados para: ${search}`
+  : readableCategory || "Tienda";
+
+import StoreCatalog from "@/components/section/StoreCatalog.astro";
+---
+
+<Layout
+  title={search
+    ? `${pageTitle} · Tienda`
+    : readableCategory
+      ? `${readableCategory} · Tienda`
+      : "Tienda"}
+>
+  <StoreCatalog
+    loadError={loadError}
+    category={category}
+    categories={categories}
+    sort={sort}
+    minPrice={minPrice}
+    maxPrice={maxPrice}
+    page={page}
+    total={total}
+    totalPages={totalPages}
+    search={search}
+    products={products}
+    pageTitle={pageTitle}
+  />
+</Layout>

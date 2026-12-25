@@ -1,0 +1,127 @@
+---
+import Layout from "@/layouts/StoreLayout.astro";
+import { PRIVACY_VERSION } from "@/lib/privacy";
+import PrivacyNotice from "@/components/content/PrivacyNotice.astro";
+---
+
+<Layout title="Cookies y datos del navegador">
+  <article class="store-utility-page legal-page">
+    <h1>Cookies y datos del navegador</h1>
+    <p>
+      Versión {PRIVACY_VERSION}. Usamos almacenamiento para mantener tu sesión,
+      tu carrito y los datos necesarios para completar una compra. No hay
+      cookies de analítica ni publicidad integradas en esta versión del sitio.
+    </p>
+    <p>
+      Las funciones necesarias no dependen de aceptar publicidad. La dirección
+      para futuras compras solo se guarda cuando eliges recordarla. No mostramos
+      opciones de aceptación para herramientas que no están instaladas.
+    </p>
+    <div class="legal-table-wrap">
+      <table>
+        <caption>Almacenamiento utilizado por esta tienda</caption>
+        <thead
+          ><tr
+            ><th scope="col">Nombre</th><th scope="col">Finalidad</th><th
+              scope="col">Duración máxima en el navegador</th
+            ></tr
+          ></thead
+        >
+        <tbody>
+          <tr
+            ><th scope="row">pixelografo_favorites_v1</th><td
+              >Productos que eliges guardar como favoritos en este navegador. No
+              requiere una cuenta.</td
+            ><td
+              >Hasta que los quites de favoritos o borres los datos del sitio en
+              tu navegador.</td
+            ></tr
+          >
+          <tr
+            ><th scope="row">astro_session</th><td
+              >Cookie necesaria de acceso a tu cuenta, HttpOnly.</td
+            ><td
+              >1 año; puede invalidarse antes por el servidor o al cerrar
+              sesión.</td
+            ></tr
+          >
+          <tr
+            ><th scope="row">wc_cart_token</th><td
+              >Cookie necesaria que identifica tu carrito, HttpOnly.</td
+            ><td>30 días.</td></tr
+          >
+          <tr
+            ><th scope="row">wc_store_nonce</th><td
+              >Cookie técnica para operaciones del carrito, HttpOnly.</td
+            ><td>1 día.</td></tr
+          >
+          <tr
+            ><th scope="row">astro_checkout_draft_v2</th><td
+              >Borrador de compra en sessionStorage.</td
+            ><td
+              >6 horas para reutilizarlo o hasta cerrar la sesión de la pestaña;
+              se borra al confirmar el pago.</td
+            ></tr
+          >
+          <tr
+            ><th scope="row">astro_checkout_session_token_v1</th><td
+              >Identificador para recuperar el checkout en sessionStorage.</td
+            ><td>Sesión de la pestaña; se borra al confirmar el pago.</td></tr
+          >
+          <tr
+            ><th scope="row">astro_checkout_pending_order_v1</th><td
+              >Pedido pendiente en sessionStorage para evitar duplicar un
+              intento de pago.</td
+            ><td
+              >6 horas para reutilizarlo o hasta cerrar la sesión de la pestaña.</td
+            ></tr
+          >
+          <tr
+            ><th scope="row">astro_checkout_saved_v1</th><td
+              >Dirección recordada en localStorage, únicamente por elección del
+              cliente.</td
+            ><td>90 días; puedes borrarla antes.</td></tr
+          >
+        </tbody>
+      </table>
+    </div>
+    <section id="datos-locales">
+      <h2>Borrar datos guardados</h2>
+      <p>
+        Este botón elimina de este navegador la dirección recordada y los
+        borradores e identificadores de recuperación de compra. No cancela
+        pedidos, no cierra tu sesión de cuenta y no borra datos ya recibidos por
+        la tienda.
+      </p>
+      <button class="button_wrap dark" type="button" data-clear-checkout-storage
+        >Borrar datos de compra de este navegador</button
+      >
+      <p role="status" aria-live="polite" data-storage-clear-status></p>
+    </section>
+    <section>
+      <h2>Más controles</h2><p>
+        Puedes eliminar las cookies desde la configuración del navegador. Borrar
+        o bloquear las necesarias puede impedir mantener el carrito o iniciar
+        sesión. Para retirar datos del servidor, consulta <a
+          href="/privacidad#derechos">cómo ejercer tus derechos</a
+        >.
+      </p>
+    </section>
+    <PrivacyNotice
+      purpose="gestionar tu carrito, tu sesión y las preferencias que elijas guardar"
+    />
+  </article>
+</Layout>
+<script>
+  import { clearCheckoutStorage } from "@/lib/checkout-storage";
+  document
+    .querySelector("[data-clear-checkout-storage]")
+    ?.addEventListener("click", () => {
+      const ok = clearCheckoutStorage();
+      const status = document.querySelector("[data-storage-clear-status]");
+      if (status)
+        status.textContent = ok
+          ? "Datos locales de compra eliminados."
+          : "El navegador impidió borrar algunos datos. Elimínalos desde su configuración.";
+    });
+</script>

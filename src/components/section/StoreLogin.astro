@@ -1,0 +1,192 @@
+---
+import PrivacyNotice from "@/components/content/PrivacyNotice.astro";
+import Section from "@/components/wrapper/Section.astro";
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  safeRedirect: any;
+  loginError: any;
+}
+const { render = true, safeRedirect, loginError } = Astro.props;
+
+import Heading from "@/components/typography/Heading.astro";
+import Paragraph from "@/components/typography/Paragraph.astro";
+import Form from "@/components/form/Form.astro";
+import Input from "@/components/form/Input.astro";
+import Button from "@/components/Button.astro";
+---
+
+{
+  render && (
+    <Section class="store-login_wrap" paddingTop="7">
+      <Heading tag="h1" class="width-full alignment-center" variant="h2">
+        Iniciar sesión
+      </Heading>
+      <section
+        data-scroll-reveal
+        data-scroll-reveal-panel
+        class="store-login_card width-full margin-inline-auto radius-small margin-top-5"
+        aria-labelledby="login-title"
+        data-redirect={safeRedirect}
+      >
+        <Paragraph class="store-login_lead">
+          Ingresa tu correo y te enviaremos un código de acceso.
+        </Paragraph>
+
+        <p
+          class="text text-style-small"
+          id="login-message"
+          role="status"
+          aria-live="polite"
+        >
+          {loginError
+            ? "El código no es válido o expiró. Solicita uno nuevo."
+            : ""}
+        </p>
+        <Form
+          submission="custom"
+          id="code-request-form"
+          data-redirect={safeRedirect}
+        >
+          <label for="code-email" class="weight-bold">
+            Correo electrónico
+          </label>
+          <Input
+            externalLabel
+            id="code-email"
+            class="width-full"
+            name="email"
+            variant="email"
+            autocomplete="email"
+            inputmode="email"
+            required
+          />
+          <PrivacyNotice purpose="enviarte el código de acceso y gestionar tu cuenta" />
+          <Button
+            type="submit"
+            class="primary weight-bold radius-small radius-round"
+            emphasis="dark"
+          >
+            Continuar
+          </Button>
+        </Form>
+        <Button
+          class="radius-round"
+          type="button"
+          emphasis="dark"
+          data-email-access-reopen
+          hidden
+        >
+          Ingresar código de confirmación
+        </Button>
+
+        <Paragraph class="store-login_help">
+          Si es tu primera vez, tu cuenta de cliente se creará automáticamente
+          después de verificar el correo.
+        </Paragraph>
+      </section>
+    </Section>
+  )
+}
+
+<style is:global>
+  @layer components {
+    .store-login_wrap {
+      .store-layout_wrap main > & {
+        padding-top: 4rem;
+      }
+      #login-title {
+        margin-top: 0;
+      }
+      [data-email-access-reopen] {
+        margin-top: var(--space-3);
+        width: 100%;
+      }
+
+      .store-login_card[data-auth-check="pending"] {
+        visibility: hidden;
+      }
+      .store-login_card {
+        max-width: 34rem;
+        background: var(--background);
+        padding: var(--space-5);
+        border: 0.0625rem solid var(--border);
+        box-shadow: none;
+      }
+      .store-login_lead {
+        color: var(--text-2);
+        margin: 0 0 var(--space-6);
+        line-height: 1.5;
+      }
+      form {
+        display: grid;
+        gap: 0.75rem;
+      }
+      form[hidden] {
+        display: none !important;
+      }
+      input {
+        min-height: var(--control-height);
+      }
+      input:focus {
+        outline: var(--focus-width) solid var(--text);
+        border-color: var(--store-success);
+      }
+      .store-login_code-input {
+        letter-spacing: 0.45rem;
+      }
+      .primary {
+        min-height: var(--control-height);
+        border: 0;
+        background: var(--text);
+        color: var(--background);
+        font: inherit;
+        cursor: pointer;
+      }
+      .primary:disabled,
+      .store-login_link-button:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      .store-login_sent-to {
+        margin: 0.2rem 0 0.7rem;
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .store-login_code-actions {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-4);
+      }
+      .store-login_link-button {
+        text-decoration: underline;
+        cursor: pointer;
+      }
+      .store-login_message {
+        padding: 0.8rem var(--space-4);
+        border-radius: var(--radius-small);
+        margin: 0 0 var(--space-4);
+      }
+      .store-login_message.store-login_ok {
+        background: var(--background-2);
+      }
+      .store-login_message.error {
+        background: var(--background-2);
+      }
+      .store-login_message.hidden {
+        display: none;
+      }
+      .store-login_help {
+        font-size: var(--text-small);
+        color: var(--text-2);
+        line-height: 1.5;
+        margin: var(--space-6) 0 0;
+      }
+    }
+    @media (max-width: 48rem) {
+      .store-login_card {
+        padding: var(--space-5) var(--space-4) !important;
+      }
+    }
+  }
+</style>

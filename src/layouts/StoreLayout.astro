@@ -1,0 +1,234 @@
+---
+import "@/styles/global.css";
+import "@/styles/store-palette.css";
+import "@/styles/store-typography.css";
+import "@/styles/store-theme.css";
+import "@/styles/checkout-shell.css";
+import { storePalette } from "@/lib/store-design";
+import BaseHead from "@/components/utility/BaseHead.astro";
+import SkipLink from "@/components/global/SkipLink.astro";
+import StoreNav from "@/components/global/StoreNav.astro";
+import SideCart from "@/components/content/SideCart.astro";
+import ButtonHover from "@/components/utility/ButtonHover.astro";
+import ImageLoading from "@/components/utility/ImageLoading.astro";
+import Favorites from "@/components/utility/Favorites.astro";
+import SmoothScroll from "@/components/utility/SmoothScroll.astro";
+import StoreFooter from "@/components/global/StoreFooter.astro";
+import StoreBreadcrumb from "@/components/global/StoreBreadcrumb.astro";
+import EmailAccess from "@/components/content/EmailAccess.astro";
+
+import { getSiteContent } from "@/lib/site-content";
+import type { SiteContent } from "@/lib/site-content";
+import type { SeoProps } from "@/types";
+type Props = SeoProps & { content?: SiteContent; checkoutShell?: boolean };
+const {
+  title = "Tienda",
+  content: suppliedContent,
+  checkoutShell = false,
+  ...seo
+} = Astro.props;
+const content = suppliedContent ?? (await getSiteContent());
+const { loggedIn = false, cartCount = 0 } = Astro.locals.store || {};
+---
+
+<!doctype html>
+<html
+  lang="es-CL"
+  data-store-palette={storePalette}
+  style={`--palette-poppy:${content.accent_color};--palette-sage:${content.hero_color}`}
+>
+  <head>
+    <BaseHead title={title} {...seo} />
+    <slot name="head" />
+  </head>
+  <body class:list={["store-layout_wrap", checkoutShell && "checkout-shell"]}>
+    <SkipLink />
+    {
+      checkoutShell ? (
+        <header class="checkout-shell-header">
+          <div class="checkout-shell-inner">
+            <a href="/" aria-label="Pixelógrafo, inicio">
+              PIXELÓGRAFO
+            </a>
+            <a href="/carrito" class="checkout-shell-cart">
+              Volver al carrito
+            </a>
+          </div>
+        </header>
+      ) : (
+        <StoreNav
+          loggedIn={loggedIn}
+          cartCount={cartCount}
+          announcement={content.announcement}
+        />
+      )
+    }
+    <main id="main">
+      {!checkoutShell && <StoreBreadcrumb title={title} />}
+      <slot />
+    </main>
+    {
+      checkoutShell ? (
+        <footer class="checkout-shell-footer">
+          <div class="checkout-shell-inner">
+            <a href="/privacidad">Privacidad</a>
+            <a href="/cookies">Cookies</a>
+            <a href="/ayuda">Ayuda con tu compra</a>
+            <span>© {new Date().getFullYear()} Pixelógrafo</span>
+          </div>
+        </footer>
+      ) : (
+        <StoreFooter
+          text={content.footer_text}
+          title={content.footer_title}
+          intro={content.footer_intro}
+          button={content.footer_button}
+          url={content.footer_url}
+        />
+      )
+    }
+    <EmailAccess
+      render={["/login", "/checkout"].includes(Astro.url.pathname)}
+    />
+    {!checkoutShell && <SideCart />}
+    <Favorites />
+    <ButtonHover />
+    <SmoothScroll />
+    <ImageLoading />
+  </body>
+</html>
+
+<script>
+  const gradientBlocks = document.querySelectorAll<HTMLElement>(
+    ".reference-hero-copy, .reference-feature-copy, .shop-footer, .store-product_product-accordions, .store-catalog_filter-group .accordion_body, .store-checkout_order-summary .summary-panel, .store-cart_cart-summary, .product-reviews_overview",
+  );
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const visibleBlocks = new Map<HTMLElement, boolean>();
+  const updateMotion = (block: HTMLElement) => {
+    const details = block.closest("details");
+    const playing =
+      visibleBlocks.get(block) &&
+      !document.hidden &&
+      !reducedMotion.matches &&
+      (!details || details.open);
+    block.toggleAttribute("data-gradient-visible", Boolean(playing));
+  };
+  const updateAllMotion = () => {
+    gradientBlocks.forEach(updateMotion);
+  };
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      const block = entry.target as HTMLElement;
+      visibleBlocks.set(block, entry.isIntersecting);
+      updateMotion(block);
+    }
+  });
+  gradientBlocks.forEach((block) => {
+    block.classList.add("editorial-blob");
+    observer.observe(block);
+  });
+  document.addEventListener("visibilitychange", updateAllMotion);
+  document.addEventListener("toggle", updateAllMotion, true);
+  reducedMotion.addEventListener("change", updateAllMotion);
+  window.addEventListener("pagehide", () => {
+    gradientBlocks.forEach((block) =>
+      block.removeAttribute("data-gradient-visible"),
+    );
+  });
+  window.addEventListener("pageshow", updateAllMotion);
+</script>
+
+<style is:global>
+  @layer components {
+    .store-layout_wrap {
+      :is(a, .button_wrap.link):is(:link, :visited, :hover, :focus-visible),
+      .button_wrap.link {
+        text-decoration: none;
+      }
+      .button_wrap.link {
+        border-bottom: 0;
+        background-image: none;
+      }
+      :is(
+        .button_wrap.dark,
+        .store-cart_checkout,
+        .side-cart_side-cart-primary,
+        .store-checkout_pay,
+        .store-account_pay-order,
+        .product-reviews_write-review,
+        .product-reviews_wrap .primary,
+        .store-login_wrap .primary,
+        .store-recovery_recovery a
+      ) {
+        background-image: none;
+        background-color: var(--store-action-background);
+        background-size: cover;
+        background-origin: border-box;
+        --button-border: transparent;
+        --button-border-hover: transparent;
+        border-color: transparent;
+        color: var(--store-action-text);
+        &:is(:hover, :focus-visible) {
+          border-color: transparent;
+          background-color: color-mix(
+            in srgb,
+            var(--store-action-background),
+            black 8%
+          );
+          color: var(--store-action-text);
+          background-origin: border-box;
+        }
+      }
+
+      .button_wrap:not(.link, .close, .arrow, .play):not(
+          [data-remove-coupon],
+          [data-sidecart-remove-coupon],
+          .store-account_order-open
+        ) {
+        box-sizing: border-box;
+        height: var(--control-height);
+        min-height: var(--control-height);
+        padding-block: 0;
+        &:not(.store-nav_toggle) {
+          display: inline-flex;
+        }
+        align-items: center;
+        justify-content: center;
+      }
+      :is(
+          .store-login_card,
+          .store-address_panel,
+          .store-personal-details_panel
+        )
+        > :last-child {
+        margin-bottom: 0;
+      }
+      main {
+        position: relative;
+      }
+      main h1 {
+        margin-top: 0;
+      }
+      main > .section > .container > :where(h1, h2, h3) {
+        margin-bottom: 0;
+      }
+      .store-form_optional {
+        display: inline;
+        font-size: 0.75em;
+        font-weight: var(--primary-regular);
+        color: var(--text-2);
+        white-space: nowrap;
+      }
+      main > .section > .container {
+      }
+      main :where(h1, h2, h3):not(.accordion_title):not(:last-child) {
+        margin-bottom: var(--space-4);
+      }
+    }
+    @media (max-width: 48rem) {
+      .store-login_card {
+        padding: var(--space-5) var(--space-4) !important;
+      }
+    }
+  }
+</style>
