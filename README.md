@@ -37,3 +37,7 @@ La portada se administra desde **WordPress → Ajustes → Pixelógrafo**. Consu
 El proyecto utiliza el adaptador Node en modo standalone. No necesita servicios, bindings ni credenciales de Cloudflare.
 
 Configura `PUBLIC_SITE_URL` con el dominio final y `PUBLIC_WOOCOMMERCE_URL` antes de compilar. Ejecuta `npm run build` y después `npm start`. Puedes definir `HOST` y `PORT` para el servidor. Sirve el proceso Node detrás de HTTPS en tu alojamiento.
+
+## Docker y Coolify
+
+Incluye `Dockerfile`, `docker-compose.yml` y `.dockerignore` para el VPS. Consulta [la guía de Coolify](docs/coolify.md) para conectar el repositorio, configurar las URLs de compilación y asociar el dominio al servicio `web` en el puerto interno 3000.

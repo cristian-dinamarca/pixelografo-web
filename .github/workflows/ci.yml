@@ -46,3 +46,31 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Validate Docker Compose
+        env:
+          PUBLIC_SITE_URL: https://shop.example.com
+          PUBLIC_WOOCOMMERCE_URL: https://backend.example.com
+        run: docker compose config --quiet
+
+      - name: Build Docker image
+        run: |
+          docker build --tag pixelografo-web:ci \
+            --build-arg PUBLIC_SITE_URL=https://shop.example.com \
+            --build-arg PUBLIC_WOOCOMMERCE_URL=https://backend.example.com .
+
+      - name: Test Docker startup
+        run: |
+          docker run --detach --name pixelografo-web-ci --memory=768m pixelografo-web:ci
+          for attempt in $(seq 1 20); do
+            if docker exec pixelografo-web-ci node -e "fetch('http://127.0.0.1:3000/api/health', {signal: AbortSignal.timeout(2000)}).then(async r => {if (!r.ok || (await r.json()).status !== 'ok') process.exit(1)}).catch(() => process.exit(1))"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs pixelografo-web-ci
+          exit 1
+
+      - name: Remove test container
+        if: always()
+        run: docker rm --force pixelografo-web-ci || true
