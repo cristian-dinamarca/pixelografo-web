@@ -40,4 +40,4 @@ Configura `PUBLIC_SITE_URL` con el dominio final y `PUBLIC_WOOCOMMERCE_URL` ante
 
 ## Docker y Coolify
 
-Incluye `Dockerfile`, `docker-compose.yml` y `.dockerignore` para el VPS. Consulta [la guía de Coolify](docs/coolify.md) para conectar el repositorio, configurar las URLs de compilación y asociar el dominio al servicio `web` en el puerto interno 3000.
+Incluye `Dockerfile`, `docker-compose.yml` y `.dockerignore` para el VPS, con Astro, WordPress/WooCommerce y MariaDB en una instalación nueva. Consulta [la guía de Coolify](docs/coolify.md) para conectar el repositorio, configurar las URLs de compilación y asociar el dominio al servicio `web` en el puerto interno 3000.

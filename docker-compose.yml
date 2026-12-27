@@ -29,5 +29,74 @@ services:
         max-size: "10m"
         max-file: "3"
 
+  wordpress:
+    build:
+      context: .
+      dockerfile: docker/wordpress/Dockerfile
+    restart: unless-stopped
+    expose:
+      - "80"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: pixelografo
+      WORDPRESS_DB_USER: pixelografo
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en Coolify}
+      WORDPRESS_PUBLIC_URL: ${PUBLIC_WOOCOMMERCE_URL:?Define PUBLIC_WOOCOMMERCE_URL en Coolify}
+      ASTRO_FRONTEND_URL: ${PUBLIC_SITE_URL:?Define PUBLIC_SITE_URL en Coolify}
+      WORDPRESS_ADMIN_USER: ${WORDPRESS_ADMIN_USER:?Define WORDPRESS_ADMIN_USER en Coolify}
+      WORDPRESS_ADMIN_PASSWORD: ${WORDPRESS_ADMIN_PASSWORD:?Define WORDPRESS_ADMIN_PASSWORD en Coolify}
+      WORDPRESS_ADMIN_EMAIL: ${WORDPRESS_ADMIN_EMAIL:?Define WORDPRESS_ADMIN_EMAIL en Coolify}
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_HOME', getenv('WORDPRESS_PUBLIC_URL'));
+        define('WP_SITEURL', getenv('WORDPRESS_PUBLIC_URL'));
+        define('ASTRO_FRONTEND_URL', getenv('ASTRO_FRONTEND_URL'));
+        define('ASTRO_HEADLESS_URL', getenv('ASTRO_FRONTEND_URL'));
+        define('FORCE_SSL_ADMIN', true);
+        define('DISALLOW_FILE_EDIT', true);
+        define('WP_MEMORY_LIMIT', '256M');
+    volumes:
+      - wordpress:/var/www/html
+    mem_limit: ${WORDPRESS_MEMORY_LIMIT:-768m}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/wp-includes/images/blank.gif"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 180s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: pixelografo
+      MARIADB_USER: pixelografo
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Define DB_PASSWORD en Coolify}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Define DB_ROOT_PASSWORD en Coolify}
+    volumes:
+      - database:/var/lib/mysql
+    mem_limit: ${DB_MEMORY_LIMIT:-512m}
+    command: ["--innodb-buffer-pool-size=128M", "--max-connections=40"]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
 volumes:
   sessions:
+  wordpress:
+  database:

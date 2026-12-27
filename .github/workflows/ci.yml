@@ -51,6 +51,11 @@ jobs:
         env:
           PUBLIC_SITE_URL: https://shop.example.com
           PUBLIC_WOOCOMMERCE_URL: https://backend.example.com
+          DB_PASSWORD: ci-only-db-password
+          DB_ROOT_PASSWORD: ci-only-root-password
+          WORDPRESS_ADMIN_USER: ciadmin
+          WORDPRESS_ADMIN_PASSWORD: ci-only-admin-password
+          WORDPRESS_ADMIN_EMAIL: ci@example.com
         run: docker compose config --quiet
 
       - name: Build Docker image
@@ -74,3 +79,22 @@ jobs:
       - name: Remove test container
         if: always()
         run: docker rm --force pixelografo-web-ci || true
+
+      - name: Test fresh WooCommerce installation
+        env:
+          PUBLIC_SITE_URL: https://shop.example.com
+          PUBLIC_WOOCOMMERCE_URL: https://backend.example.com
+          DB_PASSWORD: ci-only-db-password
+          DB_ROOT_PASSWORD: ci-only-root-password
+          WORDPRESS_ADMIN_USER: ciadmin
+          WORDPRESS_ADMIN_PASSWORD: ci-only-admin-password
+          WORDPRESS_ADMIN_EMAIL: ci@example.com
+        run: |
+          docker compose build wordpress
+          docker compose up --detach --wait --wait-timeout 240 db wordpress
+          docker compose exec -T wordpress wp --allow-root core is-installed
+          docker compose exec -T wordpress wp --allow-root plugin is-active woocommerce astro-headless-auth astro-woocommerce-headless-bridge pixelografo-site
+          docker compose exec -T wordpress wp --allow-root eval 'if (rest_do_request("/wc/store/v1/products")->get_status() !== 200) { exit(1); }'
+          docker compose restart wordpress
+          sleep 10
+          docker compose exec -T wordpress wp --allow-root core is-installed
