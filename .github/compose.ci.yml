@@ -1,0 +1,8 @@
+# Only used by Actions to test the images built on that runner.
+services:
+  web:
+    image: pixelografo-web:ci
+    pull_policy: never
+  wordpress:
+    image: pixelografo-wordpress:ci
+    pull_policy: never

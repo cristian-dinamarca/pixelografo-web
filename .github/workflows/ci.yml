@@ -1,4 +1,4 @@
-name: Verify Pixelógrafo Web
+name: Verify and publish Pixelógrafo images
 
 on:
   push:
@@ -16,10 +16,13 @@ jobs:
   verify:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
     env:
       PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
-      PUBLIC_WOOCOMMERCE_URL: ${{ vars.PUBLIC_WOOCOMMERCE_URL || 'https://ivory-seahorse-466103.hostingersite.com' }}
+      PUBLIC_WOOCOMMERCE_URL: ${{ vars.PUBLIC_WOOCOMMERCE_URL }}
       ASTRO_TELEMETRY_DISABLED: '1'
     steps:
       - name: Checkout
@@ -30,6 +33,10 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+
+      - name: Validate production URLs
+        run: |
+          node --input-type=module -e 'for (const name of ["PUBLIC_SITE_URL", "PUBLIC_WOOCOMMERCE_URL"]) { const value = process.env[name]; if (!value || new URL(value).protocol !== "https:") throw new Error(`Set GitHub Actions variable ${name} to the production HTTPS URL`); }'
 
       - name: Install dependencies
         run: npm ci
@@ -61,8 +68,10 @@ jobs:
       - name: Build Docker image
         run: |
           docker build --tag pixelografo-web:ci \
-            --build-arg PUBLIC_SITE_URL=https://shop.example.com \
-            --build-arg PUBLIC_WOOCOMMERCE_URL=https://backend.example.com .
+            --build-arg PUBLIC_SITE_URL="$PUBLIC_SITE_URL" \
+            --build-arg PUBLIC_WOOCOMMERCE_URL="$PUBLIC_WOOCOMMERCE_URL" \
+            --label org.opencontainers.image.source="https://github.com/$GITHUB_REPOSITORY" \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" .
 
       - name: Test Docker startup
         run: |
@@ -90,7 +99,10 @@ jobs:
           WORDPRESS_ADMIN_PASSWORD: ci-only-admin-password
           WORDPRESS_ADMIN_EMAIL: ci@example.com
         run: |
-          docker compose build wordpress
+          docker build --file docker/wordpress/Dockerfile --tag pixelografo-wordpress:ci \
+            --label org.opencontainers.image.source="https://github.com/$GITHUB_REPOSITORY" \
+            --label org.opencontainers.image.revision="$GITHUB_SHA" .
+          export COMPOSE_FILE=docker-compose.yml:.github/compose.ci.yml
           docker compose up --detach --wait --wait-timeout 240 db wordpress
           docker compose exec -T wordpress wp --allow-root core is-installed
           docker compose exec -T wordpress wp --allow-root plugin is-active woocommerce astro-headless-auth astro-woocommerce-headless-bridge pixelografo-site
@@ -98,3 +110,23 @@ jobs:
           docker compose restart wordpress
           sleep 10
           docker compose exec -T wordpress wp --allow-root core is-installed
+
+      - name: Publish verified images to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io' EXIT
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          for component in web wordpress; do
+            image="ghcr.io/$owner/pixelografo-$component"
+            docker tag "pixelografo-$component:ci" "$image:sha-$GITHUB_SHA"
+            docker push "$image:sha-$GITHUB_SHA"
+          done
+          for component in web wordpress; do
+            image="ghcr.io/$owner/pixelografo-$component"
+            docker tag "pixelografo-$component:ci" "$image:main"
+            docker push "$image:main"
+          done
+          echo "Published web and WordPress: main and sha-$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

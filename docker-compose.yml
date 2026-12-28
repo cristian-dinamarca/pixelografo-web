@@ -1,11 +1,7 @@
 services:
   web:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      args:
-        PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:?Define PUBLIC_SITE_URL en Coolify}
-        PUBLIC_WOOCOMMERCE_URL: ${PUBLIC_WOOCOMMERCE_URL:?Define PUBLIC_WOOCOMMERCE_URL en Coolify}
+    image: ghcr.io/cristian-dinamarca/pixelografo-web:${IMAGE_TAG:-main}
+    pull_policy: always
     restart: unless-stopped
     init: true
     expose:
@@ -30,9 +26,8 @@ services:
         max-file: "3"
 
   wordpress:
-    build:
-      context: .
-      dockerfile: docker/wordpress/Dockerfile
+    image: ghcr.io/cristian-dinamarca/pixelografo-wordpress:${IMAGE_TAG:-main}
+    pull_policy: always
     restart: unless-stopped
     expose:
       - "80"
