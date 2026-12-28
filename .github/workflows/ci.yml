@@ -107,6 +107,7 @@ jobs:
           docker compose up --detach --wait --wait-timeout 240 db wordpress
           docker compose exec -T wordpress curl --fail --silent --output /dev/null http://127.0.0.1:80/wp-includes/images/blank.gif
           docker compose exec -T wordpress wp --allow-root core is-installed
+          docker compose exec -T --user www-data wordpress wp eval '$dir = wc_get_container()->get(\Automattic\WooCommerce\Internal\Admin\ImportExport\CSVUploadHelper::class)->get_import_dir(); if (!is_writable($dir)) { exit(1); }'
           docker compose exec -T wordpress wp --allow-root plugin is-active woocommerce astro-headless-auth astro-woocommerce-headless-bridge pixelografo-site
           docker compose exec -T wordpress wp --allow-root eval 'if (rest_do_request("/wc/store/v1/products")->get_status() !== 200) { exit(1); }'
           docker compose restart wordpress

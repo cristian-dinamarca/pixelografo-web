@@ -27,5 +27,8 @@ if [ ! -f wp-content/plugins/woocommerce/woocommerce.php ]; then
 fi
 chown -R www-data:www-data wp-content/plugins/astro-headless-auth wp-content/plugins/astro-woocommerce-headless-bridge wp-content/plugins/pixelografo-site wp-content/plugins/woocommerce
 wpcli plugin activate woocommerce astro-headless-auth astro-woocommerce-headless-bridge pixelografo-site
+# WP-CLI runs as root during bootstrap; Apache must own media/import uploads.
+mkdir -p wp-content/uploads
+chown -R www-data:www-data wp-content/uploads
 wpcli rewrite flush --hard
 exec apache2-foreground-original "$@"
