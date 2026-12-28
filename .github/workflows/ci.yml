@@ -51,6 +51,7 @@ jobs:
           node tests/checkout-errors.mjs
           node tests/privacy-controls.mjs
           node tests/site-access.mjs
+          node --test tests/catalog-pagination.mjs
 
       - name: Build
         run: npm run build
