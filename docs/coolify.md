@@ -89,3 +89,7 @@ Haz push: Actions verifica y publica las imágenes y luego solicita el despliegu
 Por defecto `IMAGE_TAG=main` descarga la última versión verificada en cada despliegue. Para fijar una versión o volver a una anterior, configura en Coolify `IMAGE_TAG=sha-<commit completo publicado>` y vuelve a desplegar; se selecciona la misma versión para web y WordPress. Volver a una imagen anterior no revierte migraciones de la base de datos. Para actualizar WordPress o WooCommerce de una instalación existente, haz backup y usa sus actualizaciones de administración/WP-CLI; el volumen conserva las versiones instaladas. Los plugins propios se actualizan con la imagen del proyecto.
 
 Para validar el Compose fuera de Coolify, configura todas las variables de `.env.example` y ejecuta `docker compose config --quiet`. Arrancar manualmente requiere un proxy HTTPS propio para los dos dominios.
+
+## Historial de GitHub Actions
+
+Al finalizar el workflow, incluso si falla la verificación o el despliegue, un job de limpieza conserva las dos ejecuciones más recientes de `ci.yml` y elimina las anteriores que ya terminaron. No elimina ejecuciones en curso. Usa el `GITHUB_TOKEN` con permiso `actions: write`, sin secretos adicionales. La eliminación incluye sus logs y artefactos de Actions; las imágenes publicadas en GHCR y los datos de Coolify permanecen.

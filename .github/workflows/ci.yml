@@ -157,3 +157,30 @@ jobs:
             2??) echo "Coolify aceptó la solicitud de despliegue. Comprueba su estado final en Coolify." >> "$GITHUB_STEP_SUMMARY" ;;
             *) echo "::error::Coolify rechazó la solicitud de despliegue (HTTP $status)."; exit 1 ;;
           esac
+
+  cleanup:
+    name: Conservar las dos ejecuciones más recientes
+    needs: verify
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Eliminar ejecuciones antiguas terminadas
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp \
+            "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?per_page=100" \
+            > "$RUNNER_TEMP/pixelografo-workflow-runs.json"
+          jq -r '[.[].workflow_runs[]] | sort_by(.created_at, .id) | reverse | .[2:][] | select(.status == "completed") | .id' \
+            "$RUNNER_TEMP/pixelografo-workflow-runs.json" \
+            > "$RUNNER_TEMP/pixelografo-workflow-runs-to-delete.txt"
+          count=0
+          while IFS= read -r run_id; do
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/runs/$run_id"
+            count=$((count + 1))
+          done < "$RUNNER_TEMP/pixelografo-workflow-runs-to-delete.txt"
+          echo "Limpieza: $count ejecuciones antiguas eliminadas. Se conservan las dos más recientes y cualquier ejecución todavía en curso." >> "$GITHUB_STEP_SUMMARY"
