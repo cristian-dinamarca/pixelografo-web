@@ -1,4 +1,4 @@
-name: Verify and publish Pixelógrafo images
+name: Verifica, publica y despliega Pixelógrafo
 
 on:
   push:
@@ -135,3 +135,22 @@ jobs:
             docker push "$image:main"
           done
           echo "Published web and WordPress: main and sha-$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Solicitar despliegue en Coolify
+        env:
+          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "$COOLIFY_WEBHOOK" ] || [ -z "$COOLIFY_TOKEN" ]; then
+            echo "::error::Configura los secretos COOLIFY_WEBHOOK y COOLIFY_TOKEN en GitHub Actions. Las imágenes ya están publicadas, pero no se solicitó el despliegue."
+            exit 1
+          fi
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' \
+            --connect-timeout 15 --max-time 60 --request POST \
+            --header "Authorization: Bearer $COOLIFY_TOKEN" \
+            "$COOLIFY_WEBHOOK")
+          case "$status" in
+            2??) echo "Coolify aceptó la solicitud de despliegue. Comprueba su estado final en Coolify." >> "$GITHUB_STEP_SUMMARY" ;;
+            *) echo "::error::Coolify rechazó la solicitud de despliegue (HTTP $status)."; exit 1 ;;
+          esac

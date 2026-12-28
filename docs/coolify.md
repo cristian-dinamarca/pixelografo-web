@@ -13,9 +13,24 @@ También publica ambas con `sha-<commit completo>`. El Compose de producción so
 
 En **GitHub → Settings → Secrets and variables → Actions → Variables**, configura `PUBLIC_SITE_URL=https://pixelografo.cl` y `PUBLIC_WOOCOMMERCE_URL=https://admin.pixelografo.cl`. Son URLs públicas, no secretos. Actions usa su `GITHUB_TOKEN` con permiso `packages: write` para publicar; no requiere un token personal para ese paso.
 
-Antes del primer despliegue, espera a que el workflow **Verify and publish Pixelógrafo images** termine correctamente. En Coolify registra el acceso privado a GHCR en **Servers → tu servidor → Registries** (o **Registries**), con registro `ghcr.io`, usuario `cristian-dinamarca` y un token personal clásico de GitHub con permiso `read:packages` y acceso a ambos paquetes. En versiones sin esa pantalla, ejecuta `docker login ghcr.io` en el servidor con el usuario SSH que usa Coolify. No guardes ese token en el Compose ni en Git.
+Antes del primer despliegue, espera a que el workflow **Verifica, publica y despliega Pixelógrafo** termine correctamente. En Coolify registra el acceso privado a GHCR en **Servers → tu servidor → Registries** (o **Registries**), con registro `ghcr.io`, usuario `cristian-dinamarca` y un token personal clásico de GitHub con permiso `read:packages` y acceso a ambos paquetes. En versiones sin esa pantalla, ejecuta `docker login ghcr.io` en el servidor con el usuario SSH que usa Coolify. No guardes ese token en el Compose ni en Git.
 
 Referencias: [publicación en GHCR](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry) y [acceso a registros privados desde Coolify](https://coolify.io/docs/applications/builds/docker-registries).
+
+## Despliegue automático desde Actions
+
+El último paso del workflow solicita el despliegue mediante el webhook autenticado de Coolify, después de verificar y publicar ambas imágenes. Configura en **GitHub → Settings → Secrets and variables → Actions → Secrets**:
+
+- `COOLIFY_WEBHOOK`: copia **Deploy webhook URL** desde **Webhooks** de esta aplicación en Coolify.
+- `COOLIFY_TOKEN`: crea un token de API con permiso **Deploy** en **Keys & Tokens → API Tokens** de Coolify.
+
+En una instancia propia, habilita el acceso API si está desactivado. No publiques estos valores ni los agregues al repositorio. El endpoint debe ser accesible desde los runners de GitHub.
+
+Desactiva el despliegue directo por push de Coolify para que no se adelante a la publicación. Mantén `IMAGE_TAG=main` para seguir las imágenes que publica este workflow; si fijas una etiqueta `sha-...`, el webhook seguirá desplegando esa versión hasta que cambies la variable.
+
+Si faltan secretos o el endpoint devuelve un error, Actions falla en el paso de despliegue y conserva las imágenes ya publicadas. Una respuesta HTTP correcta confirma que Coolify aceptó la solicitud, no que los contenedores terminaron de arrancar: revisa el resultado final en Coolify.
+
+Referencia: [GitHub Actions con Coolify](https://coolify.io/docs/applications/sources/github/actions).
 
 ## Configurar en Coolify
 
@@ -61,7 +76,7 @@ Límites predeterminados: web `768m`, WordPress `768m`, MariaDB `512m`. Puedes c
 
 ## Actualizar
 
-Haz push, espera a que Actions termine y luego despliega desde Coolify. GitHub Actions comprueba Node, Compose, imagen web e instalación nueva de WordPress/WooCommerce antes de publicar ambas imágenes. No actives un despliegue inmediato por push que se adelante a la publicación: ese despliegue podría descargar la versión anterior de `main`.
+Haz push: Actions verifica y publica las imágenes y luego solicita el despliegue en Coolify mediante el webhook configurado. GitHub Actions comprueba Node, Compose, imagen web e instalación nueva de WordPress/WooCommerce antes de publicar ambas imágenes. No actives un despliegue inmediato por push que se adelante a la publicación: ese despliegue podría descargar la versión anterior de `main`.
 
 Por defecto `IMAGE_TAG=main` descarga la última versión verificada en cada despliegue. Para fijar una versión o volver a una anterior, configura en Coolify `IMAGE_TAG=sha-<commit completo publicado>` y vuelve a desplegar; se selecciona la misma versión para web y WordPress. Volver a una imagen anterior no revierte migraciones de la base de datos. Para actualizar WordPress o WooCommerce de una instalación existente, haz backup y usa sus actualizaciones de administración/WP-CLI; el volumen conserva las versiones instaladas. Los plugins propios se actualizan con la imagen del proyecto.
 
