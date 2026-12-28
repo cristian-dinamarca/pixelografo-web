@@ -49,7 +49,7 @@ Referencia: [GitHub Actions con Coolify](https://coolify.io/docs/applications/so
    | `DB_ROOT_PASSWORD` | Otra contraseña larga y única para root de MariaDB; marcar secreta |
 
    Las dos URLs públicas deben coincidir con las variables de GitHub. Astro las incorpora durante la compilación en Actions: **si cambian, actualízalas también en GitHub y ejecuta de nuevo el workflow**. Nunca pongas claves en variables `PUBLIC_`. Las contraseñas permanecen en Coolify, no en Git. Los valores del administrador solo se usan al instalar: cambiarlos después no cambia la cuenta existente. Cambiar contraseñas de MariaDB requiere actualizar también la base de datos, no basta editar la variable.
-4. Asocia el dominio de la tienda al servicio `web`, puerto **3000** (`https://tienda.example.com:3000` en Domains), y el subdominio de backend a `wordpress`, puerto **80** (`https://backend.example.com:80`). En las variables `PUBLIC_`, las URLs van sin estos puertos internos.
+4. Asocia el dominio de la tienda al servicio `web`, puerto **3000** (`https://tienda.example.com:3000` en Domains), y el subdominio de backend a `wordpress`, puerto **3000** (`https://backend.example.com:3000`). En las variables `PUBLIC_`, las URLs van sin estos puertos internos.
 5. Apunta ambos dominios al VPS y habilita HTTPS en el proxy de Coolify. El Compose no publica puertos del host, y la base de datos no lleva dominio.
 6. Cuando las imágenes estén publicadas y el servidor autenticado en GHCR, despliega. MariaDB debe estar saludable antes de que WordPress instale el sitio; Apache se inicia después de instalar y activar los plugins. El primer inicio tarda más.
 7. Accede a `https://backend.example.com/wp-admin/` con el usuario nuevo. Verifica enlaces permanentes, país, moneda, impuestos y despacho. La instalación configura CLP, cero decimales, Chile/RM y America/Santiago; el catálogo empieza vacío.
@@ -65,6 +65,14 @@ Flujo de dominio y puertos: [documentación de Docker Compose de Coolify](https:
 - Instalación idempotente: al reiniciar no vuelve a crear el administrador ni reinicia los ajustes. Los plugins propios se sincronizan desde la imagen en cada inicio. Los productos, medios y pedidos permanecen en los volúmenes.
 - No activa un medio de pago ni SMTP. **Configura y prueba el correo transaccional y Webpay antes de aceptar compras**. El acceso por código requiere que WordPress pueda entregar correo. Para Webpay instala el plugin oficial y configura tus credenciales, modo de integración/producción y retornos. Los secretos no forman parte de la imagen.
 - El backend queda con `blog_public=0` para desalentar indexación, aunque sus endpoints de catálogo y contenido siguen siendo públicos. El frontend es el sitio orientado a clientes.
+
+## Contraseña temporal del sitio
+
+En las variables de entorno del servicio `web` en Coolify, configura `SITE_ACCESS_PASSWORD` como secreto disponible en runtime. Usa una contraseña larga y única (al menos 16 caracteres). El Compose la pasa al contenedor sin incorporarla a la imagen: no la configures como variable `PUBLIC_`, ni la guardes en GitHub o Git. Despliega para aplicar el cambio.
+
+Con un valor no vacío, `/acceso` solicita la contraseña antes de servir cualquier página o API de Astro. Una cookie firmada, HttpOnly y Secure en producción recuerda el acceso por 30 días; no se prolonga al navegar. Cambiar la contraseña invalida las cookies existentes. Hay un límite de diez intentos fallidos por dirección de conexión cada quince minutos, almacenado en memoria del proceso; se reinicia al reiniciar el contenedor. El healthcheck `/api/health` sigue público.
+
+Para publicar la tienda, deja `SITE_ACCESS_PASSWORD` vacío y vuelve a desplegar. Esta protección cubre el sitio Astro, no el acceso directo al backend WordPress, sus endpoints ni los archivos estáticos públicos. Mientras esté activa, las respuestas de Astro llevan `noindex` y `no-store`.
 
 ## Persistencia y recursos
 

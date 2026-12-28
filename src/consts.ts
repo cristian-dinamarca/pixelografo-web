@@ -10,6 +10,7 @@ export const SITE_LOCALE = "es-CL";
 /** Routes excluded from search and the sitemap. Surrounding slashes are ignored. */
 export const NOINDEX_ROUTES: string[] = [
   "/404",
+  "/acceso",
   "/login",
   "/registro",
   "/carrito",
