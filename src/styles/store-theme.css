@@ -681,18 +681,107 @@ body.store-layout_wrap {
   align-items: center;
   gap: 16px;
 }
+.store-utility-page.store-help-page {
+  padding: 0;
+  border: 0;
+}
+.store-help-page > h1 {
+  text-align: center;
+}
 .store-help-topics {
   display: grid;
   gap: 12px;
 }
 .store-help-topics details {
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 12px;
+  position: relative;
+  isolation: isolate;
+  interpolate-size: allow-keywords;
+  padding: 12px clamp(20px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.store-help-topics details::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--editorial-gradient);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 450ms ease;
+}
+.store-help-topics details[open] {
+  padding-bottom: 32px;
+}
+.store-help-topics details[open]::before {
+  opacity: 1;
+}
+.store-help-topics details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  content-visibility: hidden;
+  transition:
+    block-size 450ms ease,
+    content-visibility 450ms allow-discrete;
+}
+.store-help-topics details[open]::details-content {
+  block-size: auto;
+  content-visibility: visible;
 }
 .store-help-topics summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   cursor: pointer;
-  padding-block: 14px;
+  padding-block: 8px;
+  list-style: none;
+  font-size: clamp(1.125rem, 2.2vw, 1.5rem);
+  line-height: 1.35;
   font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.store-help-topics summary::-webkit-details-marker {
+  display: none;
+}
+.store-help-topics summary::after {
+  content: "";
+  flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-3px) rotate(45deg);
+  transition: transform 450ms ease;
+}
+.store-help-topics details[open] > summary {
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid #252d2b33;
+}
+.store-help-topics details[open] > summary::after {
+  transform: translateY(3px) rotate(225deg);
+}
+.store-help-topics details > p {
+  max-width: 75ch;
+  margin-block: 0;
+  padding-top: 12px;
+  line-height: 1.65;
+}
+.store-help-topics details > a {
+  margin-top: 12px;
+}
+.store-help-topics details a.reference-button {
+  text-decoration: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .store-help-topics details::before,
+  .store-help-topics details::details-content,
+  .store-help-topics summary::after {
+    transition: none;
+  }
 }
 .store-help-topics details a {
   display: inline-flex;
@@ -1792,7 +1881,7 @@ body.store-layout_wrap {
     .card_wrap.product:not(.compact) .card_actions > .button_wrap,
     .store-catalog_pagination .button_wrap[aria-current],
     .store-cart_remove
-  ) {
+  ):not(.store-catalog_pagination .button_wrap) {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -2332,16 +2421,38 @@ body.store-layout_wrap {
     display: none;
   }
 }
-.shop-footer-brand > .reference-button {
+.shop-footer-brand > .reference-button,
+.store-help-topics .reference-button {
   background: var(--ink);
   color: #fff !important;
   border-color: var(--ink);
   border-radius: 999px;
 }
-.shop-footer-brand > .reference-button:hover {
+.shop-footer-brand > .reference-button:hover,
+.store-help-topics .reference-button:hover {
   background: #fff;
   color: var(--ink) !important;
   border-color: #fff;
+}
+
+.store-help-topics .reference-button {
+  width: fit-content;
+  min-width: 0;
+  transition:
+    background-color 450ms ease,
+    color 450ms ease,
+    border-color 450ms ease;
+}
+.store-help-topics .reference-button:is(:hover, :focus-visible) {
+  background: var(--palette-peach);
+  color: var(--ink) !important;
+  border-color: var(--palette-peach);
+  filter: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .store-help-topics .reference-button {
+    transition: none;
+  }
 }
 
 #inspiracion > .collection-story {
@@ -2398,6 +2509,7 @@ body.store-layout_wrap {
   }
 }
 .store-layout_wrap .shop-footer-brand > .reference-button,
+.store-layout_wrap .store-help-topics .reference-button,
 .store-layout_wrap
   .card_wrap.product:not(.compact)
   .card_actions
