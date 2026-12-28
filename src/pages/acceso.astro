@@ -80,53 +80,38 @@ if (Astro.request.method === "POST") {
     <title>Acceso privado · Pixelógrafo</title>
   </head>
   <body>
-    <header><span class="brand">PIXELÓGRAFO</span></header>
     <main>
-      <section aria-labelledby="access-title">
-        <div class="copy">
-          <p class="intro">Estamos preparando algo nuevo.</p>
-          <h1 id="access-title">Las buenas ideas<br />toman forma.</h1>
-          <p class="description">
-            Muy pronto, un lugar para encontrar los materiales de tu próxima
-            idea.
-          </p>
-        </div>
-        <div class="access">
-          <h2>Accede al sitio</h2>
-          <p>Si tienes la contraseña, puedes entrar a conocerlo.</p>
-          <form
-            method="post"
-            action={"/acceso?next=" + encodeURIComponent(destination)}
-          >
-            <label for="site-password">Contraseña de acceso</label>
-            <input
-              id="site-password"
-              type="password"
-              name="password"
-              required
-              autocomplete="current-password"
-              maxlength="512"
-              aria-invalid={error ? "true" : undefined}
-              aria-describedby={error
-                ? "access-error access-duration"
-                : "access-duration"}
-            />
-            {
-              error && (
-                <p id="access-error" role="alert" class="error">
-                  {error}
-                </p>
-              )
-            }
-            <button type="submit">Entrar al sitio</button>
-            <p id="access-duration" class="hint">
-              Recordaremos tu acceso durante 30 días en este navegador.
+      <form
+        class="access"
+        method="post"
+        action={"/acceso?next=" + encodeURIComponent(destination)}
+      >
+        <label for="site-password">Contraseña de acceso</label>
+        <input
+          id="site-password"
+          type="password"
+          name="password"
+          required
+          autocomplete="current-password"
+          maxlength="512"
+          aria-invalid={error ? "true" : undefined}
+          aria-describedby={error
+            ? "access-error access-duration"
+            : "access-duration"}
+        />
+        {
+          error && (
+            <p id="access-error" role="alert" class="error">
+              {error}
             </p>
-          </form>
-        </div>
-      </section>
+          )
+        }
+        <button type="submit">Entrar al sitio</button>
+        <p id="access-duration" class="hint">
+          Recordaremos tu acceso durante 30 días en este navegador.
+        </p>
+      </form>
     </main>
-    <footer>Materiales para ideas que no se quedan quietas.</footer>
   </body>
 </html>
 <style>
@@ -140,68 +125,20 @@ if (Astro.request.method === "POST") {
     font-family: "Inter", sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  header {
-    padding: 30px clamp(24px, 6vw, 100px);
-    border-bottom: 1px solid #e5e3df;
-  }
-  .brand {
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -1.3px;
-  }
   main {
-    min-height: calc(100svh - 165px);
+    min-height: 100svh;
     display: grid;
-    align-items: center;
-    padding: 60px clamp(24px, 6vw, 100px);
-  }
-  section {
-    max-width: 1200px;
-    width: 100%;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 1.15fr 1fr;
-    align-items: center;
-    gap: clamp(40px, 7vw, 110px);
-  }
-  .copy {
-    padding: clamp(30px, 5vw, 70px) 0;
-  }
-  .intro {
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 0 0 24px;
-  }
-  h1 {
-    font-size: clamp(38px, 4.8vw, 68px);
-    font-weight: 700;
-    letter-spacing: -0.055em;
-    line-height: 1.06;
-    margin: 0 0 26px;
-  }
-  .description {
-    max-width: 380px;
-    font-size: 17px;
-    line-height: 1.65;
-    margin: 0;
+    place-items: center;
+    padding: 24px;
   }
   .access {
-    padding: clamp(26px, 4vw, 48px);
-    border-radius: 25px;
+    width: 100%;
+    max-width: 440px;
+    padding: clamp(24px, 5vw, 40px);
+    border-radius: 10px;
     background:
       radial-gradient(ellipse at 100% 0%, #b7c8ff 0%, transparent 65%),
       radial-gradient(ellipse at 20% 100%, #ffcaaf 0%, transparent 75%), #faf4ee;
-  }
-  h2 {
-    font-size: 25px;
-    letter-spacing: -0.03em;
-    margin: 0 0 12px;
-  }
-  .access > p {
-    font-size: 15px;
-    line-height: 1.6;
-    margin: 0 0 30px;
-    max-width: 32ch;
   }
   label {
     display: block;
@@ -224,7 +161,7 @@ if (Astro.request.method === "POST") {
     width: 100%;
     min-height: 52px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 10px;
     background: #252d2b;
     color: #fff;
     margin-top: 18px;
@@ -252,39 +189,6 @@ if (Astro.request.method === "POST") {
     font-size: 14px;
     line-height: 1.5;
     margin: 12px 0 0;
-  }
-  footer {
-    padding: 22px 24px;
-    font-size: 12px;
-    text-align: center;
-    border-top: 1px solid #e5e3df;
-  }
-  @media (max-width: 700px) {
-    header {
-      padding-top: 24px;
-      padding-bottom: 24px;
-    }
-    main {
-      padding-top: 40px;
-      padding-bottom: 40px;
-    }
-    section {
-      grid-template-columns: 1fr;
-      gap: 32px;
-      max-width: 480px;
-    }
-    .copy {
-      padding: 0;
-    }
-    h1 {
-      font-size: clamp(37px, 8.5vw, 54px);
-    }
-    .intro {
-      margin-bottom: 18px;
-    }
-    .description {
-      font-size: 15px;
-    }
   }
   @media (prefers-reduced-motion: reduce) {
     button {
