@@ -67,7 +67,7 @@ jobs:
 
       - name: Build Docker image
         run: |
-          docker build --tag pixelografo-web:ci \
+          docker build --provenance=false --sbom=false --tag pixelografo-web:ci \
             --build-arg PUBLIC_SITE_URL="$PUBLIC_SITE_URL" \
             --build-arg PUBLIC_WOOCOMMERCE_URL="$PUBLIC_WOOCOMMERCE_URL" \
             --label org.opencontainers.image.source="https://github.com/$GITHUB_REPOSITORY" \
@@ -99,7 +99,7 @@ jobs:
           WORDPRESS_ADMIN_PASSWORD: ci-only-admin-password
           WORDPRESS_ADMIN_EMAIL: ci@example.com
         run: |
-          docker build --file docker/wordpress/Dockerfile --tag pixelografo-wordpress:ci \
+          docker build --provenance=false --sbom=false --file docker/wordpress/Dockerfile --tag pixelografo-wordpress:ci \
             --label org.opencontainers.image.source="https://github.com/$GITHUB_REPOSITORY" \
             --label org.opencontainers.image.revision="$GITHUB_SHA" .
           export COMPOSE_FILE=docker-compose.yml:.github/compose.ci.yml
@@ -114,11 +114,16 @@ jobs:
       - name: Publish verified images to GHCR
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
           trap 'docker logout ghcr.io' EXIT
           owner="${GITHUB_REPOSITORY_OWNER,,}"
+          for component in web wordpress; do
+            gh api "users/$owner/packages/container/pixelografo-$component" \
+              --jq '{name, visibility, repository: .repository.full_name}' || true
+          done
           for component in web wordpress; do
             image="ghcr.io/$owner/pixelografo-$component"
             docker tag "pixelografo-$component:ci" "$image:sha-$GITHUB_SHA"
