@@ -1,5 +1,4 @@
 ---
-import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
 import Button from "@/components/Button.astro";
@@ -13,8 +12,8 @@ const { render = true } = Astro.props;
 {
   render && (
     <section class="store-unavailable_section" role="status">
-      <ContentWrapper>
-        <Heading tag="h2" class="margin-top-4 margin-bottom-2" variant="h4">
+      <div class="store-unavailable_content">
+        <Heading tag="h1" variant="h4">
           La tienda no está disponible en este momento
         </Heading>
         <Paragraph>
@@ -22,12 +21,36 @@ const { render = true } = Astro.props;
         </Paragraph>
         <Button
           element="link"
-          class="margin-top-4"
+          emphasis="dark"
           href={Astro.url.pathname + Astro.url.search}
         >
           Volver a intentar
         </Button>
-      </ContentWrapper>
+      </div>
     </section>
   )
 }
+
+<style>
+  .store-unavailable_section {
+    display: grid;
+    place-items: center;
+    min-height: 60svh;
+    padding: 48px var(--page-gutter, 24px);
+    text-align: center;
+  }
+  .store-unavailable_content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    width: min(100%, 42rem);
+  }
+  .store-unavailable_content :global(.heading),
+  .store-unavailable_content :global(p) {
+    margin: 0;
+  }
+  .store-unavailable_content :global(.button_wrap) {
+    margin-top: 8px;
+  }
+</style>

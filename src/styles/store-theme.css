@@ -32,6 +32,7 @@
   --radius-small: 4px;
   --radius-main: 4px;
   --control-height: 44px;
+  --reference-button-height: 48px;
   /* Match the original cart checkout action, including its responsive padding. */
   --dark-button-height: max(
     var(--control-height),
@@ -687,6 +688,7 @@ body.store-layout_wrap {
 }
 .store-help-page > h1 {
   text-align: center;
+  margin-bottom: clamp(32px, 4vw, 48px);
 }
 .store-help-topics {
   display: grid;
@@ -771,7 +773,7 @@ body.store-layout_wrap {
   line-height: 1.65;
 }
 .store-help-topics details > a {
-  margin-top: 12px;
+  margin-top: 24px;
 }
 .store-help-topics details a.reference-button {
   text-decoration: none;
@@ -2515,9 +2517,17 @@ body.store-layout_wrap {
   .card_actions
   > .button_wrap {
   box-sizing: border-box;
-  height: 48px !important;
-  min-height: 48px !important;
+  height: var(--reference-button-height) !important;
+  min-height: var(--reference-button-height) !important;
   padding-block: 0 !important;
+}
+/* The shared dark-action rule has higher specificity; keep its computed height
+   aligned with the footer action inside product cards as well. */
+.store-layout_wrap
+  .card_wrap.product:not(.compact)
+  .card_actions
+  > .button_wrap {
+  --dark-button-height: var(--reference-button-height);
 }
 .shop-actions a[href="/favoritos"] > svg {
   width: 26px;

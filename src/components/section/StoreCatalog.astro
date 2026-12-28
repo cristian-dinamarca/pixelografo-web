@@ -112,296 +112,298 @@ const pages = Array.from(new Set([1, page - 1, page, page + 1, totalPages]))
 ---
 
 {
-  render && (
-    <Section class="store-catalog_wrap padding-top-7" paddingTop="none">
-      <header class="store-catalog_store-heading margin-bottom-0">
-        <Heading tag="h1" variant="h2">
-          {pageTitle}
-        </Heading>
-      </header>
-      <StoreUnavailable render={loadError} />
-      {!loadError && (
-        <div class="catalog-shortcuts">
-          <a href="#catalog-sort-trigger">Filtrar y ordenar</a>
-          <a href="#catalog-results">Ver productos</a>
-        </div>
-      )}
-      <div class="store-catalog_layout margin-top-6">
-        <aside
-          data-scroll-reveal
-          data-scroll-reveal-panel
-          class="store-catalog_filters radius-small"
-          id="catalog-filters"
-          aria-label="Filtrar productos"
-        >
-          <Form
-            submission="native"
-            method="get"
-            action="/tienda"
-            class="store-catalog_sort"
+  render &&
+    (loadError ? (
+      <StoreUnavailable />
+    ) : (
+      <Section class="store-catalog_wrap padding-top-7" paddingTop="none">
+        <header class="store-catalog_store-heading margin-bottom-0">
+          <Heading tag="h1" variant="h2">
+            {pageTitle}
+          </Heading>
+        </header>
+        {!loadError && (
+          <div class="catalog-shortcuts">
+            <a href="#catalog-sort-trigger">Filtrar y ordenar</a>
+            <a href="#catalog-results">Ver productos</a>
+          </div>
+        )}
+        <div class="store-catalog_layout margin-top-6">
+          <aside
+            data-scroll-reveal
+            data-scroll-reveal-panel
+            class="store-catalog_filters radius-small"
+            id="catalog-filters"
+            aria-label="Filtrar productos"
           >
-            {search && <input type="hidden" name="search" value={search} />}
-            <AccordionItem
-              heading={
-                sortOptions.find((option) => option.value === sort)?.label ||
-                "Ordenar"
-              }
-              summaryId="catalog-sort-trigger"
-              aria-label="Ordenar productos"
-              headingClass="text-style-h6"
-              data-filter-panel="sort"
-              name="catalog-filter"
-              headingTag="h2"
-              class="store-catalog_filter-group"
+            <Form
+              submission="native"
+              method="get"
+              action="/tienda"
+              class="store-catalog_sort"
             >
-              <fieldset class="store-catalog_sort-options">
-                <legend class="sr-only">Ordenar por</legend>
-                {sortOptions.map((option) => (
-                  <Choice
-                    type="radio"
-                    name="sort"
-                    value={option.value}
-                    checked={sort === option.value}
-                  >
-                    {option.label}
-                  </Choice>
-                ))}
-              </fieldset>
-            </AccordionItem>
-            <AccordionItem
-              heading="Categorías"
-              headingClass="text-style-h6"
-              data-filter-panel="category"
-              name="catalog-filter"
-              data-filter-active={Boolean(category)}
-              headingTag="h2"
-              class="store-catalog_filter-group"
-            >
-              <fieldset class="store-catalog_category-options">
-                <legend class="sr-only">Filtrar por categoría</legend>
-                <Choice
-                  type="radio"
-                  name="category"
-                  value=""
-                  checked={!category}
-                  class="store-catalog_category-choice"
-                >
-                  Ver todo
-                </Choice>
-                {categories.map((item) => (
+              {search && <input type="hidden" name="search" value={search} />}
+              <AccordionItem
+                heading={
+                  sortOptions.find((option) => option.value === sort)?.label ||
+                  "Ordenar"
+                }
+                summaryId="catalog-sort-trigger"
+                aria-label="Ordenar productos"
+                headingClass="text-style-h6"
+                data-filter-panel="sort"
+                name="catalog-filter"
+                headingTag="h2"
+                class="store-catalog_filter-group"
+              >
+                <fieldset class="store-catalog_sort-options">
+                  <legend class="sr-only">Ordenar por</legend>
+                  {sortOptions.map((option) => (
+                    <Choice
+                      type="radio"
+                      name="sort"
+                      value={option.value}
+                      checked={sort === option.value}
+                    >
+                      {option.label}
+                    </Choice>
+                  ))}
+                </fieldset>
+              </AccordionItem>
+              <AccordionItem
+                heading="Categorías"
+                headingClass="text-style-h6"
+                data-filter-panel="category"
+                name="catalog-filter"
+                data-filter-active={Boolean(category)}
+                headingTag="h2"
+                class="store-catalog_filter-group"
+              >
+                <fieldset class="store-catalog_category-options">
+                  <legend class="sr-only">Filtrar por categoría</legend>
                   <Choice
                     type="radio"
                     name="category"
-                    value={item.slug}
-                    checked={
-                      category === item.slug || category === String(item.id)
-                    }
+                    value=""
+                    checked={!category}
                     class="store-catalog_category-choice"
                   >
-                    {`${item.name} (${item.count})`}
+                    Ver todo
                   </Choice>
-                ))}
-              </fieldset>
-            </AccordionItem>
-            <AccordionItem
-              heading="Precio"
-              headingClass="text-style-h6"
-              data-filter-panel="price"
-              name="catalog-filter"
-              data-filter-active={Boolean(minPrice || maxPrice)}
-              headingTag="h2"
-              class="store-catalog_filter-group price"
-            >
-              <p id="catalog-price-help" class="sr-only">
-                Precios en pesos chilenos. Deja el campo vacío para no
-                establecer ese límite.
-              </p>
-              <div class="store-catalog_prices">
-                <div class="field">
-                  <span class="field-label" id="catalog-min-label">
-                    Mínimo
-                  </span>
-                  <Input
-                    externalLabel
-                    name="min_price"
-                    id="catalog-min-price"
-                    aria-label="Precio mínimo"
-                    aria-describedby="catalog-price-help"
-                    aria-labelledby="catalog-min-label"
-                    variant="text"
-                    inputmode="numeric"
-                    autocomplete="off"
-                    placeholder="$1.000"
-                    value={formatPrice(minPrice)}
-                    data-price-input
-                  />
+                  {categories.map((item) => (
+                    <Choice
+                      type="radio"
+                      name="category"
+                      value={item.slug}
+                      checked={
+                        category === item.slug || category === String(item.id)
+                      }
+                      class="store-catalog_category-choice"
+                    >
+                      {`${item.name} (${item.count})`}
+                    </Choice>
+                  ))}
+                </fieldset>
+              </AccordionItem>
+              <AccordionItem
+                heading="Precio"
+                headingClass="text-style-h6"
+                data-filter-panel="price"
+                name="catalog-filter"
+                data-filter-active={Boolean(minPrice || maxPrice)}
+                headingTag="h2"
+                class="store-catalog_filter-group price"
+              >
+                <p id="catalog-price-help" class="sr-only">
+                  Precios en pesos chilenos. Deja el campo vacío para no
+                  establecer ese límite.
+                </p>
+                <div class="store-catalog_prices">
+                  <div class="field">
+                    <span class="field-label" id="catalog-min-label">
+                      Mínimo
+                    </span>
+                    <Input
+                      externalLabel
+                      name="min_price"
+                      id="catalog-min-price"
+                      aria-label="Precio mínimo"
+                      aria-describedby="catalog-price-help"
+                      aria-labelledby="catalog-min-label"
+                      variant="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="$1.000"
+                      value={formatPrice(minPrice)}
+                      data-price-input
+                    />
+                  </div>
+                  <div class="field">
+                    <span class="field-label" id="catalog-max-label">
+                      Máximo
+                    </span>
+                    <Input
+                      externalLabel
+                      name="max_price"
+                      id="catalog-max-price"
+                      aria-label="Precio máximo"
+                      aria-describedby="catalog-price-help"
+                      aria-labelledby="catalog-max-label"
+                      variant="text"
+                      inputmode="numeric"
+                      autocomplete="off"
+                      placeholder="$1.000.000"
+                      value={formatPrice(maxPrice)}
+                      data-price-input
+                    />
+                  </div>
                 </div>
-                <div class="field">
-                  <span class="field-label" id="catalog-max-label">
-                    Máximo
-                  </span>
-                  <Input
-                    externalLabel
-                    name="max_price"
-                    id="catalog-max-price"
-                    aria-label="Precio máximo"
-                    aria-describedby="catalog-price-help"
-                    aria-labelledby="catalog-max-label"
-                    variant="text"
-                    inputmode="numeric"
-                    autocomplete="off"
-                    placeholder="$1.000.000"
-                    value={formatPrice(maxPrice)}
-                    data-price-input
-                  />
-                </div>
-              </div>
-              <Button type="submit" class="store-catalog_apply width-full">
-                Aplicar filtros
-              </Button>
-              {(minPrice || maxPrice) && (
-                <Button
-                  element="link"
-                  variant="link"
-                  href={categoryHref(category).replace(
-                    /&(?:min_price|max_price)=[^&]*/g,
-                    "",
-                  )}
-                >
-                  Quitar filtro de precio
+                <Button type="submit" class="store-catalog_apply width-full">
+                  Aplicar filtros
                 </Button>
-              )}
-            </AccordionItem>
-          </Form>
-          {!loadError && total > 0 && (
-            <Paragraph class="store-catalog_count">
-              Mostrando {(page - 1) * 12 + 1}–
-              {(page - 1) * 12 + products.length} de {total} productos
-            </Paragraph>
-          )}
-        </aside>
-        <div
-          class="store-catalog_feedback"
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          hidden
-        >
-          <span data-catalog-message />
-          <button type="button" data-catalog-retry hidden>
-            Reintentar
-          </button>
-        </div>
-        <div
-          class="store-catalog_results"
-          id="catalog-results"
-          tabindex="-1"
-          aria-label="Productos del catálogo"
-          data-catalog-page={page}
-          data-catalog-valid={!loadError}
-        >
-          {activeFilters.some((filter) => filter.key !== "sort") && (
-            <div
-              class="store-catalog_active-filters"
-              role="group"
-              aria-label="Filtros activos"
-            >
-              {activeFilters
-                .filter((filter) => filter.key !== "sort")
-                .map((filter, index) => (
-                  <a
-                    style={`--filter-index: ${index}`}
-                    class="store-catalog_filter-chip align-items-center justify-content-between radius-small"
-                    href={removeFilterHref(filter.key)}
-                    aria-label={`Quitar filtro: ${filter.label}`}
-                  >
-                    <span>{filter.label}</span>
-                    <span aria-hidden="true">×</span>
-                  </a>
-                ))}
-            </div>
-          )}
-          {!loadError && products.length === 0 && (
-            <div class="store-empty-state">
-              <Paragraph>
-                {search
-                  ? "No encontramos productos para esta búsqueda."
-                  : "No hay productos para mostrar."}
-              </Paragraph>
-              {activeFilters.length > 0 && (
-                <a
-                  href={
-                    search
-                      ? `/tienda?search=${encodeURIComponent(search)}`
-                      : "/tienda"
-                  }
-                >
-                  Quitar filtros
-                </a>
-              )}
-              {(search || activeFilters.length === 0) && (
-                <a href="/tienda">Ver todo el catálogo</a>
-              )}
-            </div>
-          )}
-          <ProductGrid products={products} />
-          {!loadError && totalPages > 1 && (
-            <nav
-              class="store-catalog_pagination justify-content-center align-items-center margin-top-5"
-              aria-label="Páginas de productos"
-            >
-              <ul>
-                {page > 1 && (
-                  <li>
-                    <Button
-                      element="link"
-                      emphasis="secondary"
-                      href={pageHref(page - 1)}
-                      rel="prev"
-                      aria-label="Página anterior"
-                    >
-                      <span aria-hidden="true">←</span>
-                      <span>Anterior</span>
-                    </Button>
-                  </li>
-                )}
-                {pages.map((value, index) => (
-                  <li>
-                    {index > 0 && value - pages[index - 1] > 1 && (
-                      <span aria-hidden="true">…</span>
+                {(minPrice || maxPrice) && (
+                  <Button
+                    element="link"
+                    variant="link"
+                    href={categoryHref(category).replace(
+                      /&(?:min_price|max_price)=[^&]*/g,
+                      "",
                     )}
-                    <Button
-                      element="link"
-                      emphasis={value === page ? "dark" : "secondary"}
-                      href={pageHref(value)}
-                      aria-current={value === page ? "page" : undefined}
-                      aria-label={`Página ${value}`}
-                    >
-                      {value}
-                    </Button>
-                  </li>
-                ))}
-                {page < totalPages && (
-                  <li>
-                    <Button
-                      element="link"
-                      emphasis="secondary"
-                      href={pageHref(page + 1)}
-                      rel="next"
-                      aria-label="Página siguiente"
-                    >
-                      <span>Siguiente</span>
-                      <span aria-hidden="true">→</span>
-                    </Button>
-                  </li>
+                  >
+                    Quitar filtro de precio
+                  </Button>
                 )}
-              </ul>
-            </nav>
-          )}
+              </AccordionItem>
+            </Form>
+            {!loadError && total > 0 && (
+              <Paragraph class="store-catalog_count">
+                Mostrando {(page - 1) * 12 + 1}–
+                {(page - 1) * 12 + products.length} de {total} productos
+              </Paragraph>
+            )}
+          </aside>
+          <div
+            class="store-catalog_feedback"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            hidden
+          >
+            <span data-catalog-message />
+            <button type="button" data-catalog-retry hidden>
+              Reintentar
+            </button>
+          </div>
+          <div
+            class="store-catalog_results"
+            id="catalog-results"
+            tabindex="-1"
+            aria-label="Productos del catálogo"
+            data-catalog-page={page}
+            data-catalog-valid={!loadError}
+          >
+            {activeFilters.some((filter) => filter.key !== "sort") && (
+              <div
+                class="store-catalog_active-filters"
+                role="group"
+                aria-label="Filtros activos"
+              >
+                {activeFilters
+                  .filter((filter) => filter.key !== "sort")
+                  .map((filter, index) => (
+                    <a
+                      style={`--filter-index: ${index}`}
+                      class="store-catalog_filter-chip align-items-center justify-content-between radius-small"
+                      href={removeFilterHref(filter.key)}
+                      aria-label={`Quitar filtro: ${filter.label}`}
+                    >
+                      <span>{filter.label}</span>
+                      <span aria-hidden="true">×</span>
+                    </a>
+                  ))}
+              </div>
+            )}
+            {!loadError && products.length === 0 && (
+              <div class="store-empty-state">
+                <Paragraph>
+                  {search
+                    ? "No encontramos productos para esta búsqueda."
+                    : "No hay productos para mostrar."}
+                </Paragraph>
+                {activeFilters.length > 0 && (
+                  <a
+                    href={
+                      search
+                        ? `/tienda?search=${encodeURIComponent(search)}`
+                        : "/tienda"
+                    }
+                  >
+                    Quitar filtros
+                  </a>
+                )}
+                {(search || activeFilters.length === 0) && (
+                  <a href="/tienda">Ver todo el catálogo</a>
+                )}
+              </div>
+            )}
+            <ProductGrid products={products} />
+            {!loadError && totalPages > 1 && (
+              <nav
+                class="store-catalog_pagination justify-content-center align-items-center margin-top-5"
+                aria-label="Páginas de productos"
+              >
+                <ul>
+                  {page > 1 && (
+                    <li>
+                      <Button
+                        element="link"
+                        emphasis="secondary"
+                        href={pageHref(page - 1)}
+                        rel="prev"
+                        aria-label="Página anterior"
+                      >
+                        <span aria-hidden="true">←</span>
+                        <span>Anterior</span>
+                      </Button>
+                    </li>
+                  )}
+                  {pages.map((value, index) => (
+                    <li>
+                      {index > 0 && value - pages[index - 1] > 1 && (
+                        <span aria-hidden="true">…</span>
+                      )}
+                      <Button
+                        element="link"
+                        emphasis={value === page ? "dark" : "secondary"}
+                        href={pageHref(value)}
+                        aria-current={value === page ? "page" : undefined}
+                        aria-label={`Página ${value}`}
+                      >
+                        {value}
+                      </Button>
+                    </li>
+                  ))}
+                  {page < totalPages && (
+                    <li>
+                      <Button
+                        element="link"
+                        emphasis="secondary"
+                        href={pageHref(page + 1)}
+                        rel="next"
+                        aria-label="Página siguiente"
+                      >
+                        <span>Siguiente</span>
+                        <span aria-hidden="true">→</span>
+                      </Button>
+                    </li>
+                  )}
+                </ul>
+              </nav>
+            )}
+          </div>
         </div>
-      </div>
-    </Section>
-  )
+      </Section>
+    ))
 }
 <script>
   import { initCatalogPagination } from "@/scripts/catalog-pagination";

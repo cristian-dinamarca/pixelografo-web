@@ -99,6 +99,7 @@ import StoreCatalog from "@/components/section/StoreCatalog.astro";
 ---
 
 <Layout
+  hideBreadcrumb={loadError}
   title={search
     ? `${pageTitle} · Tienda`
     : readableCategory
