@@ -42,6 +42,10 @@
   --product-card-title-size: 1rem;
   --product-card-title-line-height: 1.4;
   --page-gutter: clamp(16px, 3.5vw, 56px);
+  /* Header, page containers and footer share the same horizontal edges. */
+  --store-content-width: 1480px;
+  --site-margin: var(--page-gutter);
+  --max-width-main: var(--store-content-width);
   --section-gap: clamp(32px, 5vw, 64px);
   --block-padding: clamp(16px, 2vw, 24px);
 }
@@ -140,7 +144,7 @@ body.store-layout_wrap {
   align-items: center;
   gap: 24px;
   padding: 20px var(--page-gutter);
-  max-width: 1600px;
+  max-width: calc(var(--store-content-width) + 2 * var(--page-gutter));
   margin: auto;
 }
 .shop-wordmark {
@@ -269,7 +273,7 @@ body.store-layout_wrap {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;
   gap: 32px;
-  max-width: 1480px;
+  max-width: var(--store-content-width);
   margin: auto;
   padding-bottom: 40px;
 }
@@ -297,7 +301,7 @@ body.store-layout_wrap {
   font-size: 0.875rem;
 }
 .shop-footer-bottom {
-  max-width: 1480px;
+  max-width: var(--store-content-width);
   margin: auto;
   padding-top: 20px;
   display: flex;
@@ -377,7 +381,7 @@ body.store-layout_wrap {
   filter: brightness(0.94);
 }
 .reference-products {
-  max-width: 1600px;
+  max-width: calc(var(--store-content-width) + 2 * var(--page-gutter));
   margin: auto;
   padding: var(--section-gap) var(--page-gutter);
 }
@@ -386,7 +390,7 @@ body.store-layout_wrap {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   padding: 0 var(--page-gutter) var(--section-gap);
-  max-width: 1600px;
+  max-width: calc(var(--store-content-width) + 2 * var(--page-gutter));
   margin: auto;
 }
 .reference-collections article {
@@ -843,7 +847,7 @@ body.store-layout_wrap {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  max-width: 1480px;
+  max-width: var(--store-content-width);
   margin: auto;
   padding-block: 32px;
   border-bottom: 1px solid var(--line);
