@@ -1,9 +1,6 @@
 FROM wordpress:cli-php8.3 AS cli
 FROM wordpress:php8.3-apache
-# Coolify routes to this internal port; Apache must listen on it too.
-RUN sed -i 's/^Listen 80$/Listen 3000/' /etc/apache2/ports.conf \
-    && sed -i 's/<VirtualHost \*:80>/<VirtualHost *:3000>/g' /etc/apache2/sites-available/*.conf
-EXPOSE 3000
+EXPOSE 80
 COPY --from=cli /usr/local/bin/wp /usr/local/bin/wp
 RUN apt-get update && apt-get install -y --no-install-recommends unzip \
     && rm -rf /var/lib/apt/lists/* \

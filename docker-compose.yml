@@ -31,7 +31,7 @@ services:
     pull_policy: always
     restart: unless-stopped
     expose:
-      - "3000"
+      - "80"
     depends_on:
       db:
         condition: service_healthy
@@ -57,7 +57,7 @@ services:
       - wordpress:/var/www/html
     mem_limit: ${WORDPRESS_MEMORY_LIMIT:-768m}
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/wp-includes/images/blank.gif"]
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:80/wp-includes/images/blank.gif"]
       interval: 30s
       timeout: 5s
       retries: 5
