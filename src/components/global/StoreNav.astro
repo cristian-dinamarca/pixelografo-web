@@ -1,5 +1,4 @@
 ---
-import { getProductCategories } from "@/lib/woocommerce/products";
 import ProductSearch from "@/components/content/ProductSearch.astro";
 import Icon from "@/components/media/Icon.astro";
 import CartIcon from "@/assets/icons/cart.svg";
@@ -18,7 +17,6 @@ const {
   cartCount = 0,
   announcement = "Materiales de arte para tus ideas",
 } = Astro.props;
-const categories = await getProductCategories(Astro).catch(() => []);
 const current = Astro.url.pathname + Astro.url.search;
 const isCurrentLink = (href: string) => {
   if (!href.startsWith("/tienda") || Astro.url.pathname !== "/tienda")
@@ -27,21 +25,14 @@ const isCurrentLink = (href: string) => {
   const category = Astro.url.searchParams.get("category");
   if (category) return target.searchParams.get("category") === category;
   if (target.searchParams.has("category")) return false;
-  const newest = Astro.url.searchParams.get("sort") === "newest";
-  return newest ? target.searchParams.get("sort") === "newest" : !target.search;
+  return !target.searchParams.has("category");
 };
 const links = [
-  ["Todo el catálogo", "/tienda"],
-  ["Novedades", "/tienda?sort=newest"],
-  ...categories
-    .filter((category) => category.parent === 0)
-    .slice(0, 5)
-    .map((category) => [
-      category.name,
-      `/tienda?category=${encodeURIComponent(category.slug)}`,
-    ]),
-  ["Inspiración", "/#inspiracion"],
-  ["Ayuda", "/ayuda"],
+  ["Todo", "/tienda"],
+  ["Desarrollo Web", "/tienda?category=desarrollo-web"],
+  ["Apps", "/tienda?category=software-y-aplicaciones"],
+  ["IA", "/tienda?category=inteligencia-artificial-y-automatizacion"],
+  ["SaaS", "/tienda?category=saas-y-plataformas-digitales"],
 ];
 ---
 

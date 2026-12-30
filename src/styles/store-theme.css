@@ -2533,6 +2533,48 @@ body.store-layout_wrap {
   width: 26px;
   height: 26px;
 }
+
+/* One interaction style for actions whose default background is dark. */
+.store-layout_wrap
+  :is(
+    .button_wrap.dark,
+    .store-primary-link,
+    .reference-hero-copy .reference-button,
+    .reference-feature-copy .reference-button,
+    .shop-footer-brand > .reference-button,
+    .store-help-topics .reference-button,
+    .store-cart_checkout,
+    .side-cart_side-cart-primary,
+    .store-checkout_pay,
+    .store-account_pay-order,
+    .product-reviews_write-review,
+    .product-reviews_wrap .primary,
+    .store-login_wrap .primary,
+    .store-recovery_recovery a,
+    .card_wrap.product:not(.compact) .card_actions > .button_wrap,
+    .store-catalog_pagination .button_wrap[aria-current]
+  ) {
+  --hover-duration: 450ms;
+  --button-background-hover: var(--palette-peach);
+  --button-text-hover: var(--ink);
+  --button-border-hover: var(--palette-peach);
+  transition:
+    background-color 450ms ease,
+    color 450ms ease,
+    border-color 450ms ease;
+
+  &:is(:hover, :focus-visible):not(:disabled, [aria-disabled="true"]) {
+    background: var(--palette-peach);
+    color: var(--ink) !important;
+    border-color: var(--palette-peach);
+    filter: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    --hover-duration: 0ms;
+    transition: none;
+  }
+}
 @media (max-width: 760px) {
   .shop-actions a[href="/favoritos"] > svg {
     width: 22px;

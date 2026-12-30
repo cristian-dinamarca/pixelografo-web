@@ -1,0 +1,89 @@
+[
+  {
+    "name": "Desarrollo web",
+    "key": "web",
+    "subcategories": [
+      "Sitios corporativos",
+      "Landing pages",
+      "Comercio electrónico",
+      "WordPress y portales",
+      "Reservas y membresías",
+      "Desarrollo a medida"
+    ]
+  },
+  {
+    "name": "Software y aplicaciones",
+    "key": "software",
+    "subcategories": [
+      "Aplicaciones web",
+      "Aplicaciones móviles",
+      "Sistemas de gestión",
+      "Aplicaciones empresariales",
+      "Integración de sistemas"
+    ]
+  },
+  {
+    "name": "SaaS y plataformas digitales",
+    "key": "saas",
+    "subcategories": [
+      "CRM",
+      "Gestión documental",
+      "Análisis y productividad",
+      "Plataformas de suscripción",
+      "Software especializado"
+    ]
+  },
+  {
+    "name": "Inteligencia artificial y automatización",
+    "key": "ia",
+    "subcategories": [
+      "Asistentes empresariales",
+      "Automatización de tareas",
+      "Procesamiento de documentos",
+      "Agentes e integraciones IA",
+      "Atención al cliente"
+    ]
+  },
+  {
+    "name": "Plugins extensiones y componentes",
+    "key": "plugins",
+    "subcategories": [
+      "Plugins WordPress",
+      "Extensiones WooCommerce",
+      "Integraciones y APIs",
+      "Componentes para desarrolladores"
+    ]
+  },
+  {
+    "name": "Productos digitales descargables",
+    "key": "digitales",
+    "subcategories": [
+      "Plantillas web",
+      "Kits de diseño UI",
+      "Recursos gráficos originales",
+      "Presentaciones digitales",
+      "Plantillas empresariales"
+    ]
+  },
+  {
+    "name": "Servicios tecnológicos",
+    "key": "servicios",
+    "subcategories": [
+      "Consultoría tecnológica",
+      "Rendimiento y mantenimiento",
+      "Migraciones",
+      "Servidores e infraestructura",
+      "Soporte y asistencia"
+    ]
+  },
+  {
+    "name": "Licencias y planes de servicio",
+    "key": "licencias",
+    "subcategories": [
+      "Planes de mantenimiento",
+      "Planes de soporte",
+      "Licencias de software propio",
+      "Acceso SaaS"
+    ]
+  }
+]

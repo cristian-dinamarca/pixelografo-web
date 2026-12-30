@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Shopify Chile · comercio electrónico",
+    "url": "https://www.shopify.com/cl/precios",
+    "lesson": "Planes por nivel operativo; separar plataforma, implementación y comisiones."
+  },
+  {
+    "title": "Webflow · sitios y plataformas",
+    "url": "https://webflow.com/pricing",
+    "lesson": "Distinguir sitios informativos, contenidos administrables y necesidades empresariales."
+  },
+  {
+    "title": "HubSpot · CRM",
+    "url": "https://www.hubspot.com/products/crm",
+    "lesson": "Segmentación por usuarios y funciones; oportunidad de implementación y capacitación."
+  },
+  {
+    "title": "Odoo · implementación",
+    "url": "https://www.odoo.com/pricing-configurator?plan=standard",
+    "lesson": "Separar acceso al software de configuración, migración y acompañamiento."
+  },
+  {
+    "title": "n8n · automatización",
+    "url": "https://n8n.io/pricing/",
+    "lesson": "Dimensionar ejecuciones, concurrencia y operación; evitar prometer uso ilimitado."
+  },
+  {
+    "title": "WooCommerce · CSV",
+    "url": "https://woocommerce.com/document/product-csv-importer-exporter/",
+    "lesson": "Productos virtuales, borradores, categorías y metadatos en importación/exportación."
+  },
+  {
+    "title": "WooCommerce · suscripciones y pasarelas",
+    "url": "https://woocommerce.com/document/subscriptions/payment-gateways/",
+    "lesson": "El cobro recurrente requiere una solución de suscripciones y pasarela compatibles."
+  },
+  {
+    "title": "Figma · recursos comerciales",
+    "url": "https://help.figma.com/hc/en-us/articles/12067637274519-About-selling-Community-resources",
+    "lesson": "La entrega de archivos y las condiciones de licencia forman parte del producto."
+  }
+]

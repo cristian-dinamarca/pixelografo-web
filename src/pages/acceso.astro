@@ -169,10 +169,16 @@ if (Astro.request.method === "POST") {
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    transition: background-color 450ms;
+    transition: background-color 450ms ease, color 450ms ease;
   }
-  button:hover {
-    background: #414c47;
+  button:is(:hover, :focus-visible) {
+    background: #e9f88f;
+    color: #252d2b;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button {
+      transition: none;
+    }
   }
   input:focus-visible,
   button:focus-visible {
