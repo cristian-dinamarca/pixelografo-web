@@ -2521,12 +2521,12 @@ body.store-layout_wrap {
   min-height: var(--reference-button-height) !important;
   padding-block: 0 !important;
 }
-/* The shared dark-action rule has higher specificity; keep its computed height
-   aligned with the footer action inside product cards as well. */
+/* Card actions use a compact height across both shared button rules. */
 .store-layout_wrap
   .card_wrap.product:not(.compact)
   .card_actions
   > .button_wrap {
+  --reference-button-height: 40px;
   --dark-button-height: var(--reference-button-height);
 }
 .shop-actions a[href="/favoritos"] > svg {
