@@ -63,6 +63,7 @@ Flujo de dominio y puertos: [documentación de Docker Compose de Coolify](https:
 - WooCommerce estable descargado al construir la imagen WordPress.
 - Plugins propios `astro-headless-auth`, `astro-woocommerce-headless-bridge` y `pixelografo-site`, versionados en este repositorio. Los dos primeros se incorporaron desde el WordPress local `tienda`.
 - Instalación idempotente: al reiniciar no vuelve a crear el administrador ni reinicia los ajustes. Los plugins propios se sincronizan desde la imagen en cada inicio. Los productos, medios y pedidos permanecen en los volúmenes.
+- Español de Chile para WordPress, WooCommerce y sus correos. Se configura una sola vez por sitio; después puedes cambiarlo en **Ajustes → Generales**.
 - No activa un medio de pago ni SMTP. **Configura y prueba el correo transaccional y Webpay antes de aceptar compras**. El acceso por código requiere que WordPress pueda entregar correo. Para Webpay instala el plugin oficial y configura tus credenciales, modo de integración/producción y retornos. Los secretos no forman parte de la imagen.
 - El backend queda con `blog_public=0` para desalentar indexación, aunque sus endpoints de catálogo y contenido siguen siendo públicos. El frontend es el sitio orientado a clientes.
 

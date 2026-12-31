@@ -110,6 +110,7 @@ jobs:
           docker compose exec -T wordpress wp --allow-root core is-installed
           docker compose exec -T --user www-data wordpress wp eval '$dir = wc_get_container()->get(\Automattic\WooCommerce\Internal\Admin\ImportExport\CSVUploadHelper::class)->get_import_dir(); if (!is_writable($dir)) { exit(1); }'
           docker compose exec -T wordpress wp --allow-root plugin is-active woocommerce astro-headless-auth astro-woocommerce-headless-bridge pixelografo-site
+          test "$(docker compose exec -T wordpress wp --allow-root eval 'echo get_locale();')" = es_CL
           docker compose exec -T wordpress wp --allow-root eval 'if (rest_do_request("/wc/store/v1/products")->get_status() !== 200) { exit(1); }'
           docker compose exec -T wordpress php -d memory_limit=512M /usr/local/bin/wp --allow-root eval-file - < tests/wordpress-security.php
           docker compose restart wordpress
