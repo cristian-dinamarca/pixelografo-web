@@ -64,8 +64,22 @@ Flujo de dominio y puertos: [documentación de Docker Compose de Coolify](https:
 - Plugins propios `astro-headless-auth`, `astro-woocommerce-headless-bridge` y `pixelografo-site`, versionados en este repositorio. Los dos primeros se incorporaron desde el WordPress local `tienda`.
 - Instalación idempotente: al reiniciar no vuelve a crear el administrador ni reinicia los ajustes. Los plugins propios se sincronizan desde la imagen en cada inicio. Los productos, medios y pedidos permanecen en los volúmenes.
 - Español de Chile para WordPress, WooCommerce y sus correos. Se configura una sola vez por sitio; después puedes cambiarlo en **Ajustes → Generales**.
-- No activa un medio de pago ni SMTP. **Configura y prueba el correo transaccional y Webpay antes de aceptar compras**. El acceso por código requiere que WordPress pueda entregar correo. Para Webpay instala el plugin oficial y configura tus credenciales, modo de integración/producción y retornos. Los secretos no forman parte de la imagen.
+- No activa un medio de pago, y el correo necesita las variables de [Correo saliente](#correo-saliente). **Configura y prueba el correo transaccional y Webpay antes de aceptar compras**. El acceso por código requiere que WordPress pueda entregar correo. Para Webpay instala el plugin oficial y configura tus credenciales, modo de integración/producción y retornos. Los secretos no forman parte de la imagen.
 - El backend queda con `blog_public=0` para desalentar indexación, aunque sus endpoints de catálogo y contenido siguen siendo públicos. El frontend es el sitio orientado a clientes.
+
+## Correo saliente
+
+El contenedor no puede enviar correos por sí solo. Sin esta configuración no llegan los códigos de acceso ni los avisos de pedidos. En **Environment Variables**, como variables de runtime:
+
+| Variable | Valor |
+| --- | --- |
+| `SMTP_HOST` | Servidor de correo saliente, por ejemplo `mail.example.com` |
+| `SMTP_PORT` | `465` (TLS directo, por defecto) o `587` (STARTTLS) |
+| `SMTP_USER` | Casilla completa que envía, por ejemplo `tienda@example.com` |
+| `SMTP_PASSWORD` | Contraseña de esa casilla; marcar secreta y literal si contiene `$` |
+| `SMTP_FROM` | Opcional: remitente, si es distinto de `SMTP_USER` |
+
+Pulsa **Redeploy** y pide un código en `/login` para comprobarlo. Si falla, el motivo aparece en los registros del servicio `wordpress`, en la línea que contiene `SMTP`.
 
 ## Contraseña temporal del sitio
 

@@ -2,9 +2,10 @@
 /**
  * Plugin Name: Pixelógrafo · Sitio web
  * Description: Contenido editorial para el sitio Astro de Pixelógrafo. Edita en Ajustes → Pixelógrafo.
- * Version: 1.0.0
+ * Version: 1.1.0
  */
 if (!defined('ABSPATH')) exit;
+require_once __DIR__ . '/smtp.php';
 function pixelografo_site_defaults() {
     return json_decode(file_get_contents(__DIR__ . '/defaults.json'), true) ?: [];
 }
