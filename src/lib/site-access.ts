@@ -4,7 +4,7 @@ export const ACCESS_COOKIE = "pixelografo_site_access";
 export const ACCESS_SECONDS = 30 * 24 * 60 * 60;
 
 export function siteAccessIsEnabled(password: string): boolean {
-  return !!password && process.env.SITE_ACCESS_ENABLED !== "false";
+  return !!password && process.env.SITE_ACCESS_ENABLED === "true";
 }
 
 export function passwordMatches(candidate: string, password: string): boolean {

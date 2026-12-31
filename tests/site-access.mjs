@@ -174,7 +174,7 @@ try {
   );
   assert.equal(locked.status, 303);
   delete process.env.SITE_ACCESS_ENABLED;
-  assert.equal(access.siteAccessIsEnabled(password), true);
+  assert.equal(access.siteAccessIsEnabled(password), false);
   delete process.env.SITE_ACCESS_PASSWORD;
   const url = new URL("https://pixelografo.cl/ayuda");
   const publicResponse = await onRequest(
