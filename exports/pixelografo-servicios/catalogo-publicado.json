@@ -1,0 +1,2936 @@
+[
+  {
+    "id": 149,
+    "name": "Fotografía de retrato",
+    "slug": "fotografia-de-retrato",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/fotografia-de-retrato/",
+    "sku": "PX-FOTO-RETRATO",
+    "global_unique_id": "",
+    "short_description": "<p>Una sesión centrada en tu expresión y personalidad, con imágenes para uso personal o profesional según lo acordado.</p>",
+    "description": "<p>Una sesión centrada en tu expresión y personalidad, con imágenes para uso personal o profesional según lo acordado.</p>\n<h2>Qué incluye</h2>\n<ul>\n<li>Coordinación de estilo y objetivo</li>\n<li>Dirección durante la sesión</li>\n<li>Selección de retratos</li>\n<li>Edición</li>\n<li>Entrega digital</li>\n</ul>\n<h2>Cómo trabajamos</h2>\n<p>Definimos objetivos, alcance y entregables antes de comenzar. El trabajo se organiza por etapas y se valida contigo.</p>\n<h2>Entrega y plazos</h2>\n<p>Reserva y entrega de la selección editada según disponibilidad y alcance.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Localización, cantidad de fotografías y derechos de uso definidos antes de la sesión. No incluye maquillaje o impresión salvo acuerdo.</p>\n<h2>Cotización</h2>\n<p>Precio, disponibilidad y condiciones sujetos al alcance acordado. Esta ficha es informativa y no habilita una compra directa.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 143,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-100x100.png 100w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-foto-retrato",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 83,
+        "name": "Retrato",
+        "slug": "retrato",
+        "link": "https://admin.pixelografo.cl/product-category/servicios-fotografia/retrato/"
+      },
+      {
+        "id": 80,
+        "name": "Servicios fotografía",
+        "slug": "servicios-fotografia",
+        "link": "https://admin.pixelografo.cl/product-category/servicios-fotografia/"
+      }
+    ],
+    "tags": [],
+    "brands": [],
+    "attributes": [],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Fotografía de retrato&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/fotografia-de-retrato/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/149",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=149&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 148,
+    "name": "Book fotográfico digital",
+    "slug": "book-fotografico-digital",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/book-fotografico-digital/",
+    "sku": "PX-FOTO-BOOK",
+    "global_unique_id": "",
+    "short_description": "<p>Una sesión planificada para construir una selección de imágenes que presente tu estilo y tu perfil.</p>",
+    "description": "<p>Una sesión planificada para construir una selección de imágenes que presente tu estilo y tu perfil.</p>\n<h2>Qué incluye</h2>\n<ul>\n<li>Planificación de la sesión</li>\n<li>Orientación durante las tomas</li>\n<li>Selección de fotografías</li>\n<li>Edición</li>\n<li>Entrega digital</li>\n</ul>\n<h2>Cómo trabajamos</h2>\n<p>Definimos objetivos, alcance y entregables antes de comenzar. El trabajo se organiza por etapas y se valida contigo.</p>\n<h2>Entrega y plazos</h2>\n<p>Sesión y entrega coordinadas según la producción.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Cantidad de looks, localización e imágenes a acordar. Maquillaje, vestuario y usos comerciales se evalúan por separado.</p>\n<h2>Cotización</h2>\n<p>Precio, disponibilidad y condiciones sujetos al alcance acordado. Esta ficha es informativa y no habilita una compra directa.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 141,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-600x600.png 600w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-foto-book",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 82,
+        "name": "Book digital",
+        "slug": "book-digital",
+        "link": "https://admin.pixelografo.cl/product-category/servicios-fotografia/book-digital/"
+      },
+      {
+        "id": 80,
+        "name": "Servicios fotografía",
+        "slug": "servicios-fotografia",
+        "link": "https://admin.pixelografo.cl/product-category/servicios-fotografia/"
+      }
+    ],
+    "tags": [],
+    "brands": [],
+    "attributes": [],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Book fotográfico digital&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/book-fotografico-digital/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/148",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=148&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 147,
+    "name": "Fotografía de eventos",
+    "slug": "fotografia-de-eventos",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/fotografia-de-eventos/",
+    "sku": "PX-FOTO-EVENTOS",
+    "global_unique_id": "",
+    "short_description": "<p>Cobertura fotográfica para registrar los momentos, las personas y el ambiente de tu evento.</p>",
+    "description": "<p>Cobertura fotográfica para registrar los momentos, las personas y el ambiente de tu evento.</p>\n<h2>Qué incluye</h2>\n<ul>\n<li>Coordinación previa</li>\n<li>Cobertura según horario acordado</li>\n<li>Selección de imágenes</li>\n<li>Edición fotográfica</li>\n<li>Entrega de archivos digitales</li>\n</ul>\n<h2>Cómo trabajamos</h2>\n<p>Definimos objetivos, alcance y entregables antes de comenzar. El trabajo se organiza por etapas y se valida contigo.</p>\n<h2>Entrega y plazos</h2>\n<p>Fecha de sesión y plazo de entrega definidos en la propuesta.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Cotización según fecha, ubicación, duración y cantidad de imágenes. Traslados y permisos se acuerdan previamente.</p>\n<h2>Cotización</h2>\n<p>Precio, disponibilidad y condiciones sujetos al alcance acordado. Esta ficha es informativa y no habilita una compra directa.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 142,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-100x100.png 100w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-foto-eventos",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 81,
+        "name": "Eventos",
+        "slug": "eventos",
+        "link": "https://admin.pixelografo.cl/product-category/servicios-fotografia/eventos/"
+      },
+      {
+        "id": 80,
+        "name": "Servicios fotografía",
+        "slug": "servicios-fotografia",
+        "link": "https://admin.pixelografo.cl/product-category/servicios-fotografia/"
+      }
+    ],
+    "tags": [],
+    "brands": [],
+    "attributes": [],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Fotografía de eventos&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/fotografia-de-eventos/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/147",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=147&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 146,
+    "name": "Portafolio web",
+    "slug": "portafolio-web",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/portafolio-web/",
+    "sku": "PX-DIG-WEB-PORTAFOLIO",
+    "global_unique_id": "",
+    "short_description": "<p>Muestra tus proyectos y tu forma de trabajar con un portafolio pensado para destacar tu trabajo.</p>",
+    "description": "<p>Muestra tus proyectos y tu forma de trabajar con un portafolio pensado para destacar tu trabajo.</p>\n<h2>Qué incluye</h2>\n<ul>\n<li>Galería de proyectos</li>\n<li>Fichas de casos</li>\n<li>Presentación profesional</li>\n<li>Contacto</li>\n<li>Diseño adaptable</li>\n</ul>\n<h2>Cómo trabajamos</h2>\n<p>Definimos objetivos, alcance y entregables antes de comenzar. El trabajo se organiza por etapas y se valida contigo.</p>\n<h2>Entrega y plazos</h2>\n<p>Entrega planificada según número de proyectos y materiales disponibles.</p>\n<h2>Requisitos y condiciones</h2>\n<p>El cliente aporta proyectos e imágenes con autorización de uso. No se inventan casos ni testimonios.</p>\n<h2>Cotización</h2>\n<p>Precio, disponibilidad y condiciones sujetos al alcance acordado. Esta ficha es informativa y no habilita una compra directa.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 140,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-100x100.png 100w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-web-portafolio",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 21,
+        "name": "Desarrollo web",
+        "slug": "desarrollo-web",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-web/"
+      },
+      {
+        "id": 79,
+        "name": "Portafolio",
+        "slug": "portafolio",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-web/portafolio/"
+      }
+    ],
+    "tags": [],
+    "brands": [],
+    "attributes": [],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Portafolio web&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/portafolio-web/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/146",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=146&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 116,
+    "name": "Soporte técnico por alcance",
+    "slug": "soporte-tecnico-por-alcance",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/soporte-tecnico-por-alcance/",
+    "sku": "PX-DIG-SERVICIOS-05",
+    "global_unique_id": "",
+    "short_description": "<p>Resuelve una incidencia o necesidad técnica con diagnóstico y trabajo delimitados.</p>",
+    "description": "<p>Resuelve una incidencia o necesidad técnica con diagnóstico y trabajo delimitados.</p>\n<h2>Características principales</h2>\n<ul>\n<li>Revisión inicial</li>\n<li>diagnóstico</li>\n<li>propuesta de acción</li>\n<li>validación de solución</li>\n</ul>\n<h2>Qué incluye</h2>\n<p>Reporte y cambios del alcance aprobado</p>\n<h2>Modalidad de entrega</h2>\n<p>Entrega remota: documentación y recursos del alcance aprobado mediante acceso privado o repositorio acordado.</p>\n<h2>Plazo estimado</h2>\n<p>Estimación tras diagnóstico. Estimación orientativa a confirmar tras acordar requisitos y recibir los materiales.</p>\n<h2>Modalidad comercial</h2>\n<p>Servicio por intervención</p>\n<h2>Precio y cotización</h2>\n<p>Cotización según incidencia. Esta ficha no habilita compra ni constituye una cotización final.</p>\n<h2>Requisitos y condiciones</h2>\n<p>No se ofrece atención 24/7 ni tiempo de respuesta garantizado sin acuerdo específico.</p>\n<h2>Estado de la oferta</h2>\n<p>Requiere validación de capacidad, alcance y disponibilidad. Ficha informativa. Alcance, disponibilidad y condiciones sujetos a evaluación; compra directa no habilitada.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 130,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-1024x1024.png 1024w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-servicios-05",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 64,
+        "name": "Soporte y asistencia",
+        "slug": "soporte-y-asistencia",
+        "link": "https://admin.pixelografo.cl/product-category/servicios-tecnologicos/soporte-y-asistencia/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Servicio por intervención",
+            "slug": "Servicio por intervención"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Soporte técnico por alcance&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/soporte-tecnico-por-alcance/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/116",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=116&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 115,
+    "name": "Implementación de infraestructura VPS",
+    "slug": "implementacion-de-infraestructura-vps",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/implementacion-de-infraestructura-vps/",
+    "sku": "PX-DIG-SERVICIOS-04",
+    "global_unique_id": "",
+    "short_description": "<p>Prepara un entorno de ejecución documentado para tu aplicación o sitio.</p>",
+    "description": "<p>Prepara un entorno de ejecución documentado para tu aplicación o sitio.</p>\n<h2>Características principales</h2>\n<ul>\n<li>Despliegue por contenedores</li>\n<li>proxy HTTPS</li>\n<li>variables</li>\n<li>respaldo configurado según alcance</li>\n</ul>\n<h2>Qué incluye</h2>\n<p>Configuración; prueba de despliegue; documentación y entrega de accesos</p>\n<h2>Modalidad de entrega</h2>\n<p>Entrega remota: documentación y recursos del alcance aprobado mediante acceso privado o repositorio acordado.</p>\n<h2>Plazo estimado</h2>\n<p>1–2 semanas. Estimación orientativa a confirmar tras acordar requisitos y recibir los materiales.</p>\n<h2>Modalidad comercial</h2>\n<p>Servicio de implementación</p>\n<h2>Precio y cotización</h2>\n<p>Desde $290.000 CLP, propuesta sujeta a alcance. Esta ficha no habilita compra ni constituye una cotización final.</p>\n<h2>Requisitos y condiciones</h2>\n<p>El VPS lo contrata el cliente. No incluye administración continua ni garantía de disponibilidad.</p>\n<h2>Estado de la oferta</h2>\n<p>Requiere validación de capacidad, alcance y disponibilidad. Ficha informativa. Alcance, disponibilidad y condiciones sujetos a evaluación; compra directa no habilitada.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 131,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-100x100.png 100w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-servicios-04",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 63,
+        "name": "Servidores e infraestructura",
+        "slug": "servidores-e-infraestructura",
+        "link": "https://admin.pixelografo.cl/product-category/servicios-tecnologicos/servidores-e-infraestructura/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Servicio de implementación",
+            "slug": "Servicio de implementación"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Implementación de infraestructura VPS&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/implementacion-de-infraestructura-vps/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/115",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=115&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 114,
+    "name": "Migración de sitio y contenidos",
+    "slug": "migracion-de-sitio-y-contenidos",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/migracion-de-sitio-y-contenidos/",
+    "sku": "PX-DIG-SERVICIOS-03",
+    "global_unique_id": "",
+    "short_description": "<p>Traslada un sitio con un plan de respaldo, pruebas y puesta en marcha.</p>",
+    "description": "<p>Traslada un sitio con un plan de respaldo, pruebas y puesta en marcha.</p>\n<h2>Características principales</h2>\n<ul>\n<li>Inventario</li>\n<li>respaldo</li>\n<li>migración</li>\n<li>redirecciones acordadas</li>\n<li>pruebas</li>\n</ul>\n<h2>Qué incluye</h2>\n<p>Plan; copia de ensayo; validación y acompañamiento del cambio</p>\n<h2>Modalidad de entrega</h2>\n<p>Entrega remota: documentación y recursos del alcance aprobado mediante acceso privado o repositorio acordado.</p>\n<h2>Plazo estimado</h2>\n<p>1–3 semanas. Estimación orientativa a confirmar tras acordar requisitos y recibir los materiales.</p>\n<h2>Modalidad comercial</h2>\n<p>Servicio por proyecto</p>\n<h2>Precio y cotización</h2>\n<p>Cotización según volumen y plataforma. Esta ficha no habilita compra ni constituye una cotización final.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Requiere accesos autorizados. Dominio, hosting y cambios DNS se acuerdan por separado.</p>\n<h2>Estado de la oferta</h2>\n<p>Requiere validación de capacidad, alcance y disponibilidad. Ficha informativa. Alcance, disponibilidad y condiciones sujetos a evaluación; compra directa no habilitada.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 129,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-100x100.png 100w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-servicios-03",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 62,
+        "name": "Migraciones",
+        "slug": "migraciones",
+        "link": "https://admin.pixelografo.cl/product-category/servicios-tecnologicos/migraciones/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Servicio por proyecto",
+            "slug": "Servicio por proyecto"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Migración de sitio y contenidos&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/migracion-de-sitio-y-contenidos/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/114",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=114&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 113,
+    "name": "Optimización de rendimiento web",
+    "slug": "optimizacion-de-rendimiento-web",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/optimizacion-de-rendimiento-web/",
+    "sku": "PX-DIG-SERVICIOS-02",
+    "global_unique_id": "",
+    "short_description": "<p>Identifica cuellos de botella y aplica mejoras medibles a una web existente.</p>",
+    "description": "<p>Identifica cuellos de botella y aplica mejoras medibles a una web existente.</p>\n<h2>Características principales</h2>\n<ul>\n<li>Diagnóstico</li>\n<li>priorización</li>\n<li>ajustes acordados</li>\n<li>medición comparativa</li>\n</ul>\n<h2>Qué incluye</h2>\n<p>Informe inicial; cambios en ensayo; pruebas y reporte final</p>\n<h2>Modalidad de entrega</h2>\n<p>Entrega remota: documentación y recursos del alcance aprobado mediante acceso privado o repositorio acordado.</p>\n<h2>Plazo estimado</h2>\n<p>2–4 semanas. Estimación orientativa a confirmar tras acordar requisitos y recibir los materiales.</p>\n<h2>Modalidad comercial</h2>\n<p>Servicio por proyecto</p>\n<h2>Precio y cotización</h2>\n<p>Desde $250.000 CLP, propuesta sujeta a alcance. Esta ficha no habilita compra ni constituye una cotización final.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Sin garantía de puntaje fijo. Resultados dependen del hosting, terceros y alcance permitido.</p>\n<h2>Estado de la oferta</h2>\n<p>Requiere validación de capacidad, alcance y disponibilidad. Ficha informativa. Alcance, disponibilidad y condiciones sujetos a evaluación; compra directa no habilitada.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 132,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-600x600.png 600w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-servicios-02",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 61,
+        "name": "Rendimiento y mantenimiento",
+        "slug": "rendimiento-y-mantenimiento",
+        "link": "https://admin.pixelografo.cl/product-category/servicios-tecnologicos/rendimiento-y-mantenimiento/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Servicio por proyecto",
+            "slug": "Servicio por proyecto"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Optimización de rendimiento web&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/optimizacion-de-rendimiento-web/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/113",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=113&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 112,
+    "name": "Diagnóstico tecnológico de proyecto",
+    "slug": "diagnostico-tecnologico-de-proyecto",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/diagnostico-tecnologico-de-proyecto/",
+    "sku": "PX-DIG-SERVICIOS-01",
+    "global_unique_id": "",
+    "short_description": "<p>Define prioridades y riesgos antes de invertir en una nueva solución digital.</p>",
+    "description": "<p>Define prioridades y riesgos antes de invertir en una nueva solución digital.</p>\n<h2>Características principales</h2>\n<ul>\n<li>Reunión remota</li>\n<li>revisión de un proceso</li>\n<li>alternativas</li>\n<li>hoja de ruta</li>\n</ul>\n<h2>Qué incluye</h2>\n<p>Sesión de hasta 90 minutos; informe de recomendaciones; reunión de entrega</p>\n<h2>Modalidad de entrega</h2>\n<p>Entrega remota: documentación y recursos del alcance aprobado mediante acceso privado o repositorio acordado.</p>\n<h2>Plazo estimado</h2>\n<p>5–7 días hábiles desde la reunión. Estimación orientativa a confirmar tras acordar requisitos y recibir los materiales.</p>\n<h2>Modalidad comercial</h2>\n<p>Servicio de pago único</p>\n<h2>Precio y cotización</h2>\n<p>Propuesta interna: $120.000 CLP, pendiente de validación. Esta ficha no habilita compra ni constituye una cotización final.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Requiere información del proceso y disponibilidad de interlocutores. No incluye implementación ni auditoría certificada.</p>\n<h2>Estado de la oferta</h2>\n<p>Requiere validación de capacidad, alcance y disponibilidad. Ficha informativa. Alcance, disponibilidad y condiciones sujetos a evaluación; compra directa no habilitada.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 128,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-100x100.png 100w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-servicios-01",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 60,
+        "name": "Consultoría tecnológica",
+        "slug": "consultoria-tecnologica",
+        "link": "https://admin.pixelografo.cl/product-category/servicios-tecnologicos/consultoria-tecnologica/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Servicio de pago único",
+            "slug": "Servicio de pago único"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Diagnóstico tecnológico de proyecto&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/diagnostico-tecnologico-de-proyecto/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/112",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=112&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 102,
+    "name": "Automatización de atención y seguimiento",
+    "slug": "automatizacion-de-atencion-y-seguimiento",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/automatizacion-de-atencion-y-seguimiento/",
+    "sku": "PX-DIG-IA-05",
+    "global_unique_id": "",
+    "short_description": "<p>Organiza la recepción y derivación de solicitudes para responder con mayor consistencia.</p>",
+    "description": "<p>Organiza la recepción y derivación de solicitudes para responder con mayor consistencia.</p>\n<h2>Características principales</h2>\n<ul>\n<li>Captura de solicitudes</li>\n<li>clasificación</li>\n<li>asignación</li>\n<li>avisos</li>\n<li>seguimiento de estado</li>\n</ul>\n<h2>Qué incluye</h2>\n<p>Diseño del flujo; conexión con canal acordado; pruebas; capacitación</p>\n<h2>Modalidad de entrega</h2>\n<p>Entrega remota: documentación y recursos del alcance aprobado mediante acceso privado o repositorio acordado.</p>\n<h2>Plazo estimado</h2>\n<p>3–5 semanas. Estimación orientativa a confirmar tras acordar requisitos y recibir los materiales.</p>\n<h2>Modalidad comercial</h2>\n<p>Servicio de implementación</p>\n<h2>Precio y cotización</h2>\n<p>Cotización según canales y volumen. Esta ficha no habilita compra ni constituye una cotización final.</p>\n<h2>Requisitos y condiciones</h2>\n<p>No incluye licencia de mensajería ni autorización para envíos masivos. Requiere definir responsables de atención.</p>\n<h2>Estado de la oferta</h2>\n<p>Requiere validación de capacidad, alcance y disponibilidad. Ficha informativa. Alcance, disponibilidad y condiciones sujetos a evaluación; compra directa no habilitada.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 126,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-100x100.png 100w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-ia-05",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 47,
+        "name": "Atención al cliente",
+        "slug": "atencion-al-cliente",
+        "link": "https://admin.pixelografo.cl/product-category/inteligencia-artificial-y-automatizacion/atencion-al-cliente/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Servicio de implementación",
+            "slug": "Servicio de implementación"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Automatización de atención y seguimiento&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/automatizacion-de-atencion-y-seguimiento/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/102",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=102&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 101,
+    "name": "Agente de IA para tareas supervisadas",
+    "slug": "agente-de-ia-para-tareas-supervisadas",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/agente-de-ia-para-tareas-supervisadas/",
+    "sku": "PX-DIG-IA-04",
+    "global_unique_id": "",
+    "short_description": "<p>Prototipa un asistente que ejecute acciones limitadas con supervisión y trazabilidad.</p>",
+    "description": "<p>Prototipa un asistente que ejecute acciones limitadas con supervisión y trazabilidad.</p>\n<h2>Características principales</h2>\n<ul>\n<li>Herramientas permitidas</li>\n<li>confirmación de acciones</li>\n<li>límites de uso</li>\n<li>registro de ejecución</li>\n</ul>\n<h2>Qué incluye</h2>\n<p>Caso de uso; prototipo; pruebas de permisos; documentación</p>\n<h2>Modalidad de entrega</h2>\n<p>Entrega remota: documentación y recursos del alcance aprobado mediante acceso privado o repositorio acordado.</p>\n<h2>Plazo estimado</h2>\n<p>4–7 semanas. Estimación orientativa a confirmar tras acordar requisitos y recibir los materiales.</p>\n<h2>Modalidad comercial</h2>\n<p>Servicio por proyecto</p>\n<h2>Precio y cotización</h2>\n<p>Cotización según herramientas y riesgo operativo. Esta ficha no habilita compra ni constituye una cotización final.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Requiere aprobación de accesos y límites. No se habilitan acciones financieras o sensibles sin controles acordados.</p>\n<h2>Estado de la oferta</h2>\n<p>Requiere validación de capacidad, alcance y disponibilidad. Ficha informativa. Alcance, disponibilidad y condiciones sujetos a evaluación; compra directa no habilitada.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 124,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-1024x1024.png 1024w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-ia-04",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 46,
+        "name": "Agentes e integraciones IA",
+        "slug": "agentes-e-integraciones-ia",
+        "link": "https://admin.pixelografo.cl/product-category/inteligencia-artificial-y-automatizacion/agentes-e-integraciones-ia/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Servicio por proyecto",
+            "slug": "Servicio por proyecto"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Agente de IA para tareas supervisadas&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/agente-de-ia-para-tareas-supervisadas/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/101",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=101&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 100,
+    "name": "Clasificación de documentos asistida por IA",
+    "slug": "clasificacion-de-documentos-asistida-por-ia",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/clasificacion-de-documentos-asistida-por-ia/",
+    "sku": "PX-DIG-IA-03",
+    "global_unique_id": "",
+    "short_description": "<p>Prepara una solución para ordenar documentos y extraer campos que luego revise tu equipo.</p>",
+    "description": "<p>Prepara una solución para ordenar documentos y extraer campos que luego revise tu equipo.</p>\n<h2>Características principales</h2>\n<ul>\n<li>Tipos documentales acordados</li>\n<li>extracción de campos</li>\n<li>cola de revisión</li>\n<li>exportación</li>\n</ul>\n<h2>Qué incluye</h2>\n<p>Muestra de validación; pipeline; evaluación con documentos del cliente; guía de revisión</p>\n<h2>Modalidad de entrega</h2>\n<p>Entrega remota: documentación y recursos del alcance aprobado mediante acceso privado o repositorio acordado.</p>\n<h2>Plazo estimado</h2>\n<p>4–8 semanas. Estimación orientativa a confirmar tras acordar requisitos y recibir los materiales.</p>\n<h2>Modalidad comercial</h2>\n<p>Desarrollo por proyecto</p>\n<h2>Precio y cotización</h2>\n<p>Cotización según tipos documentales y volumen. Esta ficha no habilita compra ni constituye una cotización final.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Los resultados requieren validación humana. Deben acordarse privacidad, datos permitidos y almacenamiento.</p>\n<h2>Estado de la oferta</h2>\n<p>Requiere validación de capacidad, alcance y disponibilidad. Ficha informativa. Alcance, disponibilidad y condiciones sujetos a evaluación; compra directa no habilitada.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 123,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-600x600.png 600w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-ia-03",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 45,
+        "name": "Procesamiento de documentos",
+        "slug": "procesamiento-de-documentos",
+        "link": "https://admin.pixelografo.cl/product-category/inteligencia-artificial-y-automatizacion/procesamiento-de-documentos/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Desarrollo por proyecto",
+            "slug": "Desarrollo por proyecto"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Clasificación de documentos asistida por IA&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/clasificacion-de-documentos-asistida-por-ia/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/100",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=100&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 99,
+    "name": "Automatización de procesos conectados",
+    "slug": "automatizacion-de-procesos-conectados",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/automatizacion-de-procesos-conectados/",
+    "sku": "PX-DIG-IA-02",
+    "global_unique_id": "",
+    "short_description": "<p>Conecta tareas repetitivas para que la información avance entre tus herramientas.</p>",
+    "description": "<p>Conecta tareas repetitivas para que la información avance entre tus herramientas.</p>\n<h2>Características principales</h2>\n<ul>\n<li>Un flujo de hasta 3 sistemas</li>\n<li>validaciones</li>\n<li>reintentos</li>\n<li>avisos de error</li>\n</ul>\n<h2>Qué incluye</h2>\n<p>Mapa del flujo; implementación; pruebas; documentación de mantenimiento</p>\n<h2>Modalidad de entrega</h2>\n<p>Entrega remota: documentación y recursos del alcance aprobado mediante acceso privado o repositorio acordado.</p>\n<h2>Plazo estimado</h2>\n<p>2–4 semanas. Estimación orientativa a confirmar tras acordar requisitos y recibir los materiales.</p>\n<h2>Modalidad comercial</h2>\n<p>Servicio por proyecto</p>\n<h2>Precio y cotización</h2>\n<p>Desde $390.000 CLP, propuesta sujeta a alcance. Esta ficha no habilita compra ni constituye una cotización final.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Requiere APIs o conectores disponibles y cuentas propias. Suscripciones y consumo se pagan al proveedor.</p>\n<h2>Estado de la oferta</h2>\n<p>Requiere validación de capacidad, alcance y disponibilidad. Ficha informativa. Alcance, disponibilidad y condiciones sujetos a evaluación; compra directa no habilitada.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 122,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-600x600.png 600w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-ia-02",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 44,
+        "name": "Automatización de tareas",
+        "slug": "automatizacion-de-tareas",
+        "link": "https://admin.pixelografo.cl/product-category/inteligencia-artificial-y-automatizacion/automatizacion-de-tareas/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Servicio por proyecto",
+            "slug": "Servicio por proyecto"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Automatización de procesos conectados&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/automatizacion-de-procesos-conectados/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/99",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=99&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 98,
+    "name": "Asistente de preguntas frecuentes con IA",
+    "slug": "asistente-de-preguntas-frecuentes-con-ia",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/asistente-de-preguntas-frecuentes-con-ia/",
+    "sku": "PX-DIG-IA-01",
+    "global_unique_id": "",
+    "short_description": "<p>Diseña un punto de consulta basado en la información autorizada de tu empresa.</p>",
+    "description": "<p>Diseña un punto de consulta basado en la información autorizada de tu empresa.</p>\n<h2>Características principales</h2>\n<ul>\n<li>Base documental acotada</li>\n<li>respuestas con contexto</li>\n<li>derivación a una persona</li>\n<li>registro de consultas</li>\n</ul>\n<h2>Qué incluye</h2>\n<p>Curación inicial; configuración; pruebas con preguntas acordadas; guía de operación</p>\n<h2>Modalidad de entrega</h2>\n<p>Entrega remota: documentación y recursos del alcance aprobado mediante acceso privado o repositorio acordado.</p>\n<h2>Plazo estimado</h2>\n<p>3–6 semanas. Estimación orientativa a confirmar tras acordar requisitos y recibir los materiales.</p>\n<h2>Modalidad comercial</h2>\n<p>Servicio de implementación</p>\n<h2>Precio y cotización</h2>\n<p>Cotización según canal y volumen. Esta ficha no habilita compra ni constituye una cotización final.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Requiere API, documentos autorizados y revisión humana. No garantiza respuestas infalibles ni reemplaza asesoría profesional.</p>\n<h2>Estado de la oferta</h2>\n<p>Requiere validación de capacidad, alcance y disponibilidad. Ficha informativa. Alcance, disponibilidad y condiciones sujetos a evaluación; compra directa no habilitada.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 125,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-100x100.png 100w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-ia-01",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 43,
+        "name": "Asistentes empresariales",
+        "slug": "asistentes-empresariales",
+        "link": "https://admin.pixelografo.cl/product-category/inteligencia-artificial-y-automatizacion/asistentes-empresariales/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Servicio de implementación",
+            "slug": "Servicio de implementación"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Asistente de preguntas frecuentes con IA&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/asistente-de-preguntas-frecuentes-con-ia/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/98",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=98&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 93,
+    "name": "SaaS de administración de negocio",
+    "slug": "crm-comercial-propio-propuesta-de-desarrollo",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/crm-comercial-propio-propuesta-de-desarrollo/",
+    "sku": "PX-DIG-SAAS-01",
+    "global_unique_id": "",
+    "short_description": "<p>Una propuesta de plataforma para centralizar la administración y el seguimiento de tu negocio en un solo lugar.</p>",
+    "description": "<p>Una propuesta de plataforma para centralizar la administración y el seguimiento de tu negocio en un solo lugar.</p>\n<h2>Qué incluye</h2>\n<ul>\n<li>Gestión de clientes</li>\n<li>Organización de tareas</li>\n<li>Seguimiento de la actividad</li>\n<li>Panel de administración</li>\n<li>Roles y permisos según alcance</li>\n</ul>\n<h2>Cómo trabajamos</h2>\n<p>Definimos objetivos, alcance y entregables antes de comenzar. El trabajo se organiza por etapas y se valida contigo.</p>\n<h2>Entrega y plazos</h2>\n<p>Implementación y acceso sujetos a validación del producto y de las necesidades del negocio.</p>\n<h2>Requisitos y condiciones</h2>\n<p>La disponibilidad, módulos y plan se confirman en una evaluación previa. No se ofrece acceso inmediato, certificación tributaria ni cobro recurrente desde esta ficha.</p>\n<h2>Cotización</h2>\n<p>Precio, disponibilidad y condiciones sujetos al alcance acordado. Esta ficha es informativa y no habilita una compra directa.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 127,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-100x100.png 100w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-saas-01",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 78,
+        "name": "Administración de negocio",
+        "slug": "administracion-de-negocio",
+        "link": "https://admin.pixelografo.cl/product-category/saas-y-plataformas-digitales/administracion-de-negocio/"
+      },
+      {
+        "id": 36,
+        "name": "SaaS y plataformas digitales",
+        "slug": "saas-y-plataformas-digitales",
+        "link": "https://admin.pixelografo.cl/product-category/saas-y-plataformas-digitales/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Proyecto de desarrollo; licencia futura por definir",
+            "slug": "Proyecto de desarrollo; licencia futura por definir"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;SaaS de administración de negocio&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/crm-comercial-propio-propuesta-de-desarrollo/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/93",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=93&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 90,
+    "name": "Desarrollo de app Mac",
+    "slug": "sistema-de-inventario-conectado",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/sistema-de-inventario-conectado/",
+    "sku": "PX-DIG-SOFTWARE-03",
+    "global_unique_id": "",
+    "short_description": "<p>Una aplicación para Mac construida alrededor de los procesos y objetivos de tu negocio.</p>",
+    "description": "<p>Una aplicación para Mac construida alrededor de los procesos y objetivos de tu negocio.</p>\n<h2>Qué incluye</h2>\n<ul>\n<li>Diseño de aplicación de escritorio</li>\n<li>Desarrollo para macOS</li>\n<li>Flujos de trabajo acordados</li>\n<li>Pruebas de compatibilidad</li>\n<li>Entrega documentada</li>\n</ul>\n<h2>Cómo trabajamos</h2>\n<p>Definimos objetivos, alcance y entregables antes de comenzar. El trabajo se organiza por etapas y se valida contigo.</p>\n<h2>Entrega y plazos</h2>\n<p>Estimación tras definir funciones, integraciones y criterios de aceptación.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Versiones compatibles, distribución y firma se acuerdan en la propuesta. Cuentas y licencias externas se evalúan por separado.</p>\n<h2>Cotización</h2>\n<p>Precio, disponibilidad y condiciones sujetos al alcance acordado. Esta ficha es informativa y no habilita una compra directa.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 134,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-100x100.png 100w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-software-03",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 74,
+        "name": "Desarrollo Apps",
+        "slug": "desarrollo-apps",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-apps/"
+      },
+      {
+        "id": 77,
+        "name": "Mac",
+        "slug": "mac",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-apps/mac/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Desarrollo por proyecto",
+            "slug": "Desarrollo por proyecto"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Desarrollo de app Mac&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/sistema-de-inventario-conectado/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/90",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=90&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 89,
+    "name": "Desarrollo de app iOS",
+    "slug": "aplicacion-movil-de-negocio",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/aplicacion-movil-de-negocio/",
+    "sku": "PX-DIG-SOFTWARE-02",
+    "global_unique_id": "",
+    "short_description": "<p>Una aplicación para iOS construida alrededor de los procesos y objetivos de tu negocio.</p>",
+    "description": "<p>Una aplicación para iOS construida alrededor de los procesos y objetivos de tu negocio.</p>\n<h2>Qué incluye</h2>\n<ul>\n<li>Prototipo de navegación</li>\n<li>Desarrollo para iPhone</li>\n<li>Integración acordada</li>\n<li>Pruebas en dispositivos</li>\n<li>Preparación de publicación</li>\n</ul>\n<h2>Cómo trabajamos</h2>\n<p>Definimos objetivos, alcance y entregables antes de comenzar. El trabajo se organiza por etapas y se valida contigo.</p>\n<h2>Entrega y plazos</h2>\n<p>Estimación tras definir funciones, integraciones y criterios de aceptación.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Requiere cuenta de desarrollador del cliente. La aprobación de App Store depende de su revisión.</p>\n<h2>Cotización</h2>\n<p>Precio, disponibilidad y condiciones sujetos al alcance acordado. Esta ficha es informativa y no habilita una compra directa.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 137,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-100x100.png 100w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-software-02",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 74,
+        "name": "Desarrollo Apps",
+        "slug": "desarrollo-apps",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-apps/"
+      },
+      {
+        "id": 76,
+        "name": "iOS",
+        "slug": "ios",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-apps/ios/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Desarrollo por proyecto",
+            "slug": "Desarrollo por proyecto"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Desarrollo de app iOS&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/aplicacion-movil-de-negocio/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/89",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=89&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 88,
+    "name": "Desarrollo de app Android",
+    "slug": "aplicacion-web-operativa",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/aplicacion-web-operativa/",
+    "sku": "PX-DIG-SOFTWARE-01",
+    "global_unique_id": "",
+    "short_description": "<p>Una aplicación para Android construida alrededor de los procesos y objetivos de tu negocio.</p>",
+    "description": "<p>Una aplicación para Android construida alrededor de los procesos y objetivos de tu negocio.</p>\n<h2>Qué incluye</h2>\n<ul>\n<li>Diseño de pantallas</li>\n<li>Desarrollo para Android</li>\n<li>Integración con backend acordada</li>\n<li>Pruebas en dispositivos</li>\n<li>Acompañamiento de publicación</li>\n</ul>\n<h2>Cómo trabajamos</h2>\n<p>Definimos objetivos, alcance y entregables antes de comenzar. El trabajo se organiza por etapas y se valida contigo.</p>\n<h2>Entrega y plazos</h2>\n<p>Estimación tras definir funciones, integraciones y criterios de aceptación.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Requiere cuenta de distribución del cliente y definir versiones compatibles.</p>\n<h2>Cotización</h2>\n<p>Precio, disponibilidad y condiciones sujetos al alcance acordado. Esta ficha es informativa y no habilita una compra directa.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 133,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-100x100.png 100w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-software-01",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 75,
+        "name": "Android",
+        "slug": "android",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-apps/android/"
+      },
+      {
+        "id": 74,
+        "name": "Desarrollo Apps",
+        "slug": "desarrollo-apps",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-apps/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Desarrollo por proyecto",
+            "slug": "Desarrollo por proyecto"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Desarrollo de app Android&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/aplicacion-web-operativa/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/88",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=88&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 85,
+    "name": "Blog",
+    "slug": "portal-de-contenidos-autoadministrable",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/portal-de-contenidos-autoadministrable/",
+    "sku": "PX-DIG-WEB-04",
+    "global_unique_id": "",
+    "short_description": "<p>Un espacio autoadministrable para publicar artículos, organizar temas y compartir el conocimiento de tu marca.</p>",
+    "description": "<p>Un espacio autoadministrable para publicar artículos, organizar temas y compartir el conocimiento de tu marca.</p>\n<h2>Qué incluye</h2>\n<ul>\n<li>Plantilla de artículos</li>\n<li>Categorías y buscador</li>\n<li>Panel de publicación</li>\n<li>Diseño adaptable</li>\n<li>Guía editorial</li>\n</ul>\n<h2>Cómo trabajamos</h2>\n<p>Definimos objetivos, alcance y entregables antes de comenzar. El trabajo se organiza por etapas y se valida contigo.</p>\n<h2>Entrega y plazos</h2>\n<p>Planificación según volumen de contenido y migración requerida.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Requiere contenidos propios y responsables de publicación. No incluye redacción periódica.</p>\n<h2>Cotización</h2>\n<p>Precio, disponibilidad y condiciones sujetos al alcance acordado. Esta ficha es informativa y no habilita una compra directa.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 139,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-600x600.png 600w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-web-04",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 71,
+        "name": "Blog",
+        "slug": "blog",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-web/blog/"
+      },
+      {
+        "id": 21,
+        "name": "Desarrollo web",
+        "slug": "desarrollo-web",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-web/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Servicio por proyecto",
+            "slug": "Servicio por proyecto"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Blog&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/portal-de-contenidos-autoadministrable/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/85",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=85&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 84,
+    "name": "Tienda online",
+    "slug": "tienda-woocommerce-de-inicio",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/tienda-woocommerce-de-inicio/",
+    "sku": "PX-DIG-WEB-03",
+    "global_unique_id": "",
+    "short_description": "<p>Organiza tu catálogo y prepara una experiencia de compra con WooCommerce adaptada a tu operación.</p>",
+    "description": "<p>Organiza tu catálogo y prepara una experiencia de compra con WooCommerce adaptada a tu operación.</p>\n<h2>Qué incluye</h2>\n<ul>\n<li>Categorías y fichas de producto</li>\n<li>Carrito y checkout</li>\n<li>Configuración funcional acordada</li>\n<li>Correos de pedido</li>\n<li>Capacitación</li>\n</ul>\n<h2>Cómo trabajamos</h2>\n<p>Definimos objetivos, alcance y entregables antes de comenzar. El trabajo se organiza por etapas y se valida contigo.</p>\n<h2>Entrega y plazos</h2>\n<p>Cronograma según catálogo, integraciones y validación de pagos.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Requiere políticas comerciales y cuenta de pagos del cliente. Licencias, comisiones e integración tributaria se evalúan por separado.</p>\n<h2>Cotización</h2>\n<p>Precio, disponibilidad y condiciones sujetos al alcance acordado. Esta ficha es informativa y no habilita una compra directa.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 138,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-600x600.png 600w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-web-03",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 21,
+        "name": "Desarrollo web",
+        "slug": "desarrollo-web",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-web/"
+      },
+      {
+        "id": 73,
+        "name": "Tienda",
+        "slug": "tienda",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-web/tienda/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Servicio por proyecto",
+            "slug": "Servicio por proyecto"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Tienda online&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/tienda-woocommerce-de-inicio/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/84",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=84&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 83,
+    "name": "Landing page",
+    "slug": "landing-de-campana",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/landing-de-campana/",
+    "sku": "PX-DIG-WEB-02",
+    "global_unique_id": "",
+    "short_description": "<p>Una página enfocada en presentar tu oferta y facilitar el contacto con tus clientes.</p>",
+    "description": "<p>Una página enfocada en presentar tu oferta y facilitar el contacto con tus clientes.</p>\n<h2>Qué incluye</h2>\n<ul>\n<li>Estructura de una página</li>\n<li>Diseño adaptable a móvil</li>\n<li>Llamadas a la acción</li>\n<li>Formulario de contacto acordado</li>\n<li>Entrega y guía de uso</li>\n</ul>\n<h2>Cómo trabajamos</h2>\n<p>Definimos objetivos, alcance y entregables antes de comenzar. El trabajo se organiza por etapas y se valida contigo.</p>\n<h2>Entrega y plazos</h2>\n<p>Cronograma definido según contenido y alcance de la campaña.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Textos e identidad visual del cliente. Publicidad, dominio y alojamiento se evalúan por separado.</p>\n<h2>Cotización</h2>\n<p>Precio, disponibilidad y condiciones sujetos al alcance acordado. Esta ficha es informativa y no habilita una compra directa.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 135,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-100x100.png 100w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-web-02",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 21,
+        "name": "Desarrollo web",
+        "slug": "desarrollo-web",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-web/"
+      },
+      {
+        "id": 70,
+        "name": "Landing page",
+        "slug": "landing-page",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-web/landing-page/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Servicio por proyecto",
+            "slug": "Servicio por proyecto"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Landing page&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/landing-de-campana/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/83",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=83&per_page=10"
+        }
+      ]
+    }
+  },
+  {
+    "id": 82,
+    "name": "Sitio web corporativo",
+    "slug": "sitio-corporativo-esencial",
+    "parent": 0,
+    "type": "simple",
+    "variation": "",
+    "permalink": "https://admin.pixelografo.cl/product/sitio-corporativo-esencial/",
+    "sku": "PX-DIG-WEB-01",
+    "global_unique_id": "",
+    "short_description": "<p>Presenta tu empresa, sus servicios y sus canales de contacto con una web clara y coherente con tu identidad.</p>",
+    "description": "<p>Presenta tu empresa, sus servicios y sus canales de contacto con una web clara y coherente con tu identidad.</p>\n<h2>Qué incluye</h2>\n<ul>\n<li>Páginas de empresa y servicios</li>\n<li>Diseño adaptable</li>\n<li>Formularios acordados</li>\n<li>SEO técnico inicial</li>\n<li>Capacitación de entrega</li>\n</ul>\n<h2>Cómo trabajamos</h2>\n<p>Definimos objetivos, alcance y entregables antes de comenzar. El trabajo se organiza por etapas y se valida contigo.</p>\n<h2>Entrega y plazos</h2>\n<p>Plazos acordados tras definir estructura, contenidos y revisiones.</p>\n<h2>Requisitos y condiciones</h2>\n<p>Alcance y cantidad de páginas a definir. El cliente entrega información e imágenes autorizadas.</p>\n<h2>Cotización</h2>\n<p>Precio, disponibilidad y condiciones sujetos al alcance acordado. Esta ficha es informativa y no habilita una compra directa.</p>",
+    "on_sale": false,
+    "prices": {
+      "price": "0",
+      "regular_price": "0",
+      "sale_price": "0",
+      "price_range": null,
+      "currency_code": "CLP",
+      "currency_symbol": "$",
+      "currency_minor_unit": 0,
+      "currency_decimal_separator": ",",
+      "currency_thousand_separator": ".",
+      "currency_prefix": "$",
+      "currency_suffix": ""
+    },
+    "price_html": "",
+    "average_rating": "0",
+    "review_count": 0,
+    "images": [
+      {
+        "id": 136,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01.png",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-300x300-1.png",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-600x600.png 600w",
+        "sizes": "(max-width: 1200px) 100vw, 1200px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01.png 1200w",
+        "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
+        "name": "px-dig-web-01",
+        "alt": ""
+      }
+    ],
+    "categories": [
+      {
+        "id": 72,
+        "name": "Corporativo",
+        "slug": "corporativo",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-web/corporativo/"
+      },
+      {
+        "id": 21,
+        "name": "Desarrollo web",
+        "slug": "desarrollo-web",
+        "link": "https://admin.pixelografo.cl/product-category/desarrollo-web/"
+      }
+    ],
+    "tags": [
+      {
+        "id": 24,
+        "name": "Chile",
+        "slug": "chile",
+        "link": "https://admin.pixelografo.cl/product-tag/chile/"
+      },
+      {
+        "id": 23,
+        "name": "soluciones digitales",
+        "slug": "soluciones-digitales",
+        "link": "https://admin.pixelografo.cl/product-tag/soluciones-digitales/"
+      }
+    ],
+    "brands": [],
+    "attributes": [
+      {
+        "id": 0,
+        "name": "Modalidad",
+        "taxonomy": null,
+        "has_variations": false,
+        "terms": [
+          {
+            "id": 0,
+            "name": "Servicio por proyecto",
+            "slug": "Servicio por proyecto"
+          }
+        ]
+      }
+    ],
+    "variations": [],
+    "grouped_products": [],
+    "has_options": false,
+    "is_purchasable": false,
+    "is_in_stock": true,
+    "is_on_backorder": false,
+    "low_stock_remaining": null,
+    "stock_availability": {
+      "text": "",
+      "class": "in-stock"
+    },
+    "sold_individually": false,
+    "weight": "",
+    "dimensions": {
+      "length": "",
+      "width": "",
+      "height": ""
+    },
+    "formatted_weight": "N/D",
+    "formatted_dimensions": "N/D",
+    "add_to_cart": {
+      "text": "Leer más",
+      "description": "Lee más sobre &ldquo;Sitio web corporativo&rdquo;",
+      "url": "https://admin.pixelografo.cl/product/sitio-corporativo-esencial/",
+      "single_text": "Agregar al carrito",
+      "minimum": 1,
+      "maximum": 9999,
+      "multiple_of": 1
+    },
+    "is_password_protected": false,
+    "extensions": {},
+    "_links": {
+      "self": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products/82",
+          "targetHints": {
+            "allow": [
+              "GET"
+            ]
+          }
+        }
+      ],
+      "collection": [
+        {
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products"
+        }
+      ],
+      "related": [
+        {
+          "embeddable": true,
+          "href": "https://admin.pixelografo.cl/wp-json/wc/store/v1/products?related=82&per_page=10"
+        }
+      ]
+    }
+  }
+]

@@ -1,5 +1,5 @@
 ---
-import { getProductCategories } from "@/lib/woocommerce/products";
+import { storeNavigation } from "@/lib/store-navigation";
 interface Props {
   render?: boolean;
   text?: string;
@@ -14,11 +14,8 @@ const {
   intro,
   button,
   url,
-  text = "El arte empieza con una idea. Encuentra con qué darle forma.",
+  text = "Tecnología y fotografía para dar forma a tu próximo proyecto.",
 } = Astro.props;
-const categories = render
-  ? await getProductCategories(Astro).catch(() => [])
-  : [];
 ---
 
 {
@@ -34,15 +31,7 @@ const categories = render
         </div>
         <nav aria-label="Categorías">
           <h2>Categorías</h2>
-          <a href="/tienda">Todo el catálogo</a>
-          {categories
-            .filter((category) => !category.parent)
-            .slice(0, 5)
-            .map((category) => (
-              <a href={`/tienda?category=${encodeURIComponent(category.slug)}`}>
-                {category.name}
-              </a>
-            ))}
+          {storeNavigation.map(([label, href]) => <a href={href}>{label}</a>)}
         </nav>
         <nav aria-label="Mi cuenta">
           <>
@@ -56,7 +45,7 @@ const categories = render
         <nav aria-label="Información y ayuda">
           <>
             <h2>Te orientamos</h2>
-            <a href="/ayuda#despacho">Despachos</a>
+            <a href="/ayuda#despacho">Entregas y plazos</a>
             <a href="/privacidad">Privacidad y tus derechos</a>
             <a href="/cookies">Cookies y datos guardados</a>
             <a href="/ayuda#cuenta">Comprar sin cuenta</a>

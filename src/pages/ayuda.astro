@@ -1,7 +1,6 @@
 ---
 import Layout from "@/layouts/StoreLayout.astro";
-import { getStoreSettings } from "@/lib/store-settings";
-const { shipping_text } = await getStoreSettings();
+
 ---
 
 <Layout title="Ayuda con tu compra">
@@ -9,8 +8,8 @@ const { shipping_text } = await getStoreSettings();
     <h1>Ayuda con tu compra</h1>
     <div class="store-help-topics">
       <details name="ayuda" open id="despacho">
-        <summary>¿Cómo se calcula el despacho?</summary>
-        <p>{shipping_text}</p>
+        <summary>¿Cómo se entrega un proyecto o servicio?</summary>
+        <p>El alcance, los entregables y los plazos se acuerdan antes de comenzar. Los proyectos digitales se entregan mediante acceso, archivos o repositorios acordados. En fotografía coordinamos la sesión y la entrega de la selección editada. Los servicios sin precio publicado requieren una cotización previa.</p>
       </details>
       <details name="ayuda">
         <summary>¿Dónde veo mis pedidos?</summary>

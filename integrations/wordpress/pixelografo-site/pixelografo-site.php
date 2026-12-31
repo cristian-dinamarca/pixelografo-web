@@ -60,7 +60,7 @@ function pixelografo_site_admin() {
     ];
     for ($i=1; $i<=3; $i++) $groups['Colección ' . $i] = ["collection_{$i}_title"=>'Título', "collection_{$i}_image"=>'Imagen', "collection_{$i}_button"=>'Texto del botón', "collection_{$i}_url"=>'Enlace'];
     $groups['Inspiración y pie'] = ['feature_title'=>'Título de inspiración', 'feature_text'=>'Texto de inspiración', 'feature_image'=>'Imagen de inspiración', 'feature_button'=>'Texto del botón', 'feature_url'=>'Enlace', 'about_title'=>'Título de presentación', 'about_text'=>'Texto de presentación', 'footer_text'=>'Texto del pie', 'footer_title'=>'Título de la franja del pie', 'footer_intro'=>'Descripción de la franja del pie', 'footer_button'=>'Botón de la franja del pie', 'footer_url'=>'Enlace del botón del pie'];
-    echo '<div class="wrap"><h1>Pixelógrafo · Sitio web</h1><p>Los cambios guardados se muestran al volver a cargar Astro. Productos, precios, imágenes de producto y categorías se editan en WooCommerce.</p><p>Los enlaces pueden ser rutas de Astro, por ejemplo <code>/tienda?category=pintura</code>. Selecciona las imágenes desde la biblioteca de WordPress.</p><form method="post" action="options.php">';
+    echo '<div class="wrap"><h1>Pixelógrafo · Sitio web</h1><p>Los cambios guardados se muestran al volver a cargar Astro. Productos, precios, imágenes de producto y categorías se editan en WooCommerce.</p><p>Los enlaces pueden ser rutas de Astro, por ejemplo <code>/tienda?category=desarrollo-web</code>. Selecciona las imágenes desde la biblioteca de WordPress.</p><form method="post" action="options.php">';
     settings_fields('pixelografo_site');
     foreach ($groups as $group=>$fields) {
         echo '<h2>'.esc_html($group).'</h2><table class="form-table" role="presentation">';

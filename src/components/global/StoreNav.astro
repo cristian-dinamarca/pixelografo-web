@@ -1,4 +1,5 @@
 ---
+import { storeNavigation } from "@/lib/store-navigation";
 import ProductSearch from "@/components/content/ProductSearch.astro";
 import Icon from "@/components/media/Icon.astro";
 import CartIcon from "@/assets/icons/cart.svg";
@@ -15,7 +16,7 @@ const {
   render = true,
   loggedIn = false,
   cartCount = 0,
-  announcement = "Materiales de arte para tus ideas",
+  announcement = "Desarrollo digital y fotografía para tu negocio",
 } = Astro.props;
 const current = Astro.url.pathname + Astro.url.search;
 const isCurrentLink = (href: string) => {
@@ -27,13 +28,7 @@ const isCurrentLink = (href: string) => {
   if (target.searchParams.has("category")) return false;
   return !target.searchParams.has("category");
 };
-const links = [
-  ["Todo", "/tienda"],
-  ["Desarrollo Web", "/tienda?category=desarrollo-web"],
-  ["Apps", "/tienda?category=software-y-aplicaciones"],
-  ["IA", "/tienda?category=inteligencia-artificial-y-automatizacion"],
-  ["SaaS", "/tienda?category=saas-y-plataformas-digitales"],
-];
+const links = storeNavigation;
 ---
 
 {

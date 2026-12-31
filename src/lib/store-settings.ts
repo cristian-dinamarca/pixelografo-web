@@ -3,7 +3,7 @@ const base = (import.meta.env.PUBLIC_WOOCOMMERCE_URL || "").replace(/\/$/, "");
 export type FiscalDocumentMode = "boleta" | "boleta_factura" | "factura";
 
 export const DEFAULT_SHIPPING_TEXT =
-  "Los tiempos y costos de despacho dependen de la dirección de entrega y se informan durante el proceso de compra. Una vez confirmado el pedido, recibirás las actualizaciones correspondientes por correo electrónico.";
+  "Los entregables y los plazos se acuerdan antes de comenzar. Los proyectos digitales se entregan mediante acceso, archivos o repositorios acordados. En fotografía coordinamos la sesión y la entrega de la selección editada.";
 
 function normalizeFiscalDocumentMode(value: unknown): FiscalDocumentMode {
   return value === "boleta" || value === "factura" || value === "boleta_factura"
