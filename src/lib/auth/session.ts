@@ -51,6 +51,8 @@ async function request<T = any>(
     ...init,
     headers,
     cache: "no-store",
+    // Reads must not hang the page. Writes are never cut: they may have succeeded.
+    signal: init.method ? undefined : AbortSignal.timeout(8000),
   });
   const text = await response.text();
   let data: any = null;
@@ -216,13 +218,20 @@ export async function payOrder(
   );
 }
 
-export async function claimOrder(ctx: APIContext, orderId: number) {
+export async function claimOrder(
+  ctx: APIContext,
+  orderId: number,
+  orderKey: string,
+) {
   const token = getSessionToken(ctx.cookies);
   if (!token) return null;
   try {
     return await request(
       "auth/orders/claim",
-      { method: "POST", body: JSON.stringify({ order_id: orderId }) },
+      {
+        method: "POST",
+        body: JSON.stringify({ order_id: orderId, order_key: orderKey }),
+      },
       token,
     );
   } catch {

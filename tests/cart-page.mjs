@@ -74,11 +74,15 @@ try {
   const successHtml = await success.text();
   assert.equal(success.status, 200);
   assert.equal(cartRequests, 0, 'Success must not load the pre-payment cart');
+  // The payment pages use the reduced checkout shell. If SideCart is ever added
+  // back, it must hydrate from an explicit empty cart.
   const snapshot = successHtml.match(/data-initial-cart="([^"]*)"/);
-  assert(snapshot, 'Success must provide an explicit empty snapshot to SideCart');
-  const cart = JSON.parse(snapshot[1].replaceAll('&quot;', '"').replaceAll('&#34;', '"').replaceAll('&amp;', '&'));
-  assert.equal(cart.items_count, 0);
-  assert.deepEqual(cart.items, []);
+  if (snapshot) {
+    const cart = JSON.parse(snapshot[1].replaceAll('&quot;', '"').replaceAll('&#34;', '"').replaceAll('&amp;', '&'));
+    assert.equal(cart.items_count, 0);
+    assert.deepEqual(cart.items, []);
+  }
+  assert.doesNotMatch(successHtml, /confirmado por Webpay|Compra confirmada/, 'An unverified order must not be shown as paid');
   for (const badge of successHtml.matchAll(/<span[^>]*data-cart-count[^>]*>([\s\S]*?)<\/span>/g)) {
     assert.equal(badge[1].trim(), '0');
   }

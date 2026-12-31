@@ -70,6 +70,7 @@ for (const value of [
   "/\nevil.example",
 ]) {
   assert.equal(access.safeReturnPath(value), "/");
+  assert.equal(access.safeReturnPath(value, "/mi-cuenta"), "/mi-cuenta");
 }
 assert.equal(
   access.safeReturnPath("/tienda?category=dibujo"),

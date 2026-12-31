@@ -30,7 +30,12 @@ export const PUT: APIRoute = async (ctx) => {
       user = await updateProfile(ctx, {
         first_name: String(personal.first_name ?? current.first_name ?? ""),
         last_name: String(personal.last_name ?? current.last_name ?? ""),
-        email: String(personal.email ?? current.email ?? ""),
+        // The checkout contact email never replaces the account email. Changing
+        // it is only possible from the profile, with a code sent to the new one.
+        email: String(
+          (section === "personal" && personal.email) || current.email || "",
+        ),
+        email_code: String(personal.email_code ?? ""),
         phone: String(personal.phone ?? current.billing?.phone ?? ""),
       });
     }
@@ -64,6 +69,7 @@ export const PUT: APIRoute = async (ctx) => {
     return Response.json(
       {
         ok: false,
+        code: error?.code || null,
         error: error?.message || "No fue posible guardar tus datos.",
       },
       {

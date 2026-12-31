@@ -1,10 +1,22 @@
 import type { APIRoute } from "astro";
 import { requestEmailCode } from "../../../../lib/auth/session";
+import { createRateLimiter } from "../../../../lib/rate-limit";
+
+// WordPress sees every visitor as this server, so each one is limited here.
+const retryAfterFor = createRateLimiter(20, 15 * 60 * 1000);
 
 export const prerender = false;
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, clientAddress }) => {
   try {
+    const wait = retryAfterFor(clientAddress);
+    if (wait)
+      throw Object.assign(
+        new Error(
+          "La verificación está temporalmente limitada. Espera unos minutos antes de volver a intentarlo.",
+        ),
+        { status: 429, retryAfter: wait },
+      );
     const body = await request.json();
     const email =
       typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";

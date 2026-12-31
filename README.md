@@ -6,7 +6,7 @@ La portada usa una composición editorial inspirada en Desenio: navegación por 
 
 ## Desarrollo
 
-Requiere Node.js 22.12 o superior.
+Requiere Node.js 22.23.4 o superior.
 
 ```sh
 npm ci

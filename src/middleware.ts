@@ -57,6 +57,10 @@ export const onRequest = defineMiddleware(async (context, next) => {
       response.headers.set("X-Robots-Tag", "noindex, nofollow");
     }
     response.headers.set("X-Content-Type-Options", "nosniff");
+    response.headers.set("X-Frame-Options", "SAMEORIGIN");
+    response.headers.set("Content-Security-Policy", "frame-ancestors 'self'");
+    if (context.url.protocol === "https:")
+      response.headers.set("Strict-Transport-Security", "max-age=15552000");
     response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
     response.headers.set(
       "Permissions-Policy",
@@ -88,20 +92,16 @@ export const onRequest = defineMiddleware(async (context, next) => {
     );
   if (!isStorePage) return respond();
 
-  let loggedIn = false;
-  let cartCount = 0;
-  try {
-    loggedIn = !!(await me(context));
-  } catch {}
   // Cart/checkout load their own cart; success explicitly starts an empty one.
-  if (
+  const loadsCart =
     !/^\/(?:carrito|checkout)(?:\/|$)/.test(context.url.pathname) &&
-    !/^\/pago\/exito\/?$/.test(context.url.pathname)
-  ) {
-    try {
-      cartCount = (await getCart(context))?.items_count || 0;
-    } catch {}
-  }
+    !/^\/pago\/exito\/?$/.test(context.url.pathname);
+  const [user, cart] = await Promise.all([
+    me(context).catch(() => null),
+    loadsCart ? getCart(context).catch(() => null) : null,
+  ]);
+  const loggedIn = !!user;
+  const cartCount = cart?.items_count || 0;
   context.locals.store = { loggedIn, cartCount };
 
   const response = await respond();

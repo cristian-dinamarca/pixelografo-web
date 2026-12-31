@@ -791,12 +791,12 @@ import Grid from "@/components/wrapper/Grid.astro";
 
       if (!id || !createdAt || Date.now() - createdAt > MAX_AGE) {
         if (raw) sessionStorage.removeItem(PENDING_ORDER_KEY);
-        return 0;
+        return null;
       }
 
-      return id;
+      return { id, key: String(data?.order_key || "") };
     } catch {
-      return 0;
+      return null;
     }
   };
 
@@ -835,12 +835,14 @@ import Grid from "@/components/wrapper/Grid.astro";
 
     // En un checkout nuevo, si ya habíamos creado una orden antes de salir
     // hacia Webpay, volver con Atrás debe retomar ESA orden y no crear otra.
-    const pendingOrderId = readPendingOrder();
+    const pendingOrder = readPendingOrder();
 
-    if (pendingOrderId) {
-      location.replace(
-        `/checkout?pay_order=${encodeURIComponent(pendingOrderId)}`,
-      );
+    if (pendingOrder) {
+      // Sin la clave, un invitado terminaría en el inicio de sesión.
+      const key = pendingOrder.key
+        ? `&order_key=${encodeURIComponent(pendingOrder.key)}`
+        : "";
+      location.replace(`/checkout?pay_order=${pendingOrder.id}${key}`);
       return;
     }
 
@@ -1643,7 +1645,7 @@ import Grid from "@/components/wrapper/Grid.astro";
       }
       if (data?.order_id && paymentResult?.payment_status === "success") {
         location.assign(
-          `/pago/exito?order_id=${encodeURIComponent(data.order_id)}`,
+          `/pago/exito?order_id=${encodeURIComponent(data.order_id)}&key=${encodeURIComponent(data.order_key || "")}`,
         );
         return;
       }

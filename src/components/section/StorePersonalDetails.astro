@@ -63,7 +63,7 @@ import Button from "@/components/Button.astro";
                   name="email"
                   variant="email"
                   autocomplete="email"
-                  value={billing.email || user.email || ""}
+                  value={user.email || billing.email || ""}
                   required
                 />
               </label>
@@ -81,6 +81,17 @@ import Button from "@/components/Button.astro";
                 />
               </label>
             </div>
+
+            <label data-email-code hidden>
+              Código enviado a tu nuevo correo
+              <Input
+                externalLabel
+                name="email_code"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="6"
+              />
+            </label>
 
             <PrivacyNotice purpose="actualizar los datos de tu cuenta" />
             <div
@@ -113,6 +124,15 @@ import Button from "@/components/Button.astro";
   const button = document.querySelector<HTMLElement>("#save-personal");
   const status = document.querySelector<HTMLElement>("#personal-status");
 
+  const codeField = document.querySelector<HTMLElement>("[data-email-code]");
+  const codeInput = codeField?.querySelector<HTMLInputElement>("input");
+  const emailInput = form?.querySelector<HTMLInputElement>('[name="email"]');
+  // A code only proves control of the address it was sent to.
+  emailInput?.addEventListener("input", () => {
+    if (codeField) codeField.hidden = true;
+    if (codeInput) codeInput.value = "";
+  });
+
   form?.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (
@@ -140,14 +160,37 @@ import Button from "@/components/Button.astro";
             first_name: String(values.first_name || ""),
             last_name: String(values.last_name || ""),
             email: String(values.email || ""),
+            email_code: String(values.email_code || ""),
             phone: String(values.phone || ""),
           },
         }),
       });
 
       const result = await response.json();
+      if (result.code === "astro_email_verification_required") {
+        const sent = await fetch("/api/auth/code/request", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ email: String(values.email || "") }),
+        });
+        const sentResult = await sent.json();
+        if (!sent.ok || !sentResult.ok)
+          throw new Error(
+            sentResult.error || "No fue posible enviar el código.",
+          );
+        if (codeField) codeField.hidden = false;
+        codeInput?.focus();
+        status.textContent =
+          "Te enviamos un código a tu nuevo correo. Ingrésalo y guarda nuevamente.";
+        return;
+      }
       if (!response.ok || !result.ok)
         throw new Error(result.error || "No fue posible guardar los datos.");
+      if (codeField) codeField.hidden = true;
+      if (codeInput) codeInput.value = "";
 
       status.textContent = "Datos personales actualizados.";
       status.className = "store-personal-details_success";

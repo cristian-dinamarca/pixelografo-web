@@ -25,6 +25,7 @@ export async function getStoreSettings() {
     const response = await fetch(`${base}/wp-json/astro/v1/store/settings`, {
       headers: { Accept: "application/json" },
       cache: "no-store",
+      signal: AbortSignal.timeout(5000),
     });
 
     if (!response.ok) {

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Astro Headless Auth
  * Description: Server-side session authentication bridge between an Astro frontend and WordPress/WooCommerce.
- * Version: 3.9.0
+ * Version: 3.10.0
  * Requires PHP: 7.4
  */
 
@@ -15,7 +15,10 @@ final class Astro_Headless_Auth {
     const NS = 'astro/v1';
     const META = '_astro_sessions';
     const TTL = 31536000; // 365 days, similar to modern Shopify customer sessions
-    const CODE_RATE_LIMIT = 5;
+    const CODE_RATE_LIMIT = 5; // Por correo.
+    // Astro consulta desde una sola IP en nombre de todos los clientes: el tope
+    // por IP debe ser holgado. Astro limita además a cada visitante.
+    const CODE_IP_RATE_LIMIT = 60;
     const CODE_RATE_WINDOW = 900; // 15 minutes
     const CODE_TTL = 600; // 10 minutes
     const CODE_ATTEMPTS = 5;
@@ -156,7 +159,7 @@ final class Astro_Headless_Auth {
     private static function code_rate_allowed($email) {
         $email_key = self::code_rate_key('email', $email);
         $ip_key = self::code_rate_key('ip', self::client_ip());
-        return (int)get_transient($email_key) < self::CODE_RATE_LIMIT && (int)get_transient($ip_key) < self::CODE_RATE_LIMIT;
+        return (int)get_transient($email_key) < self::CODE_RATE_LIMIT && (int)get_transient($ip_key) < self::CODE_IP_RATE_LIMIT;
     }
 
     private static function code_rate_increment($email) {
@@ -481,6 +484,24 @@ final class Astro_Headless_Auth {
             return new WP_Error('astro_email_exists', 'Ese email ya está en uso.', ['status' => 409]);
         }
 
+        // El correo identifica la cuenta y permite asociar pedidos: solo se cambia
+        // si la persona demuestra que controla la dirección nueva.
+        if (strtolower($email) !== strtolower((string) $user->user_email)) {
+            $email_code = preg_replace('/\\D+/', '', (string) ($b['email_code'] ?? ''));
+            if (!preg_match('/^\\d{6}$/', $email_code)) {
+                return new WP_Error(
+                    'astro_email_verification_required',
+                    'Confirma tu nuevo correo con el código que te enviamos.',
+                    ['status' => 403]
+                );
+            }
+            $valid = self::consume_email_code($email, $email_code);
+            if (is_wp_error($valid)) {
+                // 403 y no 401: la sesión sigue siendo válida.
+                return new WP_Error($valid->get_error_code(), $valid->get_error_message(), ['status' => 403]);
+            }
+        }
+
         $updated = wp_update_user([
             'ID' => $user->ID,
             'first_name' => $first,
@@ -678,6 +699,40 @@ final class Astro_Headless_Auth {
             );
         }
 
+        // Se valida el adjunto antes de guardar la reseña, usando el tipo real.
+        $media_mimes = [
+            'jpg|jpeg' => 'image/jpeg',
+            'png' => 'image/png',
+            'webp' => 'image/webp',
+            'mp4' => 'video/mp4',
+            'webm' => 'video/webm',
+            'mov' => 'video/quicktime',
+        ];
+        $file = isset($_FILES['media']) && is_array($_FILES['media']) ? $_FILES['media'] : null;
+        $upload_error = $file ? (int) ($file['error'] ?? UPLOAD_ERR_NO_FILE) : UPLOAD_ERR_NO_FILE;
+        $has_media = $upload_error !== UPLOAD_ERR_NO_FILE;
+
+        if ($has_media) {
+            if (in_array($upload_error, [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)) {
+                return new WP_Error('astro_review_media_size', 'El archivo supera el tamaño permitido.', ['status' => 413]);
+            }
+            if ($upload_error !== UPLOAD_ERR_OK) {
+                return new WP_Error('astro_review_media_upload', 'No pudimos recibir el archivo. Inténtalo nuevamente.', ['status' => 400]);
+            }
+
+            require_once ABSPATH . 'wp-admin/includes/file.php';
+            $checked = wp_check_filetype_and_ext($file['tmp_name'], (string) $file['name'], $media_mimes);
+            $mime = (string) ($checked['type'] ?? '');
+            if (!$mime) {
+                return new WP_Error('astro_review_media_type', 'Formato de archivo no permitido.', ['status' => 400]);
+            }
+
+            $limit = (strpos($mime, 'image/') === 0 ? 8 : 40) * MB_IN_BYTES;
+            if ((int) filesize($file['tmp_name']) > $limit) {
+                return new WP_Error('astro_review_media_size', 'El archivo supera el tamaño permitido.', ['status' => 413]);
+            }
+        }
+
         $already = get_comments([
             'post_id' => $product_id,
             'user_id' => $user->ID,
@@ -718,31 +773,15 @@ final class Astro_Headless_Auth {
             );
         }
 
-        if (!empty($_FILES['media']['tmp_name'])) {
-            $file = $_FILES['media'];
-            $mime = isset($file['type']) ? (string)$file['type'] : '';
-            $size = isset($file['size']) ? (int)$file['size'] : 0;
-
-            $allowed_images = ['image/jpeg', 'image/png', 'image/webp'];
-            $allowed_videos = ['video/mp4', 'video/webm', 'video/quicktime'];
-            $is_image = in_array($mime, $allowed_images, true);
-            $is_video = in_array($mime, $allowed_videos, true);
-
-            if (!$is_image && !$is_video) {
-                wp_delete_comment($comment_id, true);
-                return new WP_Error('astro_review_media_type', 'Formato de archivo no permitido.', ['status' => 400]);
-            }
-
-            if (($is_image && $size > 8 * 1024 * 1024) || ($is_video && $size > 40 * 1024 * 1024)) {
-                wp_delete_comment($comment_id, true);
-                return new WP_Error('astro_review_media_size', 'El archivo supera el tamaño permitido.', ['status' => 413]);
-            }
-
+        if ($has_media) {
             require_once ABSPATH . 'wp-admin/includes/file.php';
             require_once ABSPATH . 'wp-admin/includes/media.php';
             require_once ABSPATH . 'wp-admin/includes/image.php';
 
-            $attachment_id = media_handle_upload('media', $product_id);
+            $attachment_id = media_handle_upload('media', $product_id, [], [
+                'test_form' => false,
+                'mimes' => $media_mimes,
+            ]);
 
             if (is_wp_error($attachment_id)) {
                 wp_delete_comment($comment_id, true);
@@ -1212,6 +1251,16 @@ final class Astro_Headless_Auth {
             return new \WP_REST_Response(['ok' => false, 'message' => 'Orden inválida.'], 403);
         }
 
+        // Solo completa la orden recién creada o una que aún espera su pago. Después,
+        // la clave de la orden no permite cambiar direcciones ni documento.
+        $created = $order->get_date_created();
+        $is_recent = $created && (time() - $created->getTimestamp()) <= 900;
+        $has_document = (string) $order->get_meta('_astro_document_type', true) !== '';
+
+        if (!self::order_can_retry_payment($order) && ($has_document || !$is_recent)) {
+            return new \WP_REST_Response(['ok' => false, 'message' => 'Este pedido ya no admite cambios.'], 409);
+        }
+
         $mode = self::sanitize_fiscal_document_mode(
             get_option('astro_fiscal_document_mode', 'boleta_factura')
         );
@@ -1321,6 +1370,14 @@ final class Astro_Headless_Auth {
         ];
 
         if ($existing) {
+            // Una compra terminada no se reabre: el siguiente carrito usa otro token.
+            if ($existing->status === 'completed') {
+                $token = bin2hex(random_bytes(32));
+                $existing = null;
+            }
+        }
+
+        if ($existing) {
             // Si la persona volvió al checkout después de un correo, lo marcamos recuperado.
             if ($existing->recovery_email_sent_at && !$existing->recovered_at) {
                 $data['recovered_at'] = $now;
@@ -1427,7 +1484,8 @@ final class Astro_Headless_Auth {
         global $wpdb;
 
         $table = self::checkout_table();
-        $cutoff = gmdate('Y-m-d H:i:s', current_time('timestamp', true) - HOUR_IN_SECONDS);
+        // updated_at se guarda en la hora local del sitio; el corte también.
+        $cutoff = gmdate('Y-m-d H:i:s', current_time('timestamp') - HOUR_IN_SECONDS);
 
         $rows = $wpdb->get_results(
             $wpdb->prepare(
@@ -1443,10 +1501,25 @@ final class Astro_Headless_Auth {
         );
 
         foreach ($rows as $row) {
-            $billing = json_decode((string)$row->billing_json, true);
-            if (!is_array($billing)) $billing = [];
+            $cart = json_decode((string)$row->cart_json, true);
+            $mail_key = 'astro_recovery_mail_' . hash('sha256', strtolower((string)$row->email));
 
-            $name = sanitize_text_field($billing['first_name'] ?? '');
+            // Sin productos no hay nada que recordar, y cada dirección recibe como
+            // máximo un recordatorio al día aunque existan varios carritos.
+            if (!is_array($cart) || !$cart || get_transient($mail_key)) {
+                $wpdb->update($table, [
+                    'status' => 'abandoned',
+                    'abandoned_at' => $row->abandoned_at ?: current_time('mysql'),
+                    'recovery_email_sent_at' => current_time('mysql'),
+                ], ['id' => (int)$row->id]);
+                continue;
+            }
+
+            // El correo y el nombre de un invitado no están verificados: solo se
+            // saluda por su nombre a quien tenía una sesión iniciada.
+            $name = $row->user_id
+                ? sanitize_text_field((string) get_user_meta((int)$row->user_id, 'first_name', true))
+                : '';
             $subject = '¿Aún lo estás pensando? Tu carrito te espera';
             $recovery_url = rtrim(ASTRO_FRONTEND_URL, '/') . '/checkout/recover/' . rawurlencode($row->token);
 
@@ -1471,7 +1544,10 @@ final class Astro_Headless_Auth {
                 'abandoned_at' => $row->abandoned_at ?: current_time('mysql'),
             ];
 
-            if ($sent) $update['recovery_email_sent_at'] = current_time('mysql');
+            if ($sent) {
+                $update['recovery_email_sent_at'] = current_time('mysql');
+                set_transient($mail_key, 1, DAY_IN_SECONDS);
+            }
 
             $wpdb->update($table, $update, ['id' => (int)$row->id]);
         }
@@ -1498,17 +1574,16 @@ final class Astro_Headless_Auth {
         $order_id = (int)$order_id;
         if (!$order_id) return;
 
-        // Si el pago falló/canceló, habilitamos nuevamente el recordatorio.
-        $wpdb->update(
-            self::checkout_table(),
-            [
-                'status' => 'active',
-                'updated_at' => current_time('mysql'),
-                'recovery_email_sent_at' => null,
-                'abandoned_at' => null,
-            ],
-            ['order_id' => $order_id]
-        );
+        // Si el pago falló/canceló, habilitamos nuevamente el recordatorio, salvo
+        // que la compra ya se hubiera completado (por ejemplo, una devolución).
+        $wpdb->query($wpdb->prepare(
+            'UPDATE ' . self::checkout_table() . "
+                SET status = 'active', updated_at = %s,
+                    recovery_email_sent_at = NULL, abandoned_at = NULL
+              WHERE order_id = %d AND status <> 'completed'",
+            current_time('mysql'),
+            $order_id
+        ));
     }
 
     private static function order_can_retry_payment($order) {
@@ -1969,7 +2044,9 @@ final class Astro_Headless_Auth {
             return new WP_Error('astro_payment_method_missing', 'El pedido no tiene un medio de pago asociado.', ['status' => 400]);
         }
 
-        $gateways = WC_Payment_Gateways::instance()->payment_gateways();
+        // Solo medios habilitados: payment_gateways() incluye también los desactivados
+        // y algunos (contra entrega) marcan el pedido como pagado sin cobrar.
+        $gateways = WC_Payment_Gateways::instance()->get_available_payment_gateways();
         $gateway = $gateways[$gateway_id] ?? null;
 
         if (!$gateway || !is_object($gateway) || !method_exists($gateway, 'process_payment')) {
@@ -2005,8 +2082,9 @@ final class Astro_Headless_Auth {
 
 
     public static function claim_order($request) {
-        $user=self::current_user(); if(is_wp_error($user))return $user; $id=(int)(self::json_body($request)['order_id']??0); $order=wc_get_order($id);
-        if(!$order)return new WP_Error('astro_order_not_found','Pedido no encontrado.',['status'=>404]);
+        $user=self::current_user(); if(is_wp_error($user))return $user; $b=self::json_body($request); $id=(int)($b['order_id']??0); $order=$id?wc_get_order($id):false;
+        // La clave demuestra que quien reclama es quien creó el pedido.
+        if(!$order||!hash_equals((string)$order->get_order_key(),(string)($b['order_key']??'')))return new WP_Error('astro_order_not_found','Pedido no encontrado.',['status'=>404]);
         if((int)$order->get_customer_id()===(int)$user->ID)return ['claimed'=>true];
         if((int)$order->get_customer_id()!==0)return new WP_Error('astro_order_owned','Ese pedido ya pertenece a otra cuenta.',['status'=>403]);
         $email=strtolower(trim($order->get_billing_email()));

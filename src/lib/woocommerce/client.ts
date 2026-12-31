@@ -117,7 +117,9 @@ export async function wcFetch(
   const response = await fetch(url.toString(), {
     ...init,
     headers,
-    cache: 'no-store'
+    cache: 'no-store',
+    // Las lecturas no deben colgar la página. Una escritura no se corta: pudo completarse.
+    signal: method === 'GET' ? AbortSignal.timeout(8000) : undefined
   });
 
   /**

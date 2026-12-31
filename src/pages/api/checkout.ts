@@ -100,7 +100,11 @@ export const POST: APIRoute = async (ctx) => {
       // Crear la orden NO significa que el pago haya terminado.
       // Conservamos Cart-Token y Nonce durante el flujo del gateway para que
       // una cancelación, rechazo o retorno permita reintentar el checkout.
-      await claimOrder(ctx, Number(data.order_id));
+      await claimOrder(
+        ctx,
+        Number(data.order_id),
+        String(data.order_key || ""),
+      );
 
       stage = "fiscal-data";
       await saveOrderFiscalData(

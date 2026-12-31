@@ -285,8 +285,8 @@ export async function clearCart(ctx: APIContext) {
   return getCart(ctx);
 }
 
-export async function restoreCartSnapshot(ctx: APIContext, items: any[] = []) {
-  await clearCart(ctx);
+async function addSnapshotItems(ctx: APIContext, items: any[]) {
+  let added = 0;
 
   for (const item of items) {
     const id = Number(item?.id || 0);
@@ -300,10 +300,34 @@ export async function restoreCartSnapshot(ctx: APIContext, items: any[] = []) {
         })).filter((entry: any) => entry.attribute && entry.value)
       : [];
 
-    await addItem(ctx, id, quantity, variation);
+    try {
+      await addItem(ctx, id, quantity, variation);
+      added++;
+    } catch (error: any) {
+      // Un producto agotado o retirado no debe impedir recuperar los demás.
+      console.error('Cart item not restored', { id, status: error?.status, code: error?.code });
+    }
   }
 
-  return getCart(ctx);
+  return added;
+}
+
+/** Reemplaza el carrito. Si no se puede agregar nada, conserva el que había. */
+export async function restoreCartSnapshot(ctx: APIContext, items: any[] = []) {
+  const previous = (await getCart(ctx)).items;
+  await clearCart(ctx);
+
+  const added = await addSnapshotItems(ctx, items);
+  if (!added) {
+    await addSnapshotItems(ctx, previous);
+    throw Object.assign(
+      new Error('Los productos de este carrito ya no están disponibles.'),
+      { status: 409 }
+    );
+  }
+
+  await getCart(ctx);
+  return { missing: items.length - added };
 }
 
 

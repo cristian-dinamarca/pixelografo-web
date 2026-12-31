@@ -11,9 +11,25 @@ import { me } from "@/lib/auth/session";
 
 import { getStoreSettings } from "@/lib/store-settings";
 
+import StoreUnavailable from "@/components/content/StoreUnavailable.astro";
+
 const { slug } = Astro.params;
-const product = await getProductBySlug(Astro, slug!);
-if (!product) Astro.response.status = 404;
+let loadError = false;
+let product: any = null;
+let variations: any[] = [];
+try {
+  product = await getProductBySlug(Astro, slug!);
+  if (product?.type === "variable")
+    variations = await getVariations(Astro, product.id);
+} catch (error: any) {
+  console.error("Product load failed", {
+    status: error?.status,
+    code: error?.code,
+  });
+  loadError = true;
+  product = null;
+}
+if (!product) Astro.response.status = loadError ? 503 : 404;
 
 const productAttributes = Array.isArray(product?.attributes)
   ? product.attributes
@@ -60,8 +76,6 @@ const purchaseInfoAttributes = productAttributes.filter(
     ["color", "size"].includes(attributeKind(attribute)),
 );
 
-const variations =
-  product?.type === "variable" ? await getVariations(Astro, product.id) : [];
 const categories = Array.isArray(product?.categories) ? product.categories : [];
 
 const shortDescription = String(product?.short_description || "").trim();
@@ -226,6 +240,7 @@ if (product) {
       {
         headers: { Accept: "application/json" },
         cache: "no-store",
+        signal: AbortSignal.timeout(5000),
       },
     );
     if (response.ok) reviewData = await response.json();
@@ -278,7 +293,7 @@ const schemaPrice = product
   : 0;
 
 const productUrl = product
-  ? new URL(`/producto/${product.slug}`, Astro.url.origin).href
+  ? new URL(`/producto/${product.slug}`, Astro.site ?? Astro.url).href
   : Astro.url.href;
 
 const schemaReviews = Array.isArray(reviewData?.reviews)
@@ -373,8 +388,14 @@ const productSchemaJson = productSchema
 import StoreProduct from "@/components/section/StoreProduct.astro";
 ---
 
-<Layout title={product?.name || "Producto no encontrado"}>
+<Layout
+  title={loadError
+    ? "Producto no disponible"
+    : product?.name || "Producto no encontrado"}
+>
+  <StoreUnavailable render={loadError} />
   <StoreProduct
+    render={!loadError}
     variations={variations}
     variationAttributeLabels={variationAttributeLabels}
     colorAttributeKeys={colorAttributeKeys}

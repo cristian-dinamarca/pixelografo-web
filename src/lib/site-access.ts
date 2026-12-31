@@ -44,20 +44,20 @@ export function hasSiteAccess(
   );
 }
 
-export function safeReturnPath(value: string | null): string {
+export function safeReturnPath(value: string | null, fallback = "/"): string {
   if (
     !value ||
     !value.startsWith("/") ||
     value.startsWith("//") ||
     /[\\\u0000-\u0020]/.test(value)
   )
-    return "/";
+    return fallback;
   const destination = new URL(value, "https://pixelografo.invalid");
   if (
     destination.origin !== "https://pixelografo.invalid" ||
     destination.pathname.replace(/\/+$/, "") === "/acceso"
   )
-    return "/";
+    return fallback;
   return destination.pathname + destination.search + destination.hash;
 }
 

@@ -3,9 +3,43 @@ import Section from "@/components/wrapper/Section.astro";
 interface Props {
   /** Set to `false` to omit the component. */
   render?: boolean;
-  orderId: any;
+  /** Order as confirmed by WooCommerce, or `null` if it could not be read. */
+  order: any;
 }
-const { render = true, orderId } = Astro.props;
+const { render = true, order } = Astro.props;
+
+const status = String(order?.status || "");
+const view = ["processing", "completed"].includes(status)
+  ? {
+      icon: "✓",
+      eyebrow: "Compra confirmada",
+      title: "Gracias por tu compra",
+      text: "Tu pedido fue confirmado.",
+      detail: "Tu pedido está confirmado",
+    }
+  : ["failed", "cancelled"].includes(status)
+    ? {
+        icon: "!",
+        eyebrow: "Revisa tu pago",
+        title: "Pago no completado",
+        text: "El pago de este pedido no se completó. Puedes intentarlo nuevamente desde tu cuenta.",
+        detail: "Tu pedido no está pagado",
+      }
+    : ["pending", "on-hold"].includes(status)
+      ? {
+          icon: "…",
+          eyebrow: "Pedido recibido",
+          title: "Estamos esperando tu pago",
+          text: "Recibimos tu pedido. Te avisaremos por correo cuando se confirme el pago.",
+          detail: "Tu pedido está pendiente",
+        }
+      : {
+          icon: "…",
+          eyebrow: "Estado de tu pedido",
+          title: "Revisa tu correo",
+          text: "No pudimos consultar el estado del pago en este momento. Si tu compra se completó, recibirás la confirmación por correo.",
+          detail: "Consulta tu pedido",
+        };
 
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
@@ -18,21 +52,21 @@ import Button from "@/components/Button.astro";
     <Section class="store-payment-success_wrap" paddingTop="7">
       <section class="payment-result">
         <div class="payment-result-icon" aria-hidden="true">
-          ✓
+          {view.icon}
         </div>
-        <p class="payment-result-eyebrow">Compra confirmada</p>
+        <p class="payment-result-eyebrow">{view.eyebrow}</p>
         <Heading tag="h1" variant="h2">
-          Gracias por tu compra
+          {view.title}
         </Heading>
-        <Paragraph>Tu pago fue confirmado por Webpay.</Paragraph>
-        {orderId && (
+        <Paragraph>{view.text}</Paragraph>
+        {order?.number && (
           <Paragraph>
-            Número de pedido: <strong>{orderId}</strong>
+            Número de pedido: <strong>{order.number}</strong>
           </Paragraph>
         )}
         <div class="payment-result-details">
           <>
-            <h2>Tu pedido está confirmado</h2>
+            <h2>{view.detail}</h2>
             <p>
               Puedes consultar los detalles y el estado de tu compra en tu
               cuenta.

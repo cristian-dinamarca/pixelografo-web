@@ -6,8 +6,16 @@ interface Props {
   token: any;
   recovery: any;
   errorMessage: any;
+  /** Products that could not be restored. */
+  missing?: number;
 }
-const { render = true, token, recovery, errorMessage } = Astro.props;
+const {
+  render = true,
+  token,
+  recovery,
+  errorMessage,
+  missing = 0,
+} = Astro.props;
 
 import Heading from "@/components/typography/Heading.astro";
 import Paragraph from "@/components/typography/Paragraph.astro";
@@ -27,6 +35,21 @@ import Button from "@/components/Button.astro";
             <Paragraph>{errorMessage}</Paragraph>
             <Button element="link" variant="link" href="/tienda">
               Volver a la tienda
+            </Button>
+          </>
+        ) : missing > 0 ? (
+          <>
+            <Heading tag="h1" variant="h2">
+              Recuperamos parte de tu carrito
+            </Heading>
+            <Paragraph>
+              {missing === 1
+                ? "Un producto ya no está disponible."
+                : `${missing} productos ya no están disponibles.`}{" "}
+              Los demás te esperan en el checkout.
+            </Paragraph>
+            <Button element="link" emphasis="dark" href="/checkout?recovered=1">
+              Continuar con la compra
             </Button>
           </>
         ) : (
@@ -52,6 +75,7 @@ import Button from "@/components/Button.astro";
   is:inline
   define:vars={{
     canRecover: render && !errorMessage,
+    redirectNow: missing === 0,
     recoveryBilling: recovery?.billing || {},
     recoveryToken: recovery?.token || token,
   }}
@@ -68,7 +92,7 @@ import Button from "@/components/Button.astro";
       );
       sessionStorage.setItem("astro_checkout_session_token_v1", recoveryToken);
     } catch {}
-    location.replace("/checkout?recovered=1");
+    if (redirectNow) location.replace("/checkout?recovered=1");
   }
 </script>
 <style is:global>

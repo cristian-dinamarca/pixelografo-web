@@ -1,13 +1,11 @@
 import type { APIRoute } from "astro";
 import { verifyEmailCode } from "../../../../lib/auth/session";
+import { safeReturnPath } from "../../../../lib/site-access";
 
 export const prerender = false;
 
-function safeRedirect(value: string | null) {
-  if (!value || !value.startsWith("/") || value.startsWith("//"))
-    return "/mi-cuenta";
-  return value;
-}
+const safeRedirect = (value: string | null) =>
+  safeReturnPath(value, "/mi-cuenta");
 
 export const POST: APIRoute = async (ctx) => {
   const contentType = ctx.request.headers.get("content-type") || "";

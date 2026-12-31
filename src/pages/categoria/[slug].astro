@@ -8,12 +8,18 @@ import {
   getProductPage,
 } from "@/lib/woocommerce/products";
 
+import StoreUnavailable from "@/components/content/StoreUnavailable.astro";
+
 const { slug } = Astro.params;
+let loadError = false;
 const [category, categories] = await Promise.all([
-  getCategoryBySlug(Astro, slug!),
+  getCategoryBySlug(Astro, slug!).catch(() => {
+    loadError = true;
+    return null;
+  }),
   getProductCategories(Astro).catch(() => []),
 ]);
-if (!category) Astro.response.status = 404;
+if (!category) Astro.response.status = loadError ? 503 : 404;
 const requestedPage = Number(Astro.url.searchParams.get("page") || 1);
 const page = Number.isSafeInteger(requestedPage) && requestedPage > 0
   ? requestedPage
@@ -47,7 +53,9 @@ import StoreCategory from "@/components/section/StoreCategory.astro";
 ---
 
 <Layout title={category?.name || "Categoría"}>
+  <StoreUnavailable render={loadError} />
   <StoreCategory
+    render={!loadError}
     category={category}
     categories={categories}
     products={products}

@@ -83,6 +83,7 @@ const sessionUrl = await moduleUrl("../src/lib/auth/session.ts", {
 const { POST } = await import(
   await moduleUrl("../src/pages/api/auth/code/request.ts", {
     "../../../../lib/auth/session": sessionUrl,
+    "../../../../lib/rate-limit": await moduleUrl("../src/lib/rate-limit.ts"),
   })
 );
 const originalFetch = globalThis.fetch;
@@ -93,6 +94,7 @@ try {
       headers: { "Retry-After": "90" },
     });
   const response = await POST({
+    clientAddress: "192.0.2.1",
     request: new Request("http://localhost/api/auth/code/request", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -110,6 +112,31 @@ try {
     "A limit must never be reported as a nonexistent account",
   );
   assert.match(result.error, /temporalmente limitada/);
+
+  let upstream = 0;
+  globalThis.fetch = async () => {
+    upstream++;
+    return Response.json({ success: true, exists: false });
+  };
+  const ask = (clientAddress) =>
+    POST({
+      clientAddress,
+      request: new Request("http://localhost/api/auth/code/request", {
+        method: "POST",
+        body: JSON.stringify({ email: "test@example.test" }),
+      }),
+    });
+  for (let i = 0; i < 20; i++)
+    assert.equal((await ask("192.0.2.2")).status, 200);
+  const blocked = await ask("192.0.2.2");
+  assert.equal(blocked.status, 429);
+  assert(Number(blocked.headers.get("Retry-After")) > 0);
+  assert.equal(upstream, 20, "A limited visitor must not reach WordPress");
+  assert.equal(
+    (await ask("192.0.2.3")).status,
+    200,
+    "One visitor must not block the others",
+  );
 } finally {
   globalThis.fetch = originalFetch;
 }

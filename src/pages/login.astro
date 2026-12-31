@@ -1,6 +1,7 @@
 ---
 export const prerender = false;
 import { me } from "@/lib/auth/session";
+import { safeReturnPath } from "@/lib/site-access";
 
 Astro.response.headers.set(
   "Cache-Control",
@@ -9,12 +10,10 @@ Astro.response.headers.set(
 Astro.response.headers.set("Pragma", "no-cache");
 Astro.response.headers.set("Expires", "0");
 
-const requestedRedirect =
-  Astro.url.searchParams.get("redirect") || "/mi-cuenta";
-const safeRedirect =
-  requestedRedirect.startsWith("/") && !requestedRedirect.startsWith("//")
-    ? requestedRedirect
-    : "/mi-cuenta";
+const safeRedirect = safeReturnPath(
+  Astro.url.searchParams.get("redirect"),
+  "/mi-cuenta",
+);
 const loginError = Astro.url.searchParams.get("error");
 
 /*

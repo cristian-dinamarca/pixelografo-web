@@ -59,11 +59,10 @@ for (const route of [
   assert.equal(response.status, 200, route);
   const html = await response.text();
   assert.match(html, /lang="es-CL"/, route);
-  assert.match(html, /store-nav_wrap/, route);
-  assert.match(html, /store-footer_wrap/, route);
-  if (route === "/")
-    assert.doesNotMatch(html, /<nav class="store-breadcrumb_wrap"/);
-  else assert.match(html, /store-breadcrumb_wrap/, route);
+  // Checkout and payment pages use a reduced header without navigation.
+  const shell = /^\/(?:checkout|pago)/.test(route);
+  assert.match(html, shell ? /checkout-shell-header/ : /shop-header/, route);
+  assert.match(html, shell ? /checkout-shell-footer/ : /shop-footer/, route);
   assert.match(html, /button_wrap/, route);
   assert.doesNotMatch(html, /undefined is not|An error occurred/, route);
   for (const match of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)) {
