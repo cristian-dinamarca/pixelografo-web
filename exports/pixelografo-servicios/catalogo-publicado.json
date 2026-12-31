@@ -30,14 +30,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 143,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-100x100.png 100w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-retrato.png 1200w",
+        "id": 171,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-retrato.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-retrato-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-retrato.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-retrato-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-retrato-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-retrato-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-retrato-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-retrato-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-retrato-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-foto-retrato",
+        "name": "px-real-foto-retrato",
         "alt": ""
       }
     ],
@@ -144,15 +144,15 @@
     "review_count": 0,
     "images": [
       {
-        "id": 141,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-600x600.png 600w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-book.png 1200w",
+        "id": 173,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-book-v2.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-book-v2-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-book-v2.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-book-v2-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-book-v2-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-book-v2-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-book-v2-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-book-v2-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-book-v2-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-foto-book",
-        "alt": ""
+        "name": "px-real-foto-book-v2",
+        "alt": "Fotografía de referencia de una sesión de book en estudio"
       }
     ],
     "categories": [
@@ -258,14 +258,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 142,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-100x100.png 100w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-foto-eventos.png 1200w",
+        "id": 169,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-eventos.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-eventos-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-eventos.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-eventos-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-eventos-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-eventos-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-eventos-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-eventos-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-foto-eventos-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-foto-eventos",
+        "name": "px-real-foto-eventos",
         "alt": ""
       }
     ],
@@ -372,14 +372,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 140,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-100x100.png 100w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-portafolio.png 1200w",
+        "id": 167,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-portafolio.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-portafolio-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-portafolio.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-portafolio-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-portafolio-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-portafolio-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-portafolio-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-portafolio-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-portafolio-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-web-portafolio",
+        "name": "px-real-dig-web-portafolio",
         "alt": ""
       }
     ],
@@ -486,14 +486,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 130,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-1024x1024.png 1024w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-05.png 1200w",
+        "id": 160,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-05.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-05-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-05.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-05-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-05-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-05-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-05-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-05-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-05-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-servicios-05",
+        "name": "px-real-dig-servicios-05",
         "alt": ""
       }
     ],
@@ -621,14 +621,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 131,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-100x100.png 100w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-04.png 1200w",
+        "id": 159,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-04.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-04-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-04.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-04-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-04-768x1024.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-04-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-04-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-04-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-04-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-servicios-04",
+        "name": "px-real-dig-servicios-04",
         "alt": ""
       }
     ],
@@ -756,14 +756,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 129,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-100x100.png 100w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-03.png 1200w",
+        "id": 157,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-03.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-03-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-03.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-03-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-03-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-03-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-03-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-03-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-03-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-servicios-03",
+        "name": "px-real-dig-servicios-03",
         "alt": ""
       }
     ],
@@ -891,14 +891,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 132,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-600x600.png 600w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-02.png 1200w",
+        "id": 152,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-02.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-02-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-02.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-02-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-02-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-02-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-02-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-02-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-02-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-servicios-02",
+        "name": "px-real-dig-servicios-02",
         "alt": ""
       }
     ],
@@ -1026,14 +1026,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 128,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-100x100.png 100w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-servicios-01.png 1200w",
+        "id": 151,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-01.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-01-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-01.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-01-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-01-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-01-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-01-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-01-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-servicios-01-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-servicios-01",
+        "name": "px-real-dig-servicios-01",
         "alt": ""
       }
     ],
@@ -1161,14 +1161,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 126,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-100x100.png 100w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-05.png 1200w",
+        "id": 154,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-05.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-05-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-05.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-05-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-05-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-05-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-05-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-05-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-05-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-ia-05",
+        "name": "px-real-dig-ia-05",
         "alt": ""
       }
     ],
@@ -1296,14 +1296,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 124,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-1024x1024.png 1024w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-04.png 1200w",
+        "id": 156,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-04.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-04-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-04.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-04-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-04-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-04-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-04-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-04-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-04-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-ia-04",
+        "name": "px-real-dig-ia-04",
         "alt": ""
       }
     ],
@@ -1431,14 +1431,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 123,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-600x600.png 600w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-03.png 1200w",
+        "id": 153,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-03.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-03-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-03.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-03-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-03-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-03-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-03-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-03-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-03-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-ia-03",
+        "name": "px-real-dig-ia-03",
         "alt": ""
       }
     ],
@@ -1566,14 +1566,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 122,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-600x600.png 600w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-02.png 1200w",
+        "id": 155,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-02.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-02-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-02.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-02-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-02-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-02-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-02-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-02-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-02-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-ia-02",
+        "name": "px-real-dig-ia-02",
         "alt": ""
       }
     ],
@@ -1701,14 +1701,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 125,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-100x100.png 100w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-ia-01.png 1200w",
+        "id": 150,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-01.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-01-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-01.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-01-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-01-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-01-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-01-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-01-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-ia-01-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-ia-01",
+        "name": "px-real-dig-ia-01",
         "alt": ""
       }
     ],
@@ -1836,14 +1836,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 127,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-100x100.png 100w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-saas-01.png 1200w",
+        "id": 158,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-saas-01.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-saas-01-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-saas-01.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-saas-01-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-saas-01-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-saas-01-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-saas-01-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-saas-01-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-saas-01-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-saas-01",
+        "name": "px-real-dig-saas-01",
         "alt": ""
       }
     ],
@@ -1977,14 +1977,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 134,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-100x100.png 100w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-03.png 1200w",
+        "id": 163,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-03.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-03-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-03.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-03-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-03-600x800.jpg 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-03-768x1024-1.jpg 768w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-03-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-03-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-03-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-software-03",
+        "name": "px-real-dig-software-03",
         "alt": ""
       }
     ],
@@ -2118,14 +2118,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 137,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-100x100.png 100w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-02.png 1200w",
+        "id": 162,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-02.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-02-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-02.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-02-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-02-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-02-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-02-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-02-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-02-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-software-02",
+        "name": "px-real-dig-software-02",
         "alt": ""
       }
     ],
@@ -2259,14 +2259,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 133,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-100x100.png 100w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-software-01.png 1200w",
+        "id": 161,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-01.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-01-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-01.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-01-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-01-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-01-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-01-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-01-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-software-01-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-software-01",
+        "name": "px-real-dig-software-01",
         "alt": ""
       }
     ],
@@ -2400,14 +2400,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 139,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-600x600.png 600w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-04.png 1200w",
+        "id": 168,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-04.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-04-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-04.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-04-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-04-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-04-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-04-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-04-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-04-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-web-04",
+        "name": "px-real-dig-web-04",
         "alt": ""
       }
     ],
@@ -2541,14 +2541,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 138,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-600x600.png 600w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-03.png 1200w",
+        "id": 166,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-03.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-03-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-03.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-03-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-03-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-03-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-03-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-03-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-03-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-web-03",
+        "name": "px-real-dig-web-03",
         "alt": ""
       }
     ],
@@ -2682,14 +2682,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 135,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-100x100.png 100w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-02.png 1200w",
+        "id": 165,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-02.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-02-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-02.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-02-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-02-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-02-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-02-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-02-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-02-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-web-02",
+        "name": "px-real-dig-web-02",
         "alt": ""
       }
     ],
@@ -2823,14 +2823,14 @@
     "review_count": 0,
     "images": [
       {
-        "id": 136,
-        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01.png",
-        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-300x300-1.png",
-        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01.png 1200w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-600x600.png 600w",
-        "sizes": "(max-width: 1200px) 100vw, 1200px",
-        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-300x300-1.png 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-150x150.png 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-768x768.png 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-1024x1024.png 1024w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-100x100.png 100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01-600x600.png 600w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-dig-web-01.png 1200w",
+        "id": 164,
+        "src": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-01.jpg",
+        "thumbnail": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-01-300x300.jpg",
+        "srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-01.jpg 1100w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-01-225x300.jpg 225w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-01-768x1024-1.jpg 768w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-01-600x800.jpg 600w",
+        "sizes": "(max-width: 1100px) 100vw, 1100px",
+        "thumbnail_srcset": "https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-01-300x300.jpg 300w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-01-150x150.jpg 150w, https://admin.pixelografo.cl/wp-content/uploads/2026/12/px-real-dig-web-01-100x100.jpg 100w",
         "thumbnail_sizes": "(max-width: 300px) 100vw, 300px",
-        "name": "px-dig-web-01",
+        "name": "px-real-dig-web-01",
         "alt": ""
       }
     ],

@@ -486,6 +486,16 @@ body.store-layout_wrap {
   object-fit: contain;
   mix-blend-mode: multiply;
 }
+/* Interface previews and photographs already include their intended framing. */
+.store-layout_wrap .card_wrap.product:not(.compact) .card_visual:has(img[src*="/px-real-"]) {
+  padding: 0;
+}
+.store-layout_wrap .card_wrap.product:not(.compact) .card_visual img[src*="/px-real-"] {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
 .store-layout_wrap .card_wrap.product:not(.compact) .card_content {
   padding: var(--product-image-gap) 0 0 !important;
   display: flex;

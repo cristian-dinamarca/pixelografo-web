@@ -18,6 +18,8 @@ Resultado: 22 productos publicados y 22 imágenes principales distintas. Los 21 
 - `crear-productos.csv`: cuatro productos nuevos importados (portafolio y tres servicios de fotografía). No volver a importar como nuevos: para futuras actualizaciones usar sus IDs/SKU del catálogo publicado.
 - `productos.json`: datos preparados para la reorganización.
 - `contenido-editorial.json`: textos y rutas de imágenes locales para el sitio. En WordPress se guardaron las URLs de las imágenes subidas a Medios.
-- `imagenes/`: ilustraciones conceptuales originales, una por servicio, en SVG y PNG. No representan trabajos realizados ni fotografías de clientes.
+- `imagenes/`: primera versión archivada de las ilustraciones.
+- `imagenes-profesionales/`: versión vigente, con 19 interfaces originales en español y tres fotografías reales de referencia. Incluye fuentes y licencias.
+- `actualizar-imagenes.csv`: actualización de las imágenes de los 22 productos existentes.
 
 Los cambios de menú y textos de Astro requieren desplegar el código. El catálogo, las imágenes y el contenido editorial ya se guardaron en WordPress.

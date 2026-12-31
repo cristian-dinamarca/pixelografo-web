@@ -1,0 +1,112 @@
+[
+  {
+    "sku": "PX-DIG-WEB-02",
+    "name": "Landing page",
+    "file": "px-real-dig-web-02.jpg"
+  },
+  {
+    "sku": "PX-DIG-WEB-04",
+    "name": "Blog",
+    "file": "px-real-dig-web-04.jpg"
+  },
+  {
+    "sku": "PX-DIG-WEB-01",
+    "name": "Sitio web corporativo",
+    "file": "px-real-dig-web-01.jpg"
+  },
+  {
+    "sku": "PX-DIG-WEB-03",
+    "name": "Tienda online",
+    "file": "px-real-dig-web-03.jpg"
+  },
+  {
+    "sku": "PX-DIG-WEB-PORTAFOLIO",
+    "name": "Portafolio web",
+    "file": "px-real-dig-web-portafolio.jpg"
+  },
+  {
+    "sku": "PX-DIG-SOFTWARE-01",
+    "name": "Desarrollo de app Android",
+    "file": "px-real-dig-software-01.jpg"
+  },
+  {
+    "sku": "PX-DIG-SOFTWARE-02",
+    "name": "Desarrollo de app iOS",
+    "file": "px-real-dig-software-02.jpg"
+  },
+  {
+    "sku": "PX-DIG-SOFTWARE-03",
+    "name": "Desarrollo de app Mac",
+    "file": "px-real-dig-software-03.jpg"
+  },
+  {
+    "sku": "PX-DIG-SAAS-01",
+    "name": "SaaS de administración de negocio",
+    "file": "px-real-dig-saas-01.jpg"
+  },
+  {
+    "sku": "PX-DIG-IA-01",
+    "name": "Asistente de preguntas frecuentes con IA",
+    "file": "px-real-dig-ia-01.jpg"
+  },
+  {
+    "sku": "PX-DIG-IA-02",
+    "name": "Automatización de procesos conectados",
+    "file": "px-real-dig-ia-02.jpg"
+  },
+  {
+    "sku": "PX-DIG-IA-03",
+    "name": "Clasificación de documentos asistida por IA",
+    "file": "px-real-dig-ia-03.jpg"
+  },
+  {
+    "sku": "PX-DIG-IA-04",
+    "name": "Agente de IA para tareas supervisadas",
+    "file": "px-real-dig-ia-04.jpg"
+  },
+  {
+    "sku": "PX-DIG-IA-05",
+    "name": "Automatización de atención y seguimiento",
+    "file": "px-real-dig-ia-05.jpg"
+  },
+  {
+    "sku": "PX-DIG-SERVICIOS-01",
+    "name": "Diagnóstico tecnológico de proyecto",
+    "file": "px-real-dig-servicios-01.jpg"
+  },
+  {
+    "sku": "PX-DIG-SERVICIOS-02",
+    "name": "Optimización de rendimiento web",
+    "file": "px-real-dig-servicios-02.jpg"
+  },
+  {
+    "sku": "PX-DIG-SERVICIOS-03",
+    "name": "Migración de sitio y contenidos",
+    "file": "px-real-dig-servicios-03.jpg"
+  },
+  {
+    "sku": "PX-DIG-SERVICIOS-04",
+    "name": "Implementación de infraestructura VPS",
+    "file": "px-real-dig-servicios-04.jpg"
+  },
+  {
+    "sku": "PX-DIG-SERVICIOS-05",
+    "name": "Soporte técnico por alcance",
+    "file": "px-real-dig-servicios-05.jpg"
+  },
+  {
+    "sku": "PX-FOTO-EVENTOS",
+    "name": "Fotografía de eventos",
+    "file": "px-real-foto-eventos.jpg"
+  },
+  {
+    "sku": "PX-FOTO-BOOK",
+    "name": "Book fotográfico digital",
+    "file": "px-real-foto-book-v2.jpg"
+  },
+  {
+    "sku": "PX-FOTO-RETRATO",
+    "name": "Fotografía de retrato",
+    "file": "px-real-foto-retrato.jpg"
+  }
+]
