@@ -3,12 +3,16 @@ import { me } from "@/lib/auth/session";
 import { getCart } from "@/lib/woocommerce/cart";
 import { isCrossSiteMutation } from "@/lib/privacy-security";
 
-import { ACCESS_COOKIE, hasSiteAccess } from "@/lib/site-access";
+import {
+  ACCESS_COOKIE,
+  hasSiteAccess,
+  siteAccessIsEnabled,
+} from "@/lib/site-access";
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const accessPassword = process.env.SITE_ACCESS_PASSWORD || "";
   const pathname = context.url.pathname.replace(/\/+$/, "") || "/";
-  const accessEnabled = !!accessPassword;
+  const accessEnabled = siteAccessIsEnabled(accessPassword);
   if (
     accessEnabled &&
     pathname !== "/acceso" &&

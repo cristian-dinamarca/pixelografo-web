@@ -10,6 +10,7 @@ import {
   passwordMatches,
   recordAccessFailure,
   safeReturnPath,
+  siteAccessIsEnabled,
 } from "@/lib/site-access";
 
 export const prerender = false;
@@ -18,7 +19,7 @@ const destination = safeReturnPath(Astro.url.searchParams.get("next"));
 Astro.response.headers.set("Cache-Control", "private, no-store");
 Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
 if (
-  !password ||
+  !siteAccessIsEnabled(password) ||
   hasSiteAccess(Astro.cookies.get(ACCESS_COOKIE)?.value, password)
 ) {
   return Astro.redirect(destination, 303);
@@ -169,7 +170,9 @@ if (Astro.request.method === "POST") {
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    transition: background-color 450ms ease, color 450ms ease;
+    transition:
+      background-color 450ms ease,
+      color 450ms ease;
   }
   button:is(:hover, :focus-visible) {
     background: #e9f88f;

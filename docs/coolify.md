@@ -68,11 +68,18 @@ Flujo de dominio y puertos: [documentación de Docker Compose de Coolify](https:
 
 ## Contraseña temporal del sitio
 
-En las variables de entorno del servicio `web` en Coolify, configura `SITE_ACCESS_PASSWORD` como secreto disponible en runtime. Usa una contraseña larga y única (al menos 16 caracteres). El Compose la pasa al contenedor sin incorporarla a la imagen: no la configures como variable `PUBLIC_`, ni la guardes en GitHub o Git. Despliega para aplicar el cambio.
+En Coolify → proyecto Pixelógrafo → production → aplicación pixelografo-web → **Environment Variables**, configura estas variables de runtime del servicio `web` y guarda:
 
-Con un valor no vacío, `/acceso` solicita la contraseña antes de servir cualquier página o API de Astro. Una cookie firmada, HttpOnly y Secure en producción recuerda el acceso por 30 días; no se prolonga al navegar. Cambiar la contraseña invalida las cookies existentes. Hay un límite de diez intentos fallidos por dirección de conexión cada quince minutos, almacenado en memoria del proceso; se reinicia al reiniciar el contenedor. El healthcheck `/api/health` sigue público.
+- **Sitio público:** `SITE_ACCESS_ENABLED=false`.
+- **Sitio con contraseña:** `SITE_ACCESS_ENABLED=true` y `SITE_ACCESS_PASSWORD` con una contraseña no vacía, marcada como secreta.
 
-Para publicar la tienda, deja `SITE_ACCESS_PASSWORD` vacío y vuelve a desplegar. Esta protección cubre el sitio Astro, no el acceso directo al backend WordPress, sus endpoints ni los archivos estáticos públicos. Mientras esté activa, las respuestas de Astro llevan `noindex` y `no-store`.
+Después pulsa **Redeploy** para aplicar el cambio. Puedes conservar `SITE_ACCESS_PASSWORD` al desactivar el acceso privado: el interruptor `false` evita solicitarla. El Compose deja el sitio público por defecto.
+
+Usa una contraseña larga y única (al menos 16 caracteres). El Compose la pasa al contenedor sin incorporarla a la imagen: no la configures como variable `PUBLIC_`, ni la guardes en GitHub o Git.
+
+Con el interruptor activo y una contraseña no vacía, `/acceso` solicita la contraseña antes de servir cualquier página o API de Astro. Una cookie firmada, HttpOnly y Secure en producción recuerda el acceso por 30 días; no se prolonga al navegar. Cambiar la contraseña invalida las cookies existentes. Hay un límite de diez intentos fallidos por dirección de conexión cada quince minutos, almacenado en memoria del proceso; se reinicia al reiniciar el contenedor. El healthcheck `/api/health` sigue público.
+
+Para publicar la tienda, configura `SITE_ACCESS_ENABLED=false` y vuelve a desplegar. Con el acceso privado apagado, `/acceso` redirige al sitio. Esta protección cubre el sitio Astro, no el acceso directo al backend WordPress, sus endpoints ni los archivos estáticos públicos. Mientras esté activa, las respuestas de Astro llevan `noindex` y `no-store`.
 
 ## Persistencia y recursos
 

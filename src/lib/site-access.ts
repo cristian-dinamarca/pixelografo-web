@@ -3,6 +3,10 @@ import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 export const ACCESS_COOKIE = "pixelografo_site_access";
 export const ACCESS_SECONDS = 30 * 24 * 60 * 60;
 
+export function siteAccessIsEnabled(password: string): boolean {
+  return !!password && process.env.SITE_ACCESS_ENABLED !== "false";
+}
+
 export function passwordMatches(candidate: string, password: string): boolean {
   if (!password || !candidate) return false;
   const digest = (value: string) => createHash("sha256").update(value).digest();

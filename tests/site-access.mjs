@@ -107,7 +107,9 @@ const { onRequest } = load("src/middleware.ts", {
 });
 // Gate checks happen before route handlers and WooCommerce calls.
 const previous = process.env.SITE_ACCESS_PASSWORD;
+const previousEnabled = process.env.SITE_ACCESS_ENABLED;
 process.env.SITE_ACCESS_PASSWORD = password;
+process.env.SITE_ACCESS_ENABLED = "true";
 try {
   for (const path of [
     "/",
@@ -152,6 +154,27 @@ try {
     assert.equal(response.status, 200);
     assert.equal(response.headers.get("cache-control"), "private, no-store");
   }
+  // Turning the gate off keeps the saved password but makes routes public.
+  process.env.SITE_ACCESS_ENABLED = "false";
+  for (const path of ["/ayuda", "/api/cart"]) {
+    const url = new URL(path, "https://pixelografo.cl");
+    const response = await onRequest(
+      { url, request: new Request(url), cookies: { get: () => undefined } },
+      async () => new Response("public"),
+    );
+    assert.equal(response.status, 200);
+  }
+  assert.equal(access.siteAccessIsEnabled(password), false);
+  process.env.SITE_ACCESS_ENABLED = "true";
+  assert.equal(access.siteAccessIsEnabled(password), true);
+  const lockedUrl = new URL("https://pixelografo.cl/ayuda");
+  const locked = await onRequest(
+    { url: lockedUrl, cookies: { get: () => undefined } },
+    async () => new Response("must remain private"),
+  );
+  assert.equal(locked.status, 303);
+  delete process.env.SITE_ACCESS_ENABLED;
+  assert.equal(access.siteAccessIsEnabled(password), true);
   delete process.env.SITE_ACCESS_PASSWORD;
   const url = new URL("https://pixelografo.cl/ayuda");
   const publicResponse = await onRequest(
@@ -162,6 +185,8 @@ try {
 } finally {
   if (previous === undefined) delete process.env.SITE_ACCESS_PASSWORD;
   else process.env.SITE_ACCESS_PASSWORD = previous;
+  if (previousEnabled === undefined) delete process.env.SITE_ACCESS_ENABLED;
+  else process.env.SITE_ACCESS_ENABLED = previousEnabled;
 }
 console.log(
   "Acceso privado: contraseña, cookie de 30 días, revocación, límite de intentos y bloqueo de rutas OK",
